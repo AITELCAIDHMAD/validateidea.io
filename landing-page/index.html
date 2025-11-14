@@ -33,6 +33,9 @@
     <meta name="author" content="Validate Idea">
     <meta name="language" content="English">
 
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://validateidea.io">
+
     <!-- Privacy-friendly analytics by Plausible -->
     <script async src="https://plausible.io/js/pa-7eHQe30o3P25OeG6--ERh.js"></script>
     <script>
@@ -45,6 +48,25 @@
 
 <body class="bg-gradient-to-br from-slate-50 via-orange-50 to-amber-50 text-gray-900 font-sans antialiased">
 
+
+    <!-- Header -->
+    <header class="relative">
+        <div class="container mx-auto px-4 py-6 max-w-6xl flex items-center">
+            <a href="/" class="flex items-center gap-2">
+
+
+                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 12l5 5L20 6" stroke="#ea580c" stroke-width="3" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <span
+                    class="text-2xl font-bold bg-gradient-to-r from-orange-600 to-amber-600 bg-clip-text text-transparent">
+                    <span class="font-medium text-gray-600 select-none">V</span><span>alidate</span><span
+                        class="font-medium text-gray-600 select-none">I</span><span>dea.io</span>
+                </span>
+            </a>
+        </div>
+    </header>
 
 
     <!-- Hero Section -->
@@ -59,37 +81,34 @@
                 </div>
 
                 <!-- Main Headline -->
-                <h1 class="text-5xl md:text-7xl font-bold text-gray-900 mb-6 leading-tight">
+                <h1 class="text-3xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
                     Validate Your <span
                         class="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-amber-600">Startup
                         Idea</span><br>
-                    Before You Build
+                    Before spending months <br> building something nobody wants.
                 </h1>
 
                 <!-- Subheadline -->
                 <p class="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-                    Create stunning landing pages, capture early interest, and get real analytics—all in minutes.
-                    Stop wasting months building products nobody wants.
+                    we all have been there, spending months building something nobody wants. first validate your idea
+                    with real users, then start building.
                 </p>
 
                 <!-- Email Form -->
                 <div class="max-w-md mx-auto mb-8">
-                    <form action="https://api.web3forms.com/submit" method="POST"
-                        class="flex flex-col sm:flex-row gap-3 items-center justify-center">
-                        <input type="hidden" name="access_key" value="1f74031d-b389-4da7-a0ea-26238a24f4e4">
-                        <input type="hidden" name="redirect" value="https://bugrecorder.com/thank-you.html" />
-                        <input type="email" name="email" placeholder="Enter your email address"
-                            class="w-full sm:flex-1 px-6 py-4 rounded-lg border-2 border-gray-200 focus:border-orange-500 focus:outline-none text-gray-900 shadow-sm"
-                            required>
-                        <button type="submit"
-                            class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-orange-600 to-amber-600 text-white font-semibold rounded-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-                            Start Validating Free
-                        </button>
-                    </form>
-                    <p class="text-sm text-gray-500 mt-3">
-                        <i class="fas fa-check-circle text-green-500 mr-1"></i>
-                        No credit card required • 14-day free trial
-                    </p>
+
+                    <button onclick="window.location.href='https://app.validateidea.io'" type="button"
+                        class="group w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-orange-600 to-amber-600 text-white font-semibold rounded-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 inline-flex items-center justify-center">
+                        Validate Your Idea Now
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                            class="h-5 w-5 ml-2 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                        </svg>
+                    </button>
+
+
                 </div>
 
                 <!-- Social Proof -->
@@ -118,54 +137,114 @@
 
     <!-- Features Section -->
     <section class="py-20 bg-white">
-        <div class="container mx-auto px-4 max-w-6xl">
+        <div class="container mx-auto px-4 max-w-4xl">
             <div class="text-center mb-16">
                 <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-                    Everything You Need to Validate Fast
+                    How does it work?
                 </h2>
-                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-                    All the tools founders need to test ideas and gather real market feedback
-                </p>
+
             </div>
 
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Feature 1 -->
+            <div class="relative">
+                <!-- Connecting Line -->
                 <div
-                    class="bg-gradient-to-br from-orange-50 to-amber-50 p-8 rounded-2xl hover:shadow-xl transition-shadow">
-                    <div class="w-14 h-14 bg-orange-600 rounded-xl flex items-center justify-center mb-6">
-                        <i class="fas fa-paint-brush text-white text-2xl"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Beautiful Landing Pages</h3>
-                    <p class="text-gray-600 leading-relaxed">
-                        Create professional, conversion-optimized landing pages in minutes with our intuitive builder.
-                        No coding required.
-                    </p>
+                    class="absolute left-7 top-0 bottom-0 w-0.5 bg-gradient-to-b from-orange-600 via-amber-500 to-orange-600">
                 </div>
 
-                <!-- Feature 2 -->
-                <div
-                    class="bg-gradient-to-br from-orange-50 to-amber-50 p-8 rounded-2xl hover:shadow-xl transition-shadow">
-                    <div class="w-14 h-14 bg-orange-600 rounded-xl flex items-center justify-center mb-6">
-                        <i class="fas fa-inbox text-white text-2xl"></i>
+                <div class="space-y-8">
+                    <!-- Feature 1 -->
+                    <div class="flex gap-6 items-start relative">
+                        <div
+                            class="w-14 h-14 bg-orange-600 rounded-xl flex items-center justify-center flex-shrink-0 relative z-10 shadow-lg">
+                            <i class="fas fa-paint-brush text-white text-2xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3">Step 1: Choose High converting Landing
+                                Pages
+                            </h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                We have a library of high converting landing pages for you to choose from. you can
+                                custumize
+                                it
+                                for your needs.
+                            </p>
+                        </div>
                     </div>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Capture Submissions</h3>
-                    <p class="text-gray-600 leading-relaxed">
-                        Collect emails, feedback, and early sign-ups with customizable forms. Build your waitlist before
-                        you build your product.
-                    </p>
-                </div>
 
-                <!-- Feature 3 -->
-                <div
-                    class="bg-gradient-to-br from-orange-50 to-amber-50 p-8 rounded-2xl hover:shadow-xl transition-shadow">
-                    <div class="w-14 h-14 bg-orange-600 rounded-xl flex items-center justify-center mb-6">
-                        <i class="fas fa-chart-bar text-white text-2xl"></i>
+                    <!-- Feature 2 -->
+                    <div class="flex gap-6 items-start relative">
+                        <div
+                            class="w-14 h-14 bg-orange-600 rounded-xl flex items-center justify-center flex-shrink-0 relative z-10 shadow-lg">
+                            <i class="fas fa-share-alt text-white text-2xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3"> Step 2: Share Your Landing Page</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                Submit your landing page to producthunt,X, indiehackers, hackernews, reddit, etc.
+                            </p>
+                        </div>
                     </div>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Real-Time Analytics</h3>
-                    <p class="text-gray-600 leading-relaxed">
-                        Get instant insights on visitor behavior, conversion rates, and user interest. Make data-driven
-                        decisions with confidence.
-                    </p>
+
+                    <!-- Feature 3 -->
+                    <div class="flex gap-6 items-start relative">
+                        <div
+                            class="w-14 h-14 bg-orange-600 rounded-xl flex items-center justify-center flex-shrink-0 relative z-10 shadow-lg">
+                            <i class="fas fa-inbox text-white text-2xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3"> Step 3: Collect Feedback</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                We collect feedback from your landing page and analyze it to decide whether to build
+                                your
+                                product or not.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Feature 4 -->
+                    <div class="flex gap-6 items-start relative">
+                        <div
+                            class="w-14 h-14 bg-orange-600 rounded-xl flex items-center justify-center flex-shrink-0 relative z-10 shadow-lg">
+                            <i class="fas fa-chart-bar text-white text-2xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3"> Step 4: Analyze Feedback</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                We provide you with analytics and insights to help you decide whether to build your
+                                product
+                                or not.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Feature 5 -->
+                    <div class="flex gap-6 items-start relative">
+                        <div
+                            class="w-14 h-14 bg-orange-600 rounded-xl flex items-center justify-center flex-shrink-0 relative z-10 shadow-lg">
+                            <i class="fas fa-sync-alt text-white text-2xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3"> Step 5: Decide to Build or Pivot</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                Decide to build your product or pivot based on the feedback you get from your landing
+                                page.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Loop Arrow Back -->
+                    <div class="flex gap-6 items-center relative mt-8">
+                        <div class="w-14 h-14 flex items-center justify-center flex-shrink-0 relative z-10">
+                            <i class="fas fa-arrow-up text-orange-600 text-3xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-lg text-orange-600 font-semibold italic">
+                                If pivoting, return to Step 1 with different idea.
+                            </p>
+                            (congratulations, you did not waste months building something nobody wants.)
+
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -243,93 +322,12 @@
         </div>
     </section>
 
-    <!-- How It Works -->
-    <section class="py-20 bg-white">
-        <div class="container mx-auto px-4 max-w-6xl">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-                    How It Works
-                </h2>
-                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-                    Validate your startup idea in 3 simple steps
-                </p>
-            </div>
 
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="text-center">
-                    <div
-                        class="w-20 h-20 bg-gradient-to-br from-orange-600 to-amber-600 rounded-full flex items-center justify-center mx-auto mb-6 text-white text-3xl font-bold">
-                        1
-                    </div>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Create Your Page</h3>
-                    <p class="text-gray-600">
-                        Build a beautiful landing page for your idea in minutes using our drag-and-drop builder or
-                        templates.
-                    </p>
-                </div>
-
-                <div class="text-center">
-                    <div
-                        class="w-20 h-20 bg-gradient-to-br from-orange-600 to-amber-600 rounded-full flex items-center justify-center mx-auto mb-6 text-white text-3xl font-bold">
-                        2
-                    </div>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Collect Feedback</h3>
-                    <p class="text-gray-600">
-                        Share your page and start capturing emails, feedback, and early sign-ups from potential
-                        customers.
-                    </p>
-                </div>
-
-                <div class="text-center">
-                    <div
-                        class="w-20 h-20 bg-gradient-to-br from-orange-600 to-amber-600 rounded-full flex items-center justify-center mx-auto mb-6 text-white text-3xl font-bold">
-                        3
-                    </div>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Analyze & Decide</h3>
-                    <p class="text-gray-600">
-                        Review analytics, understand demand, and make informed decisions about whether to build or
-                        pivot.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="py-20 bg-gradient-to-r from-orange-600 to-amber-600">
-        <div class="container mx-auto px-4 max-w-4xl text-center">
-            <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
-                Ready to Validate Your Idea?
-            </h2>
-            <p class="text-xl text-orange-100 mb-8">
-                Join thousands of founders who test before they build
-            </p>
-
-            <div class="max-w-md mx-auto">
-                <form action="https://api.web3forms.com/submit" method="POST"
-                    class="flex flex-col sm:flex-row gap-3 items-center justify-center">
-                    <input type="hidden" name="access_key" value="1f74031d-b389-4da7-a0ea-26238a24f4e4">
-                    <input type="hidden" name="redirect" value="https://bugrecorder.com/thank-you.html" />
-                    <input type="email" name="email" placeholder="Enter your email address"
-                        class="w-full sm:flex-1 px-6 py-4 rounded-lg border-2 border-transparent focus:border-white focus:outline-none text-gray-900 shadow-lg"
-                        required>
-                    <button type="submit"
-                        class="w-full sm:w-auto px-8 py-4 bg-white text-orange-600 font-semibold rounded-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
-                        Start Validating Free
-                    </button>
-                </form>
-                <p class="text-sm text-orange-100 mt-3">
-                    <i class="fas fa-check-circle mr-1"></i>
-                    No credit card required • 14-day free trial • Cancel anytime
-                </p>
-            </div>
-        </div>
-    </section>
 
     <!-- Footer -->
     <footer class="bg-gray-900 text-gray-300 py-12">
         <div class="container mx-auto px-4 max-w-6xl text-center">
-            <p class="text-lg mb-4">© 2025 Validate Idea. All rights reserved.</p>
+            <p class="text-lg mb-4">© 2025 ValidateIdea.io All rights reserved.</p>
             <div class="flex justify-center gap-6">
                 <a href="/legal/privacy.html" class="hover:text-white transition-colors">Privacy Policy</a>
                 <a href="/legal/terms.html" class="hover:text-white transition-colors">Terms of Service</a>
