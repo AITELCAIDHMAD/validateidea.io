@@ -15,7 +15,7 @@ import { Button, Dropdown, Layout, Menu } from 'antd'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext'
-import { useTheme } from './context/ThemeContext'
+import { ThemeProvider, useTheme } from './context/ThemeContext'
 import DarkMode from './ui-components/DarkMode'
 import ProfileComponent from './ui-components/ProfileComponent'
 
@@ -54,7 +54,7 @@ const items: MenuItem[] = [
   {
     key: '5',
     icon: <GlobalOutlined />,
-    label: 'Custom Domains',
+    label: 'Domains',
   }
 ]
 
@@ -62,7 +62,6 @@ const profileMenuItems: MenuProps['items'] = [
   {
     key: 'dark-mode',
     icon: <DarkMode />,
-    label: 'Dark Mode',
   },
   {
     key: 'billing',
@@ -123,15 +122,17 @@ function AppLayout() {
     }
   }
 
-  const handleProfileMenuClick: MenuProps['onClick'] = (e: any) => {
-    e.preventDefault()
-    e.stopPropagation()
+  const handleProfileMenuClick = (e: any) => {
 
-    console.log(e.key)
+    if (e.key === 'dark-mode') {
+      // Don't close the dropdown for dark mode toggle
+      e.domEvent?.stopPropagation()
+      return
+    }
+
     switch (e.key) {
       case 'billing':
-        console.log('Navigate to billing')
-        // TODO handle stripe billing page
+        window.open('https://billing.stripe.com/p/login/fZuaEYaL6fcocw6b5F4ko00', '_blank')
         break
       case 'logout':
         console.log('Logout user')
@@ -171,8 +172,10 @@ function AppLayout() {
           height: '80px',
         }}>
           {!collapsed && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <img src="/logo.svg" alt="Logo" style={{ width: '32px', height: '32px' }} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 6L9 17l-5-5" stroke={darkMode ? '#f5f5f5' : '#1a1a1a'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
               <div style={{
                 fontSize: '18px',
                 fontWeight: 600,
@@ -183,9 +186,7 @@ function AppLayout() {
               </div>
             </div>
           )}
-          {collapsed && (
-            <img src="/logo.svg" alt="Logo" style={{ width: '32px', height: '32px' }} />
-          )}
+
           {!collapsed && (
             <Button
               type="text"
@@ -236,7 +237,7 @@ function AppLayout() {
         />
         <div style={{ position: 'absolute', bottom: 0, width: '100%' }}>
           <Dropdown
-            menu={{ items: profileMenuItems, onClick: handleProfileMenuClick }}
+            menu={{ items: profileMenuItems, onClick: (e: any) => handleProfileMenuClick(e) }}
             placement="topLeft"
             trigger={['click']}
           >
@@ -274,18 +275,14 @@ function AppLayout() {
         overflow: 'auto',
       }}>
         <Content style={{ margin: '24px' }}>
-          <div style={{
-            padding: 32,
-            minHeight: 360,
-            background: darkMode ? '#111111' : '#ffffff',
-            borderRadius: '12px',
-            boxShadow: darkMode ? '0 4px 12px rgba(0, 0, 0, 0.5)' : '0 1px 3px rgba(0, 0, 0, 0.1)',
-            border: darkMode ? '1px solid #1f1f1f' : 'none',
-          }}>
-            <Suspense fallback={<div style={{ color: darkMode ? '#e0e0e0' : '#000000' }}>Loading...</div>}>
+          <div className={`p-8 min-h-[360px] rounded-xl ${darkMode
+            ? 'bg-[#111111] shadow-[0_4px_12px_rgba(0,0,0,0.5)] border border-[#1f1f1f]'
+            : 'bg-white shadow-[0_1px_3px_rgba(0,0,0,0.1)]'
+            }`}>
+            <Suspense fallback={<div className={darkMode ? 'text-[#e0e0e0]' : 'text-black'}>Loading...</div>}>
               <Routes>
                 <Route path="/" element={<Navigate to="/dashboard" replace />} />
-                <Route path="*" element={<div style={{ textAlign: 'center', padding: '48px' }}><h1 style={{ fontSize: '72px', fontWeight: 'bold', color: '#999' }}>404</h1><p style={{ fontSize: '18px', color: '#666' }}>Page not found</p></div>} />
+                <Route path="*" element={<div className="text-center p-12"><h1 className="text-7xl font-bold text-[#999]">404</h1><p className="text-lg text-[#666]">Page not found</p></div>} />
                 <Route path="/dashboard" element={<DashboardPage />} />
                 <Route path="/project" element={<ProjectPage />} />
                 <Route path="/submission" element={<SubmissionPage />} />
@@ -303,11 +300,13 @@ function AppLayout() {
 
 function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
-        <AppLayout />
-      </BrowserRouter>
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <BrowserRouter>
+          <AppLayout />
+        </BrowserRouter>
+      </AuthProvider>
+    </ThemeProvider>
   )
 }
 

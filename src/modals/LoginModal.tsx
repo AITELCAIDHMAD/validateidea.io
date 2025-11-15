@@ -138,7 +138,7 @@ export default function LoginModal() {
       >
         <div className="flex flex-col">
           {/* Header Section */}
-          <div className="relative bg-gradient-to-br from-blue-600 via-blue-500 to-indigo-600 dark:from-blue-700 dark:via-blue-600 dark:to-indigo-700 p-[40px] text-center overflow-hidden">
+          <div className="relative bg-gradient-to-br from-orange-600 to-amber-600 dark:from-orange-700 dark:to-amber-700 p-[40px] text-center overflow-hidden">
             {/* Decorative background elements */}
             <div className="absolute top-0 right-0 w-[200px] h-[200px] bg-white/5 rounded-full blur-3xl"></div>
             <div className="absolute bottom-0 left-0 w-[150px] h-[150px] bg-white/5 rounded-full blur-3xl"></div>

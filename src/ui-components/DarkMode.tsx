@@ -26,8 +26,12 @@ export default function DarkMode() {
                 data-tooltip-id="global"
                 data-tooltip-content={darkMode ? "Turn on Light Mode" : "Turn on Dark Mode"}
                 checked={darkMode}
-                onChange={toggleDarkMode}
+                onChange={(checked: boolean) => {
+                    toggleDarkMode(checked);
+                }}
                 size="small"
+                checkedChildren="🌙"
+                unCheckedChildren="☀️"
                 className="mx-10px my-4px ml-1 mr-1"
             />
 

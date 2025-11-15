@@ -1,6 +1,7 @@
 import { Input, Table } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { useState } from 'react';
+import { useTheme } from '../context/ThemeContext';
 
 interface GenericTableProps<T> {
     columns: ColumnsType<T>;
@@ -22,6 +23,7 @@ export default function GenericTable<T extends { key: string }>({
     totalLabel = 'items',
 }: GenericTableProps<T>) {
     const [searchText, setSearchText] = useState('');
+    const { darkMode } = useTheme();
 
     const filteredData = data.filter(item => {
         if (!searchText) return true;
@@ -44,12 +46,12 @@ export default function GenericTable<T extends { key: string }>({
                         allowClear
                         size="large"
                         onChange={(e) => setSearchText(e.target.value)}
-                        className="max-w-md shadow-sm dark:bg-gray-800 dark:border-gray-700"
+                        className={`max-w-md shadow-sm ${darkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-300'}`}
                     />
                 </div>
             )}
 
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden border border-gray-200 dark:border-gray-700">
+            <div className={`rounded-lg shadow-lg overflow-hidden border ${darkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'}`}>
                 <Table
                     columns={columns}
                     dataSource={filteredData}
@@ -57,9 +59,12 @@ export default function GenericTable<T extends { key: string }>({
                         pageSize: pageSize,
                         showSizeChanger: true,
                         showTotal: (total) => `Total ${total} ${totalLabel}`,
-                        className: "dark:text-gray-300",
+                        className: darkMode ? "dark:text-gray-300" : "",
                     }}
-                    className="dark:[&_.ant-table]:bg-gray-800 dark:[&_.ant-table-thead>tr>th]:bg-gray-700 dark:[&_.ant-table-thead>tr>th]:text-gray-200 dark:[&_.ant-table-tbody>tr>td]:bg-gray-800 dark:[&_.ant-table-tbody>tr>td]:border-gray-700 dark:[&_.ant-table-tbody>tr:hover>td]:bg-gray-750 dark:[&_.ant-pagination-item]:bg-gray-700 dark:[&_.ant-pagination-item]:border-gray-600 dark:[&_.ant-pagination-item-active]:bg-blue-600 dark:[&_.ant-pagination-item-active]:border-blue-600"
+                    className={darkMode
+                        ? "[&_.ant-table]:bg-gray-800 [&_.ant-table-thead>tr>th]:bg-gray-700 [&_.ant-table-thead>tr>th]:text-gray-200 [&_.ant-table-tbody>tr>td]:bg-gray-800 [&_.ant-table-tbody>tr>td]:border-gray-700 [&_.ant-table-tbody>tr:hover>td]:bg-gray-750 [&_.ant-pagination-item]:bg-gray-700 [&_.ant-pagination-item]:border-gray-600 [&_.ant-pagination-item-active]:bg-blue-600 [&_.ant-pagination-item-active]:border-blue-600"
+                        : "[&_.ant-table]:bg-white [&_.ant-table-thead>tr>th]:bg-gray-50 [&_.ant-table-tbody>tr>td]:bg-white [&_.ant-table-tbody>tr>td]:border-gray-200 [&_.ant-table-tbody>tr:hover>td]:bg-gray-50"
+                    }
                 />
             </div>
         </>

@@ -1,11 +1,9 @@
-;
-
 import { ConfigProvider, theme as antdTheme } from 'antd';
 import { createContext, useContext, useEffect, useState } from 'react';
 
 const ThemeContext = createContext({
     darkMode: true,
-    toggleDarkMode: () => { },
+    toggleDarkMode: (checked: boolean) => { },
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
@@ -40,20 +38,21 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }, []);
 
     useEffect(() => {
-        // Update document class when darkMode changes
-        if (darkMode) {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
+        // Update document class when darkMode changes using selector
+        const root = document.querySelector('html');
+        if (root) {
+            if (darkMode) {
+                root.classList.add('dark');
+            } else {
+                root.classList.remove('dark');
+            }
         }
     }, [darkMode]);
 
-    const toggleDarkMode = () => {
-        setDarkMode(prev => {
-            const newValue = !prev;
-            localStorage.setItem('darkMode', String(newValue));
-            return newValue;
-        });
+    const toggleDarkMode = (checked: boolean) => {
+        console.log('toggleDarkMode')
+        setDarkMode(checked);
+        localStorage.setItem('darkMode', String(checked));
     };
 
     return (
@@ -72,5 +71,4 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         </ThemeContext.Provider>
     );
 }
-// eslint-disable-next-line react-refresh/only-export-components
 export const useTheme = () => useContext(ThemeContext);

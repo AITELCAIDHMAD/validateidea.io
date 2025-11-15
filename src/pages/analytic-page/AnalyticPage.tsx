@@ -25,6 +25,8 @@ export type GenericData = {
 
 
 export default function AnalyticPage() {
+  let count = 0;
+  console.log("rendered AnalyticPage", count++);
 
 
 
@@ -75,7 +77,6 @@ export default function AnalyticPage() {
 
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchMapData();
     fetchRefererData();
   }, [fetchMapData, selectedFilters, selectedDomain, timeRange, setVisitors, fetchRefererData]);

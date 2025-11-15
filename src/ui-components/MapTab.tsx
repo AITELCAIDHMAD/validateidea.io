@@ -21,8 +21,11 @@ export interface VisitorType {
   countryName: string;
 }
 
-const MapTab: React.FC<{ visitors: VisitorType[], referers: GenericData[] }> = ({ visitors, referers }) => {
+const MapTab: React.FC<{ visitors: VisitorType[], referers: GenericData[] }> = ({ visitors, referers }: { visitors: VisitorType[], referers: GenericData[] }) => {
   const [activeTab, setActiveTab] = useState<string>('flat');
+
+  let count = 0;
+  console.log("rendered ", count++);
 
   const items: TabsProps['items'] = useMemo(() => [
     {
