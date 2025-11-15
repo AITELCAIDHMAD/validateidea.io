@@ -99,7 +99,7 @@ export default function GoalPageSettingModal({ onClose, record, onSave }: GoalPa
       title={record ? "Edit Goal" : "Create Goal"}
       onCancel={onClose}
       footer={[
-        <div className="flex justify-end px-[16px]">
+        <div key="save-button" className="flex justify-end px-[16px]">
           <SaveButton label="Save Goal" onClick={handleSave} />
         </div>
       ]}
@@ -119,21 +119,21 @@ export default function GoalPageSettingModal({ onClose, record, onSave }: GoalPa
                   <p className="mb-[16px]">Custom Events require manual configuration on your site using HTML attributes:</p>
 
                   <h4 className="font-semibold mb-[8px]">1. Track Click Events</h4>
-                  <p className="mb-[8px]">Add the <code className="bg-gray-100 dark:bg-main-dark px-[4px] py-[2px] rounded">track-click="goal-name"</code> attribute to any clickable element:</p>
+                  <p className="mb-[8px]">Add the <code className="bg-gray-100 dark:bg-main-dark px-[4px] py-[2px] rounded">track-click=&quot;goal-name&quot;</code> attribute to any clickable element:</p>
                   <pre className="bg-gray-100 dark:bg-main-dark p-[16px] rounded-[8px] font-mono mb-[16px]">
                     <code className="text-blue-500">
-                      &lt;button track-click="signup-click"&gt;Sign Up Now&lt;/button&gt;
-                      &lt;a track-click="learn-more"&gt;Learn More&lt;/a&gt;
+                      &lt;button track-click=&quot;signup-click&quot;&gt;Sign Up Now&lt;/button&gt;
+                      &lt;a track-click=&quot;learn-more&quot;&gt;Learn More&lt;/a&gt;
                     </code>
                   </pre>
 
                   <h4 className="font-semibold mb-[8px]">2. Track Form Submissions</h4>
-                  <p className="mb-[8px]">Add the <code className="bg-gray-100 dark:bg-main-dark px-[4px] py-[2px] rounded">track-form-submit="goal-name"</code> attribute to your form:</p>
+                  <p className="mb-[8px]">Add the <code className="bg-gray-100 dark:bg-main-dark px-[4px] py-[2px] rounded">track-form-submit=&quot;goal-name&quot;</code> attribute to your form:</p>
                   <pre className="bg-gray-100 dark:bg-main-dark p-[16px] rounded-[8px] font-mono">
                     <code className="text-blue-500">
-                      &lt;form track-form-submit="contact-form"&gt;
-                      &lt;input type="email" name="email" /&gt;
-                      &lt;button type="submit"&gt;Send&lt;/button&gt;
+                      &lt;form track-form-submit=&quot;contact-form&quot;&gt;
+                      &lt;input type=&quot;email&quot; name=&quot;email&quot; /&gt;
+                      &lt;button type=&quot;submit&quot;&gt;Send&lt;/button&gt;
                       &lt;/form&gt;
                     </code>
                   </pre>

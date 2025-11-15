@@ -1,6 +1,6 @@
 import { Tag } from "antd";
+import { ColumnsType } from "antd/es/table";
 import { useCallback, useState } from "react";
-import GenericTable from "../../components/GenericTable";
 import { useGlobal } from "../../context/globalContext";
 import { fetchServer2 } from "../../fetchServer";
 import { getEmptyPaginationResponse } from "../../helper/helper-front-end";
@@ -8,6 +8,7 @@ import { showError } from "../../notification/notification";
 import DeleteButton from "../../ui-components/Button/DeleteButton";
 import EditButton from "../../ui-components/Button/EditButton";
 import TagButton from "../../ui-components/Button/TagButton";
+import GenericTable from "../../ui-components/genericTable";
 
 export default function GoalPageTable({
   shouldRefetch,
@@ -136,13 +137,13 @@ export default function GoalPageTable({
     <div className="">
 
       <GenericTable
-        emptyText="No Goals found"
-        columns={columns}
-        fetchData={fetchGoals}
-        tableKey="goal"
-        shouldRefetch={shouldRefetch}
+        columns={columns as ColumnsType<any>}
         data={data}
-        setData={setData}
+        searchPlaceholder="Search goals"
+        searchFields={['displayName', 'event', 'type', 'domain']}
+        pageSize={10}
+        showSearch={true}
+        totalLabel="goals"
       />
     </div>
   );

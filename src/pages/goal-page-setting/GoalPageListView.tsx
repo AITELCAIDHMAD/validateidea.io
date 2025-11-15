@@ -3,11 +3,11 @@ import { useState } from "react";
 import { useGlobal } from "../../context/globalContext";
 import { fetchServer2 } from "../../fetchServer";
 import { getEmptyPaginationResponse } from "../../helper/helper-front-end";
-import GenericListView from "../../mobile/mobile-ui-component/generic-list-view";
 import { showError } from "../../notification/notification";
 import DeleteButton from "../../ui-components/Button/DeleteButton";
 import EditButton from "../../ui-components/Button/EditButton";
 import TagButton from "../../ui-components/Button/TagButton";
+import GenericListView from "../../ui-components/generic-list-view";
 
 export default function GoalPageListView({
   shouldRefetch,

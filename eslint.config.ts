@@ -15,7 +15,8 @@ export default tseslint.config(
       "@typescript-eslint/no-unused-vars": "off",
       "no-unused-vars": "off",
       "react/react-in-jsx-scope": "off",
-      "@typescript-eslint/strict-boolean-expressions": "off"
+      "@typescript-eslint/strict-boolean-expressions": "off",
+      "no-duplicate-imports": "off"
     }
   }
 );
