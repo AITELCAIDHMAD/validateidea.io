@@ -14,6 +14,7 @@ interface AuthContextType {
   userData: UserData | null;
   setUserData: (userData: UserData | null) => void;
   login: (email: string, password: string) => Promise<void>;
+  logout: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType>({
@@ -22,6 +23,7 @@ const AuthContext = createContext<AuthContextType>({
   login: async () => { },
   setIsLoggedIn: () => { },
   setUserData: () => { },
+  logout: async () => { },
 });
 
 // eslint-disable-next-line react-refresh/only-export-components
@@ -62,6 +64,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
 
+  const logout = async () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    localStorage.removeItem('userData');
+    setIsLoggedIn(false);
+    setUserData(null);
+  };
+
+
   const publicRoutes = ['/private/reset-password', '/status/'];
   const isPublicRoute = publicRoutes.some(route => location.pathname.startsWith(route));
 
@@ -73,7 +84,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
 
   return (
-    <AuthContext.Provider value={{ isLoggedIn, setIsLoggedIn, userData, setUserData, login }}>
+    <AuthContext.Provider value={{ isLoggedIn, setIsLoggedIn, userData, setUserData, login, logout }}>
       {isLoggedIn == true ? children : (
         <>
           <LoginModal />

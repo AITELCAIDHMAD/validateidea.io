@@ -14,7 +14,7 @@ const MAX_RETRIES = 10;
 const NON_AUTH_PATHS = ["/api/user", "/api/domain/list"];
 
 
-export async function fetchServer2(path: string, body: Record<string, unknown> = {}): Promise<ErrorResponse | Record<string, unknown>> {
+export async function fetchServer2(path: string, body: Record<string, unknown> = {}): Promise<ErrorResponse | Record<string, unknown> | any> {
     const response = await fetchServer(path, {
         body: JSON.stringify(body)
     })
