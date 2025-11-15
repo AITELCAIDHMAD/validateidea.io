@@ -14,7 +14,6 @@ import type { MenuProps } from 'antd'
 import { Button, Dropdown, Layout, Menu } from 'antd'
 import { lazy, Suspense, useState } from 'react'
 import { BrowserRouter, Route, Routes, useNavigate } from 'react-router-dom'
-import './App.css'
 import { useTheme } from './context/ThemeContext'
 
 const { Sider, Content } = Layout

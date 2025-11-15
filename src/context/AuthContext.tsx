@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 ;
 
 import { createContext, useContext, useState } from 'react';
@@ -44,7 +45,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const login = async (email: string, password: string) => {
     // Make API call to login endpoint
-    const response = await fetchServer2('/api/user/login', {
+    const response: any = await fetchServer2('/api/user/login', {
       email, password
     });
 
