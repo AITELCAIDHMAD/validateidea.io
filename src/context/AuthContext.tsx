@@ -26,7 +26,6 @@ const AuthContext = createContext<AuthContextType>({
   logout: async () => { },
 });
 
-// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   return useContext(AuthContext);
 }
@@ -85,11 +84,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <AuthContext.Provider value={{ isLoggedIn, setIsLoggedIn, userData, setUserData, login, logout }}>
-      {isLoggedIn == true ? children : (
-        <>
-          <LoginModal />
-        </>
-      )}
+      <>
+        {children}
+        {!isLoggedIn && <LoginModal />}
+      </>
     </AuthContext.Provider>
   );
 }

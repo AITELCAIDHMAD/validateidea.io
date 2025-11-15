@@ -8,16 +8,16 @@ import {
   LogoutOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
-  ProjectOutlined,
-  UserOutlined
+  ProjectOutlined
 } from '@ant-design/icons'
 import type { MenuProps } from 'antd'
 import { Button, Dropdown, Layout, Menu } from 'antd'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import { useAuth } from './context/AuthContext'
+import { AuthProvider, useAuth } from './context/AuthContext'
 import { useTheme } from './context/ThemeContext'
 import DarkMode from './ui-components/DarkMode'
+import ProfileComponent from './ui-components/ProfileComponent'
 
 const { Sider, Content } = Layout
 
@@ -261,8 +261,7 @@ function AppLayout() {
                 e.currentTarget.style.background = darkMode ? '#111111' : '#ffffff';
               }}
             >
-              <UserOutlined style={{ fontSize: '20px' }} />
-              {!collapsed && <span style={{ fontSize: '15px', fontWeight: 500 }}>Profile</span>}
+              <ProfileComponent collapsed={collapsed} />
             </div>
           </Dropdown>
         </div>
@@ -304,9 +303,11 @@ function AppLayout() {
 
 function App() {
   return (
-    <BrowserRouter>
-      <AppLayout />
-    </BrowserRouter>
+    <AuthProvider>
+      <BrowserRouter>
+        <AppLayout />
+      </BrowserRouter>
+    </AuthProvider>
   )
 }
 
