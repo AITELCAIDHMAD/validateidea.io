@@ -1,9 +1,289 @@
+import grapesjs, { Editor } from 'grapesjs';
+import gjsBlocksBasic from 'grapesjs-blocks-basic';
+import gjsNavbar from 'grapesjs-navbar';
+import gjsPluginForms from 'grapesjs-plugin-forms';
+import gjsPresetWebpage from 'grapesjs-preset-webpage';
+import gjsStyleBg from 'grapesjs-style-bg';
+import gjsTooltip from 'grapesjs-tooltip';
+import gjsTyped from 'grapesjs-typed';
+import 'grapesjs/dist/css/grapes.min.css';
+import { useEffect, useRef, useState } from 'react';
+import CustomizeTemplateAI from './CustomizeTemplateAI';
 
+export default function EditTemplateStep2() {
+    const editorRef = useRef<Editor | null>(null);
+    const containerRef = useRef<HTMLDivElement>(null);
+    const [templateHtml, setTemplateHtml] = useState<string>('');
 
-export default function EditTemplateStep() {
+    useEffect(() => {
+        // Fetch the HTML template
+        fetch('http://localhost:5173/templates/landing-page1.html')
+            .then(response => response.text())
+            .then(html => {
+                setTemplateHtml(html);
+            })
+            .catch(error => {
+                console.error('Error loading template:', error);
+            });
+    }, []);
+
+    useEffect(() => {
+        if (containerRef.current && !editorRef.current && templateHtml) {
+            editorRef.current = grapesjs.init({
+                container: containerRef.current,
+                height: '100vh',
+                width: '100%',
+                storageManager: false,
+                components: templateHtml,
+                plugins: [
+                    gjsPresetWebpage,
+                    gjsBlocksBasic,
+                    gjsPluginForms,
+                    gjsNavbar,
+                    gjsTooltip,
+                    gjsTyped,
+                    gjsStyleBg,
+                ],
+                pluginsOpts: {
+                    [gjsPresetWebpage as any]: {
+                        modalImportTitle: 'Import Template',
+                        modalImportLabel: '<div style="margin-bottom: 10px; font-size: 13px;">Paste your HTML/CSS code here</div>',
+                        modalImportContent: (editor: Editor) => {
+                            return editor.getHtml() + '<style>' + editor.getCss() + '</style>';
+                        },
+                    },
+                    [gjsBlocksBasic as any]: {},
+                    [gjsPluginForms as any]: {},
+                    [gjsNavbar as any]: {},
+                },
+                canvas: {
+                    styles: [
+                        'https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css',
+                        'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
+                        'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',
+                    ],
+                },
+                styleManager: {
+                    sectors: [
+                        {
+                            name: 'General',
+                            open: true,
+                            buildProps: ['float', 'display', 'position', 'top', 'right', 'left', 'bottom'],
+                        },
+                        {
+                            name: 'Dimension',
+                            open: false,
+                            buildProps: ['width', 'height', 'max-width', 'min-height', 'margin', 'padding'],
+                        },
+                        {
+                            name: 'Typography',
+                            open: false,
+                            buildProps: ['font-family', 'font-size', 'font-weight', 'letter-spacing', 'color', 'line-height', 'text-align', 'text-decoration', 'text-shadow'],
+                        },
+                        {
+                            name: 'Decorations',
+                            open: false,
+                            buildProps: ['background-color', 'border-radius', 'border', 'box-shadow', 'background'],
+                        },
+                        {
+                            name: 'Extra',
+                            open: false,
+                            buildProps: ['transition', 'perspective', 'transform'],
+                        },
+                        {
+                            name: 'Flex',
+                            open: false,
+                            buildProps: ['flex-direction', 'flex-wrap', 'justify-content', 'align-items', 'align-content', 'order', 'flex-basis', 'flex-grow', 'flex-shrink', 'align-self'],
+                        },
+                    ],
+                },
+                blockManager: {
+                    appendTo: '#blocks',
+                },
+                layerManager: {
+                    appendTo: '#layers',
+                },
+                traitManager: {
+                    appendTo: '#traits',
+                },
+                selectorManager: {
+                    appendTo: '#styles',
+                },
+                panels: {
+                    defaults: [
+                        {
+                            id: 'layers',
+                            el: '.panel__right',
+                            resizable: {
+                                maxDim: 350,
+                                minDim: 200,
+                                tc: false,
+                                cl: true,
+                                cr: false,
+                                bc: false,
+                            },
+                        },
+                        {
+                            id: 'panel-switcher',
+                            el: '.panel__switcher',
+                            buttons: [
+
+                                {
+                                    id: 'show-style',
+                                    active: true,
+                                    label: '<i class="fa fa-paint-brush"></i>',
+                                    command: 'show-styles',
+                                    togglable: false,
+                                },
+                                {
+                                    id: 'show-traits',
+                                    active: true,
+                                    label: '<i class="fa fa-cog"></i>',
+                                    command: 'show-traits',
+                                    togglable: false,
+                                },
+                            ],
+                        },
+                        {
+                            id: 'panel-devices',
+                            el: '.panel__devices',
+                            buttons: [
+                                {
+                                    id: 'device-desktop',
+                                    label: '<i class="fa fa-desktop"></i>',
+                                    command: 'set-device-desktop',
+                                    active: true,
+                                    togglable: false,
+                                },
+                                {
+                                    id: 'device-tablet',
+                                    label: '<i class="fa fa-tablet"></i>',
+                                    command: 'set-device-tablet',
+                                    togglable: false,
+                                },
+                                {
+                                    id: 'device-mobile',
+                                    label: '<i class="fa fa-mobile"></i>',
+                                    command: 'set-device-mobile',
+                                    togglable: false,
+                                },
+                            ],
+                        },
+                    ],
+                },
+                deviceManager: {
+                    devices: [
+                        {
+                            name: 'Desktop',
+                            width: '',
+                        },
+                        {
+                            name: 'Tablet',
+                            width: '768px',
+                            widthMedia: '992px',
+                        },
+                        {
+                            name: 'Mobile',
+                            width: '320px',
+                            widthMedia: '480px',
+                        },
+                    ],
+                },
+                assetManager: {
+                    upload: 'https://your-api-endpoint.com/upload',
+                    uploadFile: async (e: any) => {
+                        const files = e.dataTransfer ? e.dataTransfer.files : e.target.files;
+                        const formData = new FormData();
+
+                        for (let i = 0; i < files.length; i++) {
+                            formData.append('files', files[i]);
+                        }
+
+                        try {
+                            // Custom upload logic - replace with your actual API endpoint
+                            const response = await fetch('https://your-api-endpoint.com/upload', {
+                                method: 'POST',
+                                body: formData,
+                            });
+
+                            const result = await response.json();
+
+                            // Return array of uploaded image URLs
+                            // Adjust based on your API response structure
+                            return result.data.map((item: any) => item.url);
+                        } catch (error) {
+                            console.error('Error uploading file:', error);
+                            throw error;
+                        }
+                    },
+                },
+            });
+
+            // Add custom commands
+            editorRef.current.Commands.add('set-device-desktop', {
+                run: (editor) => editor.setDevice('Desktop'),
+            });
+            editorRef.current.Commands.add('set-device-tablet', {
+                run: (editor) => editor.setDevice('Tablet'),
+            });
+            editorRef.current.Commands.add('set-device-mobile', {
+                run: (editor) => editor.setDevice('Mobile'),
+            });
+            editorRef.current.Commands.add('show-styles', {
+                run: (editor) => {
+                    const sm = editor.StyleManager;
+                    sm.render();
+                },
+            });
+            editorRef.current.Commands.add('show-traits', {
+                run: (editor) => {
+                    const tm = editor.TraitManager;
+                    tm.render();
+                },
+            });
+        }
+
+        return () => {
+            if (editorRef.current) {
+                editorRef.current.destroy();
+                editorRef.current = null;
+            }
+        };
+    }, [templateHtml]);
+
     return (
-        <div>
-            <h1>Edit Template</h1>
-        </div>
-    )
+
+        <>
+            <CustomizeTemplateAI templateHtml={templateHtml} showPreview={false} />
+            <div style={{ height: '100vh', width: '100%', display: 'flex', flexDirection: 'column' }}>
+                <div style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    padding: '10px 20px',
+                    backgroundColor: '#444',
+                    color: '#fff',
+                    borderBottom: '1px solid #333'
+                }}>
+                    <div className="panel__devices"></div>
+                    <div className="panel__switcher"></div>
+                </div>
+                <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
+                    <div style={{ flex: 1 }}>
+                        <div ref={containerRef} style={{ height: '100%', width: '100%' }} />
+                    </div>
+                    <div className="panel__right" style={{
+                        width: '250px',
+                        backgroundColor: '#f8f8f8',
+                        borderLeft: '1px solid #ddd',
+                        overflow: 'auto'
+                    }}>
+                        <div id="styles" style={{ padding: '10px' }}></div>
+                        <div id="traits" style={{ padding: '10px' }}></div>
+                    </div>
+                </div>
+            </div>
+
+        </>
+    );
 }

@@ -137,18 +137,16 @@ export default function SelectTemplateStep({ onSelect }: SelectTemplateStepProps
     };
 
     return (
-
         <div className="w-full h-full">
-
-            <div className="mb-6">
+            <div className="mb-6 flex gap-4 items-center">
                 <Input.Search
                     placeholder="Search templates..."
                     value={searchText}
                     onChange={(e) => setSearchText(e.target.value)}
-                    className={`mb-4 ${darkMode ? '[&_.ant-input]:bg-gray-700 [&_.ant-input]:text-gray-100 [&_.ant-input]:border-gray-600' : ''}`}
+                    className={`flex-shrink-0 w-64 max-w-[200px] ${darkMode ? '[&_.ant-input]:bg-gray-700 [&_.ant-input]:text-gray-100 [&_.ant-input]:border-gray-600' : ''}`}
                     size="large"
                 />
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2 flex-1">
                     {allTags.map((tag) => (
                         <Tag
                             key={tag}
@@ -207,9 +205,6 @@ export default function SelectTemplateStep({ onSelect }: SelectTemplateStepProps
                     No templates found matching your criteria
                 </div>
             )}
-
-
         </div>
-
     );
 }

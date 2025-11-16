@@ -1,7 +1,8 @@
 import { Steps } from 'antd';
 import { useState } from 'react';
 import GenericModal from '../ui-components/GenericModal';
-import EditTemplateStep from './project-steps/EditTemplateStep';
+import CustomizeTemplateAI from './project-steps/CustomizeTemplateAI';
+import EditTemplateStep2 from './project-steps/EditTemplateStep';
 import ProjectDetailsStep from './project-steps/ProjectDetailsStep';
 import SelectTemplateStep from './project-steps/SelectTemplateStep';
 
@@ -14,7 +15,7 @@ interface CreateNewProjectModalProps {
 export default function CreateNewProjectModal({ open, onClose, onComplete }: CreateNewProjectModalProps) {
     const [currentStep, setCurrentStep] = useState(0);
     const [projectData, setProjectData] = useState<any>({});
-
+    const [templateHtml, setTemplateHtml] = useState<string>('');
     const steps = [
         {
             title: 'Project Details',
@@ -23,10 +24,17 @@ export default function CreateNewProjectModal({ open, onClose, onComplete }: Cre
         {
             title: 'Select Template',
             content: <SelectTemplateStep />,
+            onSelect: (templateHtml: string) => {
+                setTemplateHtml(templateHtml);
+            },
+        },
+        {
+            title: 'Customize Template',
+            content: <CustomizeTemplateAI templateHtml={templateHtml} />,
         },
         {
             title: 'Edit Template',
-            content: <EditTemplateStep />,
+            content: <EditTemplateStep2 />,
         },
     ];
 
