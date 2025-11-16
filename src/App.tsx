@@ -8,7 +8,8 @@ import {
   LogoutOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
-  ProjectOutlined
+  ProjectOutlined,
+  VideoCameraOutlined
 } from '@ant-design/icons'
 import type { MenuProps } from 'antd'
 import { Button, Dropdown, Layout, Menu } from 'antd'
@@ -26,6 +27,7 @@ const ProjectPage = lazy(() => import('./pages/project-page'))
 const SubmissionPage = lazy(() => import('./pages/submission-page'))
 const DomainPage = lazy(() => import('./pages/domain-page'))
 const AnalyticPage = lazy(() => import('./pages/analytic-page/AnalyticPage'))
+const RecordingPage = lazy(() => import('./pages/recording-page'))
 
 type MenuItem = Required<MenuProps>['items'][number]
 
@@ -47,11 +49,16 @@ const items: MenuItem[] = [
   },
   {
     key: '4',
+    icon: <VideoCameraOutlined />,
+    label: 'Recordings',
+  },
+  {
+    key: '5',
     icon: <BarChartOutlined />,
     label: 'Analytics',
   },
   {
-    key: '5',
+    key: '6',
     icon: <GlobalOutlined />,
     label: 'Domains',
   }
@@ -87,6 +94,7 @@ function AppLayout() {
       '/dashboard': '1',
       '/project': '2',
       '/submission': '3',
+      '/recording': '4',
       '/analytic': '4',
       '/domain': '5',
       '/setting': '6',
@@ -108,6 +116,9 @@ function AppLayout() {
         navigate('/submission')
         break
       case '4':
+        navigate('/recording')
+        break
+      case '5':
         navigate('/analytic')
         break
       case '5':

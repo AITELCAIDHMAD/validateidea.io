@@ -1,0 +1,43 @@
+.rr-controller__btns {
+  @apply flex items-center gap-[24px] p-[10px]  mb-[20px]  transition-colors duration-200 text-black dark:text-black;
+}
+
+.rr-controller__btns>button:first-child {
+  background-color: green !important;
+  color: white !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+.rr-player {
+  position: relative !important;
+  max-height: 100vh !important;
+  
+}
+
+.rr-player.rr-player__fullscreen {
+  padding-bottom: 80px !important;
+}
+
+.rr-controller {
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1000 !important;
+  padding: 8px !important;
+  margin: 0 !important;
+}
+
+@media (max-width: 768px) {
+  .rr-controller {
+    padding: 12px 8px !important;
+  }
+  
+  .rr-player.rr-player__fullscreen .rr-controller {
+    bottom: 0 !important;
+  }
+}
+
