@@ -27,38 +27,38 @@ const ProjectPage = lazy(() => import('./pages/project-page'))
 const SubmissionPage = lazy(() => import('./pages/submission-page'))
 const DomainPage = lazy(() => import('./pages/domain-page'))
 const AnalyticPage = lazy(() => import('./pages/analytic-page/AnalyticPage'))
-const RecordingPage = lazy(() => import('./pages/recording-page'))
+const RecordingPage = lazy(() => import('./pages/recording-page/RecordingPage'))
 
 type MenuItem = Required<MenuProps>['items'][number]
 
 const items: MenuItem[] = [
   {
-    key: '1',
+    key: 'dashboard',
     icon: <DashboardOutlined />,
     label: 'Dashboard',
   },
   {
-    key: '2',
+    key: 'project',
     icon: <FolderOutlined />,
     label: 'Projects',
   },
   {
-    key: '3',
+    key: 'submission',
     icon: <ProjectOutlined />,
     label: 'Submissions',
   },
   {
-    key: '4',
+    key: 'recording',
     icon: <VideoCameraOutlined />,
     label: 'Recordings',
   },
   {
-    key: '5',
+    key: 'analytic',
     icon: <BarChartOutlined />,
     label: 'Analytics',
   },
   {
-    key: '6',
+    key: 'domain',
     icon: <GlobalOutlined />,
     label: 'Domains',
   }
@@ -84,50 +84,51 @@ const profileMenuItems: MenuProps['items'] = [
 
 function AppLayout() {
   const [collapsed, setCollapsed] = useState(false)
-  const [selectedKey, setSelectedKey] = useState('1')
+  const [selectedKey, setSelectedKey] = useState('')
   const navigate = useNavigate()
   const location = useLocation()
   const { darkMode } = useTheme()
   const { logout } = useAuth()
   useEffect(() => {
     const pathToKeyMap: { [key: string]: string } = {
-      '/dashboard': '1',
-      '/project': '2',
-      '/submission': '3',
-      '/recording': '4',
-      '/analytic': '4',
-      '/domain': '5',
-      '/setting': '6',
+      '/dashboard': 'dashboard',
+      '/project': 'project',
+      '/submission': 'submission',
+      '/recording': 'recording',
+      '/analytic': 'analytic',
+      '/domain': 'domain',
+      '/setting': 'setting',
     }
     setTimeout(() => {
-      setSelectedKey(pathToKeyMap[location.pathname] || '1')
+      setSelectedKey(pathToKeyMap[location.pathname] || 'dashboard')
     }, 0)
   }, [location.pathname])
 
   const handleMenuClick: MenuProps['onClick'] = (e) => {
     switch (e.key) {
-      case '1':
+      case 'dashboard':
         navigate('/dashboard')
         break
-      case '2':
+      case 'project':
         navigate('/project')
         break
-      case '3':
+      case 'submission':
         navigate('/submission')
         break
-      case '4':
+      case 'recording':
         navigate('/recording')
         break
-      case '5':
+      case 'analytic':
         navigate('/analytic')
         break
-      case '5':
+      case 'domain':
         navigate('/domain')
         break
-      case '6':
+      case 'setting':
         navigate('/setting')
         break
       default:
+        throw new Error(`Invalid menu key: ${e.key}`)
         break
     }
   }
@@ -304,6 +305,7 @@ function AppLayout() {
                 <Route path="/submission" element={<SubmissionPage />} />
                 <Route path="/domain" element={<DomainPage />} />
                 <Route path="/analytic" element={<AnalyticPage />} />
+                <Route path="/recording" element={<RecordingPage />} />
               </Routes>
             </Suspense>
           </div>

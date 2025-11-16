@@ -1,6 +1,5 @@
 import { Splitter } from "antd";
 import React, { useCallback, useEffect } from 'react';
-import UserDetails from '../../components/userDetails';
 import { BASE_URL } from '../../config/config-front-end';
 import { useAuth } from '../../context/AuthContext';
 import { useGlobal } from '../../context/globalContext';
@@ -12,6 +11,7 @@ import RecordingTable, { RecordingResult } from './RecordingTable';
 
 import { unpackMultiple } from "msgpackr";
 import { useDeviceDetection } from '../../hooks/useDeviceDetection';
+import UserDetails from "../../ui-components/userDetails";
 
 
 interface RecordingEvent {
@@ -235,7 +235,7 @@ export default function RecordingPage() {
         }
 
 
-    }, [recordings, selectedRecording]) // eslint-disable-line react-hooks/exhaustive-deps
+    }, [recordings, selectedRecording])
 
 
 
@@ -245,18 +245,13 @@ export default function RecordingPage() {
     return (
         <div id="recording-page" className='flex flex-col w-full  rounded-[20px] p-[24px]'>
             <div className='flex flex-row justify-between align-center'>
-                {isDesktop && <MyBreadcrumb items={[{ title: 'Home' }, { title: 'Recordings' }]} />}
                 <TopHeader />
             </div>
 
-            {!selectedDomain && <ErrorBanner message={<><a href="/setting/domain?openModal=true" className="underline">Setup a Domain</a> to start watching recordings</>} />}
 
 
 
 
-            {selectedDomainObject?.enableRecording === false && (
-                <ShowDisabledFeatureBanner feature="Recording" />
-            )}
 
 
 
@@ -281,19 +276,7 @@ export default function RecordingPage() {
                     </div>
                 </Splitter.Panel>
 
-                <Splitter.Panel defaultSize="40%">
-                    <div className='min-w-[300px] h-[600px] overflow-hidden'>
-                        <DevToolComponent
-                            isLoading={isLoading}
-                            consoleLogs={consoleLogs}
-                            networks={networks}
-                            errors={errors}
-                            showLabel={true}
-                            events={events}
-                            recordingId={selectedRecording?.timestamp || ""}
-                        />
-                    </div>
-                </Splitter.Panel>
+
             </Splitter>
 
 

@@ -8,8 +8,7 @@ import { useTheme } from '../../context/ThemeContext';
 import CloseIcon from '../../ui-components/Button/CloseIcon';
 import './rrweb.css';
 
-// eslint-disable-next-line react-refresh/only-export-components
-export default ({ events, onShowNext, isLoading, enableShowNextRecording = false, setIsCurrentRecordingPlaying }: { events: any[] | null, onShowNext?: () => void, isLoading: boolean, enableShowNextRecording?: boolean, setIsCurrentRecordingPlaying?: (isPlaying: boolean) => void }) => {
+export default function PlayRecording({ events, onShowNext, isLoading, enableShowNextRecording = false, setIsCurrentRecordingPlaying }: { events: any[] | null, onShowNext?: () => void, isLoading: boolean, enableShowNextRecording?: boolean, setIsCurrentRecordingPlaying?: (isPlaying: boolean) => void }) {
   const playerRef = useRef<HTMLDivElement | null>(null);
   const playerInstanceRef = useRef<any>(null);
   const [showEndControls, setShowEndControls] = useState(false);
@@ -271,4 +270,4 @@ export default ({ events, onShowNext, isLoading, enableShowNextRecording = false
       </Modal>
     </div>
   );
-};
+}

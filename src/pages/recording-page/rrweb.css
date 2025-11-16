@@ -1,6 +1,5 @@
 .rr-controller__btns {
-  @apply flex items-center gap-[24px] p-[10px]  mb-[20px]  transition-colors duration-200 text-black dark:text-black;
-}
+  @apply flex items-center gap-[24px] p-[10px] mb-[20px] transition-colors duration-200 text-[#000];}
 
 .rr-controller__btns>button:first-child {
   background-color: green !important;
