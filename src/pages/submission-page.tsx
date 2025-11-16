@@ -1,6 +1,7 @@
 import { Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import GenericTable from '../ui-components/genericTable';
+import { useCallback } from 'react';
+import GenericTable from '../components/GenericTable';
 
 interface ProjectType {
     key: string;
@@ -74,7 +75,29 @@ export default function SubmissionPage() {
         },
     ];
 
+    const fetchData = useCallback(async (params: {
+        page: number;
+        pageSize: number;
+        column?: string;
+        searchText?: string;
+        globalSearch?: string;
+        filters?: Record<string, any>;
+    }) => {
+        console.log(params);
+        return {
+            data: data,
+            pagination: {
+                total: data.length,
+                pageSize: params.pageSize,
+                current: params.page,
+                totalPages: 1,
+            },
+        };
+    }, []);
 
+    const setData = useCallback((data: ProjectType[]) => {
+        console.log(data);
+    }, []);
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 p-6">
@@ -89,7 +112,7 @@ export default function SubmissionPage() {
 
                 </div>
 
-                <GenericTable columns={columns} data={data} searchPlaceholder="Search submissions by name or description" searchFields={['name', 'description']} pageSize={10} showSearch={true} totalLabel="submissions" />
+                <GenericTable columns={columns as ColumnsType<any>} data={data} tableKey="submissions" fetchData={fetchData} shouldRefetch={0} setData={setData} />
 
             </div>
         </div>

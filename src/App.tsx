@@ -25,7 +25,6 @@ const DashboardPage = lazy(() => import('./pages/dashboard-page'))
 const ProjectPage = lazy(() => import('./pages/project-page'))
 const SubmissionPage = lazy(() => import('./pages/submission-page'))
 const DomainPage = lazy(() => import('./pages/domain-page'))
-const SettingPage = lazy(() => import('./pages/setting-page'))
 const AnalyticPage = lazy(() => import('./pages/analytic-page/AnalyticPage'))
 
 type MenuItem = Required<MenuProps>['items'][number]
@@ -187,6 +186,12 @@ function AppLayout() {
             </div>
           )}
 
+          {collapsed && (
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 6L9 17l-5-5" stroke={darkMode ? '#f5f5f5' : '#1a1a1a'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          )}
+
           {!collapsed && (
             <Button
               type="text"
@@ -274,8 +279,8 @@ function AppLayout() {
         height: '100vh',
         overflow: 'auto',
       }}>
-        <Content style={{ margin: '24px' }}>
-          <div className={`p-8 min-h-[360px] rounded-xl ${darkMode
+        <Content>
+          <div className={` min-h-[360px] rounded-xl ${darkMode
             ? 'bg-[#111111] shadow-[0_4px_12px_rgba(0,0,0,0.5)] border border-[#1f1f1f]'
             : 'bg-white shadow-[0_1px_3px_rgba(0,0,0,0.1)]'
             }`}>
@@ -287,7 +292,6 @@ function AppLayout() {
                 <Route path="/project" element={<ProjectPage />} />
                 <Route path="/submission" element={<SubmissionPage />} />
                 <Route path="/domain" element={<DomainPage />} />
-                <Route path="/setting" element={<SettingPage />} />
                 <Route path="/analytic" element={<AnalyticPage />} />
               </Routes>
             </Suspense>

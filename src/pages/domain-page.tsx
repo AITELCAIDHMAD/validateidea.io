@@ -1,7 +1,8 @@
-import { PlusOutlined } from '@ant-design/icons';
-import { Button, Tag } from 'antd';
+import { Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import GenericTable from '../ui-components/genericTable';
+import { useCallback } from 'react';
+import GenericTable from '../components/GenericTable';
+import AddButton from '../ui-components/Button/AddButton';
 
 interface DomainType {
     key: string;
@@ -79,6 +80,29 @@ export default function DomainPage() {
         // Add logic to open modal or navigate to create domain page
     };
 
+    const fetchData = useCallback(async (params: {
+        page: number;
+        pageSize: number;
+        column?: string;
+        searchText?: string;
+        globalSearch?: string;
+        filters?: Record<string, any>;
+    }) => {
+        console.log(params);
+        return {
+            data: data,
+            pagination: {
+                total: data.length,
+                pageSize: params.pageSize,
+                current: params.page,
+                totalPages: 1,
+            },
+        };
+    }, []);
+
+    const setData = useCallback((data: DomainType[]) => {
+        console.log(data);
+    }, []);
     return (
         <div className="min-h-screen p-6">
             <div className="max-w-7xl mx-auto">
@@ -86,21 +110,15 @@ export default function DomainPage() {
 
                 <div className="flex justify-between items-center mb-8">
                     <div>
-                        <h1 className="text-3xl font-bold mb-2">Domains</h1>
-                        <p>Manage and organize your domains</p>
                     </div>
-                    <Button
-                        type="primary"
-                        icon={<PlusOutlined />}
+                    <AddButton
                         onClick={handleAddDomain}
-                        size="large"
-                        className="shadow-lg hover:shadow-xl transition-shadow"
-                    >
-                        Add New Domain
-                    </Button>
+                        text="Add New Domain"
+
+                    />
                 </div>
 
-                <GenericTable columns={columns} data={data} searchPlaceholder="Search domains by name or description" searchFields={['name', 'description']} pageSize={10} showSearch={true} totalLabel="domains" />
+                <GenericTable columns={columns as ColumnsType<any>} data={data} tableKey="domains" fetchData={fetchData} shouldRefetch={0} setData={setData} />
             </div>
         </div>
     );

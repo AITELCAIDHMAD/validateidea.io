@@ -13,7 +13,7 @@ interface GenericTableProps<T> {
     totalLabel?: string;
 }
 
-export default function GenericTable<T extends { key: string }>({
+export default function SimpleGenericTable<T extends { key: string }>({
     columns,
     data,
     searchPlaceholder = 'Search...',
