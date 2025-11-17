@@ -4,6 +4,7 @@ import type { ColumnsType } from 'antd/es/table';
 import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import GenericTable from '../components/GenericTable';
+import { useGlobal } from '../context/globalContext';
 import AddButton from '../ui-components/Button/AddButton';
 
 interface ProjectType {
@@ -16,6 +17,7 @@ interface ProjectType {
 
 export default function ProjectPage() {
     const navigate = useNavigate();
+    const setCollapsed = useGlobal((state) => state.setCollapsed);
     const [openTemplateModal, setOpenTemplateModal] = useState(false);
     const [openCreateNewProjectModal, setOpenCreateNewProjectModal] = useState(false);
     const columns: ColumnsType<ProjectType> = [
@@ -158,7 +160,10 @@ export default function ProjectPage() {
                         <p className="text-gray-600 dark:text-gray-400">Manage and organize your projects</p>
                     </div>
                     <AddButton
-                        onClick={() => navigate('/project/create')}
+                        onClick={() => {
+                            setCollapsed(true);
+                            navigate('/project/create')
+                        }}
                         text="Add New Project"
                     />
                 </div>

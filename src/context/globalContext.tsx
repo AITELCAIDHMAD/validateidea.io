@@ -36,6 +36,11 @@ export type TimeName =
     | 'lastyear';
 
 interface GlobalStore {
+
+
+    collapsed: boolean;
+    setCollapsed: (collapsed: boolean) => void;
+
     selectedDomain: string | null;
     setSelectedDomain: (domain: string) => void;
 
@@ -147,6 +152,7 @@ interface GlobalStore {
 }
 
 type PersistedState = Pick<GlobalStore,
+    'collapsed' |
     'selectedDomain' |
     'selectedDomainObject' |
     'selectedFilters' |
@@ -183,6 +189,12 @@ export const useGlobal = create<GlobalStore>()(
     devtools(
         (set, get) => ({
             // persisted states
+            collapsed: false,
+            setCollapsed: (collapsed) => {
+                localStorage.setItem('collapsed', String(collapsed));
+                set({ collapsed: collapsed });
+            },
+
             selectedDomain: !isEmpty(localStorage.getItem('selectedDomain')) ? localStorage.getItem('selectedDomain') : null,
             setSelectedDomain: (domain) => {
                 localStorage.setItem('selectedDomain', domain);

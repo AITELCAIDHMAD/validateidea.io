@@ -1,6 +1,7 @@
 import grapesjs, { Editor } from 'grapesjs';
 import gjsBlocksBasic from 'grapesjs-blocks-basic';
 import gjsNavbar from 'grapesjs-navbar';
+import gjsPluginExport from 'grapesjs-plugin-export';
 import gjsPluginForms from 'grapesjs-plugin-forms';
 import gjsPresetWebpage from 'grapesjs-preset-webpage';
 import gjsStyleBg from 'grapesjs-style-bg';
@@ -31,6 +32,7 @@ export default function EditTemplateStep2({ templateData }: { templateData: Temp
                     gjsTooltip,
                     gjsTyped,
                     gjsStyleBg,
+                    gjsPluginExport,
                 ],
                 pluginsOpts: {
                     [gjsPresetWebpage as any]: {
@@ -43,6 +45,9 @@ export default function EditTemplateStep2({ templateData }: { templateData: Temp
                     [gjsBlocksBasic as any]: {},
                     [gjsPluginForms as any]: {},
                     [gjsNavbar as any]: {},
+                    [gjsPluginExport as any]: {
+                        inlineCss: true,
+                    },
                 },
                 canvas: {
                     styles: [
@@ -229,6 +234,27 @@ export default function EditTemplateStep2({ templateData }: { templateData: Temp
                     tm.render();
                 },
             });
+
+            // Force inline CSS styles
+            editorRef.current.on('component:update', (component) => {
+                const styles = component.getStyle();
+                if (Object.keys(styles).length > 0) {
+                    component.addStyle(styles);
+                }
+            });
+
+            // Convert existing styles to inline on load
+            const components = editorRef.current.getComponents();
+            components.forEach((component: any) => {
+                const convertToInline = (comp: any) => {
+                    const styles = comp.getStyle();
+                    if (Object.keys(styles).length > 0) {
+                        comp.addStyle(styles);
+                    }
+                    comp.components().forEach(convertToInline);
+                };
+                convertToInline(component);
+            });
         }
 
         return () => {
@@ -248,26 +274,31 @@ export default function EditTemplateStep2({ templateData }: { templateData: Temp
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'center',
-                    padding: '10px 20px',
                     backgroundColor: '#444',
                     color: '#fff',
                     borderBottom: '1px solid #333'
                 }}>
-                    <div className="panel__devices"></div>
-                    <div className="panel__switcher"></div>
+                    <div style={{ display: 'inline-block' }}>
+                        <div className="panel__devices"></div>
+                    </div>
+                    <div style={{ display: 'inline-block' }}>
+                        <div className="panel__switcher"></div>
+                    </div>
                 </div>
                 <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
                     <div style={{ flex: 1 }}>
                         <div ref={containerRef} style={{ height: '100%', width: '100%' }} />
                     </div>
-                    <div className="panel__right" style={{
-                        width: '250px',
+                    <div style={{
+                        width: '150px',
                         backgroundColor: '#f8f8f8',
                         borderLeft: '1px solid #ddd',
                         overflow: 'auto'
                     }}>
-                        <div id="styles" style={{ padding: '10px' }}></div>
-                        <div id="traits" style={{ padding: '10px' }}></div>
+                        <div className="panel__right" style={{ height: '100%' }}>
+                            <div id="traits" style={{ padding: '3px' }}></div>
+                            <div id="styles" style={{ padding: '5px' }}></div>
+                        </div>
                     </div>
                 </div>
             </div>

@@ -46,11 +46,18 @@ export default function SelectTemplateStep({ onSelect }: SelectTemplateStepProps
 
     useEffect(() => {
 
-        STATIC_TEMPLATES.forEach(async template => {
+        STATIC_TEMPLATES.forEach(async (template, index) => {
             const html = await fetchTemplates(template.id);
             template.html = html;
             setTemplates(prev => [...prev, template]);
+
+            if (index === 0) {
+                onSelect(template);
+            }
+
         });
+
+
     }, []);
 
 

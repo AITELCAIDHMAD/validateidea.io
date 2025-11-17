@@ -16,6 +16,7 @@ import { Button, Dropdown, Layout, Menu } from 'antd'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext'
+import { useGlobal } from './context/globalContext'
 import { ThemeProvider, useTheme } from './context/ThemeContext'
 import DarkMode from './ui-components/DarkMode'
 import ProfileComponent from './ui-components/ProfileComponent'
@@ -115,12 +116,16 @@ const profileMenuItems: MenuProps['items'] = [
 ]
 
 function AppLayout() {
-  const [collapsed, setCollapsed] = useState(false)
+  const collapsed = useGlobal((state) => state.collapsed)
+  const setCollapsed = useGlobal((state) => state.setCollapsed)
   const [selectedKey, setSelectedKey] = useState('')
   const navigate = useNavigate()
   const location = useLocation()
   const { darkMode } = useTheme()
   const { logout } = useAuth()
+
+
+
 
   useEffect(() => {
     // Generate path to key map from routes config

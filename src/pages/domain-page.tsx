@@ -1,7 +1,8 @@
 import { Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import GenericTable from '../components/GenericTable';
+import AddDomainModal from '../modals/AddDomain';
 import AddButton from '../ui-components/Button/AddButton';
 
 interface DomainType {
@@ -13,6 +14,7 @@ interface DomainType {
 }
 
 export default function DomainPage() {
+    const [openAddDomainModal, setOpenAddDomainModal] = useState(false);
     const columns: ColumnsType<DomainType> = [
         {
             title: 'Name',
@@ -76,8 +78,7 @@ export default function DomainPage() {
     ];
 
     const handleAddDomain = () => {
-        console.log('Add new domain');
-        // Add logic to open modal or navigate to create domain page
+        setOpenAddDomainModal(true);
     };
 
     const fetchData = useCallback(async (params: {
@@ -120,6 +121,8 @@ export default function DomainPage() {
 
                 <GenericTable columns={columns as ColumnsType<any>} data={data} tableKey="domains" fetchData={fetchData} shouldRefetch={0} setData={setData} />
             </div>
+
+            {openAddDomainModal && <AddDomainModal open={openAddDomainModal} onClose={() => setOpenAddDomainModal(false)} onComplete={() => { }} />}
         </div>
     );
 }
