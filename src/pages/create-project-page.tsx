@@ -2,7 +2,9 @@ import { ArrowLeftOutlined, ArrowRightOutlined, SaveOutlined } from "@ant-design
 import { Button } from "antd";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import { useGlobal } from "../context/globalContext";
+import PricingModal from "../modals/PricingModal";
 import CustomizeTemplateAI from "../modals/project-steps/CustomizeTemplateAI";
 import EditTemplateStep2 from "../modals/project-steps/EditTemplateStep";
 import ProjectDetailsStep from "../modals/project-steps/ProjectDetailsStep";
@@ -10,6 +12,9 @@ import SelectTemplateStep, { Template } from "../modals/project-steps/SelectTemp
 import { showSuccess } from "../notification/notification";
 
 export default function CreateProjectPage() {
+    const [openPricingModal, setOpenPricingModal] = useState(false);
+
+    const { userData } = useAuth();
     const [currentStep, setCurrentStep] = useState(0);
     const [templateData, setTemplateData] = useState<Template | null>(null);
     const navigate = useNavigate();
@@ -52,6 +57,13 @@ export default function CreateProjectPage() {
     };
 
     const handleFinish = () => {
+        if (!userData?.isPaid) {
+            setOpenPricingModal(true);
+            return;
+        }
+
+
+
         showSuccess('Project created successfully');
         setCollapsed(false);
         navigate('/project');
@@ -100,6 +112,7 @@ export default function CreateProjectPage() {
 
                 </div>
             </div>
+            {openPricingModal && <PricingModal onClose={() => setOpenPricingModal(false)} />}
         </div >
     )
 }

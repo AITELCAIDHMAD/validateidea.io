@@ -30,7 +30,7 @@ export interface UserData {
   role?: UserRole;
   from?: string;
 
-  isExpired?: boolean;
+  isPaid?: boolean;
   domains?: string[];
 
 
