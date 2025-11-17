@@ -60,14 +60,10 @@ export default function CreateProjectPage() {
     return (
         <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800">
 
-            <div className="max-w-7xl mx-auto">
-                <div className="flex justify-between items-center mb-8">
-                    <div>
-                        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Create Project</h1>
-                    </div>
-                </div>
+            <div >
 
-                <div className="flex justify-between items-center mb-8">
+
+                <div className="flex justify-between items-center p-[50px]">
                     <div>
                         {currentStep > 0 && <Button
                             onClick={handlePrevious}
@@ -98,13 +94,12 @@ export default function CreateProjectPage() {
                 </div>
 
                 <div className="bg-white dark:bg-gray-800  rounded-lg shadow-md">
-                    <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">{steps[currentStep].title}</h2>
-                    <div className="mb-6">
+                    <div className="w-full h-full">
                         {steps[currentStep].content}
                     </div>
 
                 </div>
             </div>
-        </div>
+        </div >
     )
 }

@@ -1,4 +1,4 @@
-import { EyeOutlined } from '@ant-design/icons';
+import { CheckOutlined, EyeOutlined } from '@ant-design/icons';
 import { Button, Input, Modal, Tag } from 'antd';
 import { useEffect, useState } from 'react';
 import { useTheme } from '../../context/ThemeContext';
@@ -89,100 +89,168 @@ export default function SelectTemplateStep({ onSelect }: SelectTemplateStepProps
     };
 
     return (
-        <div className="w-full h-full">
-            <div className="mb-6 flex gap-4 items-center">
-                <Input.Search
-                    placeholder="Search templates..."
-                    value={searchText}
-                    onChange={(e) => setSearchText(e.target.value)}
-                    className={`flex-shrink-0 w-64 max-w-[200px] ${darkMode ? 'dark:bg-gray-700 dark:text-gray-100 dark:border-gray-600' : ''}`}
-                    size="large"
-                />
-                <div className="flex flex-wrap gap-2 flex-1">
-                    {allTags.map((tag) => (
-                        <Tag
-                            key={tag}
-                            onClick={() => handleTagClick(tag)}
-                            className={`cursor-pointer transition-all ${selectedTags.includes(tag)
-                                ? 'bg-blue-500 text-white border-blue-500'
-                                : 'bg-gray-100 text-gray-700 border-gray-300 hover:bg-blue-500 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-600 dark:hover:bg-blue-500'
-                                }`}
-                        >
-                            {tag}
-                        </Tag>
-                    ))}
+        <div className="w-full h-full px-8 py-10 bg-gradient-to-br from-gray-50 via-white to-gray-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+            <div className="max-w-7xl mx-auto">
+                <div className="mb-10 text-center">
+                    <h2 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-3">
+                        Choose Your Perfect Template
+                    </h2>
+                    <p className="text-lg text-gray-600 dark:text-gray-400">
+                        Select a stunning template to kickstart your project
+                    </p>
                 </div>
-            </div>
-            <div className="grid grid-cols-2 gap-6">
-                {filteredTemplates.map((template) => (
-                    <div
-                        key={template.id}
-                        onClick={() => handleTemplateSelect(template)}
-                        className={`cursor-pointer rounded-lg border-2 transition-all duration-200 ${selectedTemplate === template.id
-                            ? 'border-green-500 shadow-lg shadow-green-500/20'
-                            : 'border-gray-200 hover:border-gray-500 dark:border-gray-700 dark:hover:border-gray-500'
-                            } bg-white dark:bg-gray-800`}
-                    >
-                        <div className="p-4 border-b border-gray-200 dark:border-gray-700">
-                            <div className="flex justify-between items-start">
-                                <h3 className="font-semibold text-lg text-gray-900 dark:text-gray-100">
-                                    {template.name}
-                                </h3>
-                                <div className="flex items-center gap-2">
+
+                <div className="mb-8 space-y-4">
+                    <div className="flex justify-center">
+                        <Input.Search
+                            placeholder="Search templates..."
+                            value={searchText}
+                            onChange={(e) => setSearchText(e.target.value)}
+                            className={`w-full max-w-md shadow-lg rounded-full ${darkMode ? 'dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700' : 'bg-white'}`}
+                            size="large"
+                            style={{ borderRadius: '9999px' }}
+                        />
+                    </div>
+
+                    <div className="flex flex-wrap gap-2 justify-center">
+                        {allTags.map((tag) => (
+                            <Tag
+                                key={tag}
+                                onClick={() => handleTagClick(tag)}
+                                className={`cursor-pointer transition-all duration-300 px-4 py-1.5 rounded-full text-sm font-medium ${selectedTags.includes(tag)
+                                    ? 'bg-gradient-to-r from-blue-500 to-purple-500 text-white border-transparent shadow-lg scale-105'
+                                    : 'bg-white text-gray-700 border-gray-200 hover:border-blue-400 hover:shadow-md dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700 dark:hover:border-blue-500'
+                                    }`}
+                            >
+                                {tag}
+                            </Tag>
+                        ))}
+                    </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {filteredTemplates.map((template) => (
+                        <div
+                            key={template.id}
+                            className={`group cursor-pointer rounded-2xl overflow-hidden transition-all duration-300 transform hover:scale-105 hover:-translate-y-2 ${selectedTemplate === template.id
+                                ? 'border-2 border-blue-500 shadow-2xl shadow-blue-500/30'
+                                : 'ring-1 ring-gray-200 hover:ring-blue-400 hover:shadow-2xl dark:ring-gray-700 dark:hover:ring-blue-500'
+                                } bg-white dark:bg-gray-800`}
+                        >
+                            <div className="relative">
+                                <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 flex items-center justify-center gap-3">
                                     <Button
-                                        type="text"
+                                        type="primary"
+                                        size="large"
                                         icon={<EyeOutlined />}
                                         onClick={(e) => handlePreview(template, e)}
-                                        className="dark:text-gray-300 dark:hover:text-blue-400"
-                                    />
-                                    <div className="flex flex-wrap gap-1 justify-end">
-                                        {template.tags.map((tag) => (
-                                            <Tag key={tag} className="dark:bg-gray-700 dark:text-gray-300 dark:border-gray-600">
-                                                {tag}
-                                            </Tag>
-                                        ))}
+                                        className="shadow-lg bg-white text-blue-600 hover:bg-blue-500 hover:text-white border-0"
+                                    >
+                                        Preview
+                                    </Button>
+                                    <Button
+                                        type="primary"
+                                        size="large"
+                                        icon={<CheckOutlined />}
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            handleTemplateSelect(template);
+                                        }}
+                                        className="shadow-lg bg-gradient-to-r from-blue-500 to-purple-500 border-0"
+                                    >
+                                        Select
+                                    </Button>
+                                </div>
+
+                                {selectedTemplate === template.id && (
+                                    <div className="absolute top-3 left-3 z-20">
+                                        <div className="bg-green-500 text-white px-3 py-1 rounded-full text-xs font-semibold shadow-lg flex items-center gap-1">
+                                            <span>✓</span> Selected
+                                        </div>
                                     </div>
+                                )}
+
+                                <div className="overflow-hidden bg-gray-100 dark:bg-gray-900">
+                                    <IframeViewer html={template.html} viewport="mobile" maxHight={400} />
+                                </div>
+                            </div>
+
+                            <div className="p-5">
+                                <h3 className="font-bold text-xl text-gray-900 dark:text-gray-100 mb-3 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                                    {template.name}
+                                </h3>
+
+                                <div className="flex flex-wrap gap-1.5">
+                                    {template.tags.slice(0, 3).map((tag) => (
+                                        <Tag
+                                            key={tag}
+                                            className="text-xs px-2 py-0.5 rounded-md bg-gradient-to-r from-blue-50 to-purple-50 text-blue-700 border-blue-200 dark:from-gray-700 dark:to-gray-700 dark:text-blue-400 dark:border-gray-600"
+                                        >
+                                            {tag}
+                                        </Tag>
+                                    ))}
+                                    {template.tags.length > 3 && (
+                                        <Tag className="text-xs px-2 py-0.5 rounded-md bg-gray-100 text-gray-600 border-gray-200 dark:bg-gray-700 dark:text-gray-400 dark:border-gray-600">
+                                            +{template.tags.length - 3}
+                                        </Tag>
+                                    )}
                                 </div>
                             </div>
                         </div>
-                        <div className="p-4">
-                            <IframeViewer html={template.html} viewport="mobile" maxHight={400} />
-                        </div>
-                    </div>
-                ))}
-            </div>
-            {filteredTemplates.length === 0 && (
-                <div className="text-center py-12 text-gray-500 dark:text-gray-400">
-                    No templates found matching your criteria
+                    ))}
                 </div>
-            )}
+
+                {filteredTemplates.length === 0 && (
+                    <div className="text-center py-20">
+                        <div className="text-6xl mb-4">🔍</div>
+                        <h3 className="text-2xl font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                            No templates found
+                        </h3>
+                        <p className="text-gray-500 dark:text-gray-400">
+                            Try adjusting your search or filters
+                        </p>
+                    </div>
+                )}
+            </div>
 
             <Modal
-                title={previewTemplate?.name}
+                title={
+                    <div className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                        {previewTemplate?.name}
+                    </div>
+                }
                 open={isPreviewOpen}
                 onCancel={() => setIsPreviewOpen(false)}
                 width="90%"
                 footer={[
-                    <Button key="close" onClick={() => setIsPreviewOpen(false)}>
+                    <Button
+                        key="close"
+                        onClick={() => setIsPreviewOpen(false)}
+                        size="large"
+                        className="rounded-lg"
+                    >
                         Close
                     </Button>,
                     <Button
                         key="select"
                         type="primary"
+                        size="large"
                         onClick={() => {
                             if (previewTemplate) {
                                 handleTemplateSelect(previewTemplate);
                                 setIsPreviewOpen(false);
                             }
                         }}
+                        className="rounded-lg bg-gradient-to-r from-blue-500 to-purple-500 border-0 shadow-lg"
                     >
                         Select Template
                     </Button>
                 ]}
                 className={darkMode ? 'dark:bg-gray-800' : ''}
+                style={{ top: 20 }}
             >
                 {previewTemplate && (
-                    <div className="w-full">
+                    <div className="w-full rounded-lg overflow-hidden shadow-2xl">
                         <IframeViewer html={previewTemplate.html} viewport="desktop" />
                     </div>
                 )}

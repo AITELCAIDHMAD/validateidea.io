@@ -12,7 +12,7 @@ import {
   VideoCameraOutlined
 } from '@ant-design/icons'
 import type { MenuProps } from 'antd'
-import { Button, Dropdown, Layout, Menu } from 'antd'
+import { App as AntApp, Button, Dropdown, Layout, Menu, Tooltip } from 'antd'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext'
@@ -337,13 +337,35 @@ function AppLayout() {
 
 function App() {
   return (
-    <ThemeProvider>
-      <AuthProvider>
-        <BrowserRouter>
-          <AppLayout />
-        </BrowserRouter>
-      </AuthProvider>
-    </ThemeProvider>
+    <AntApp>
+      <ThemeProvider>
+        <AuthProvider>
+          <BrowserRouter>
+            <AppLayout />
+            <AppLayout />
+
+            <Tooltip
+              id="global"
+              style={{
+                zIndex: 99999999,
+                backgroundColor: 'rgba(0, 0, 0, 0.9)',
+                color: 'white',
+                borderRadius: '6px',
+                padding: '6px 10px',
+                fontSize: '12px',
+                fontWeight: '400',
+                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.2)',
+                maxWidth: '200px',
+                wordWrap: 'break-word'
+              }}
+              className="!bg-main-dark dark:!bg-gray-700 !text-white !rounded-md"
+            />
+
+
+          </BrowserRouter>
+        </AuthProvider>
+      </ThemeProvider>
+    </AntApp>
   )
 }
 

@@ -274,7 +274,7 @@ export default function EditTemplateStep2({ templateData }: { templateData: Temp
     return (
 
         <>
-            <div style={{ height: '100vh', width: '105%', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ height: '100vh', width: '100%', display: 'flex', flexDirection: 'column' }}>
                 <div style={{
                     display: 'flex',
                     justifyContent: 'space-between',
@@ -297,20 +297,23 @@ export default function EditTemplateStep2({ templateData }: { templateData: Temp
                         borderRight: '1px solid #ddd',
                         overflow: 'auto'
                     }}>
-                        <div id="blocks" style={{ padding: '10px' }}></div>
+                        <div id="blocks" style={{ padding: '0px' }}></div>
                     </div>
                     <div style={{ flex: 1 }}>
                         <div ref={containerRef} style={{ height: '100%', width: '100%' }} />
+
                     </div>
                     <div style={{
-                        width: '250px',
+                        width: '200px',
                         backgroundColor: '#f8f8f8',
                         borderLeft: '1px solid #ddd',
                         overflow: 'auto'
                     }}>
                         <div className="panel__right" style={{ height: '100%' }}>
-                            <div id="traits" style={{ padding: '10px' }}></div>
-                            <div id="styles" style={{ padding: '10px' }}></div>
+                            <div id="traits" style={{ padding: '0px' }}></div>
+                            <div id="styles" style={{ padding: '0px' }}></div>
+                            <div id="attributes" style={{ padding: '0px' }}></div>
+                            <div id="settings" style={{ padding: '0px' }}></div>
                         </div>
                     </div>
                 </div>
