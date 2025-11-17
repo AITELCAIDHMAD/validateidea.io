@@ -4,6 +4,7 @@ import { Card, Input, Radio, Upload } from 'antd';
 import { Controller, useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { useTheme } from '../../context/ThemeContext';
+import { Template } from './SelectTemplateStep';
 
 const projectDetailsSchema = z.object({
     projectName: z.string().min(1, 'Project name is required').max(100, 'Project name must be less than 100 characters'),
@@ -22,9 +23,10 @@ type ProjectDetailsFormData = z.infer<typeof projectDetailsSchema>;
 
 interface ProjectDetailsStepProps {
     onDataChange?: (data: ProjectDetailsFormData) => void;
+    projectData?: Template | null;
 }
 
-export default function ProjectDetailsStep({ onDataChange }: ProjectDetailsStepProps) {
+export default function ProjectDetailsStep({ onDataChange, projectData }: ProjectDetailsStepProps) {
     const { darkMode } = useTheme();
 
     const {
@@ -34,13 +36,13 @@ export default function ProjectDetailsStep({ onDataChange }: ProjectDetailsStepP
     } = useForm<ProjectDetailsFormData>({
         resolver: zodResolver(projectDetailsSchema),
         defaultValues: {
-            projectName: '',
-            subdomain: '',
-            description: '',
-            visibility: 'public',
-            seoTitle: '',
-            seoDescription: '',
-            seoKeywords: '',
+            projectName: projectData?.projectName || '',
+            subdomain: projectData?.subdomain || '',
+            description: projectData?.description || '',
+            visibility: projectData?.visibility as 'public' | 'private' || 'public',
+            seoTitle: projectData?.seoTitle || '',
+            seoDescription: projectData?.seoDescription || '',
+            seoKeywords: projectData?.seoKeywords || '',
         },
         mode: 'onChange',
     });

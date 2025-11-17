@@ -7,34 +7,22 @@ import gjsStyleBg from 'grapesjs-style-bg';
 import gjsTooltip from 'grapesjs-tooltip';
 import gjsTyped from 'grapesjs-typed';
 import 'grapesjs/dist/css/grapes.min.css';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import CustomizeTemplateAI from './CustomizeTemplateAI';
+import { Template } from './SelectTemplateStep';
 
-export default function EditTemplateStep2() {
+export default function EditTemplateStep2({ templateData }: { templateData: Template | null }) {
     const editorRef = useRef<Editor | null>(null);
     const containerRef = useRef<HTMLDivElement>(null);
-    const [templateHtml, setTemplateHtml] = useState<string>('');
 
     useEffect(() => {
-        // Fetch the HTML template
-        fetch('http://localhost:5173/templates/landing-page1.html')
-            .then(response => response.text())
-            .then(html => {
-                setTemplateHtml(html);
-            })
-            .catch(error => {
-                console.error('Error loading template:', error);
-            });
-    }, []);
-
-    useEffect(() => {
-        if (containerRef.current && !editorRef.current && templateHtml) {
+        if (containerRef.current && !editorRef.current && templateData?.html) {
             editorRef.current = grapesjs.init({
                 container: containerRef.current,
                 height: '100vh',
                 width: '100%',
                 storageManager: false,
-                components: templateHtml,
+                components: templateData?.html || '',
                 plugins: [
                     gjsPresetWebpage,
                     gjsBlocksBasic,
@@ -249,12 +237,12 @@ export default function EditTemplateStep2() {
                 editorRef.current = null;
             }
         };
-    }, [templateHtml]);
+    }, [templateData?.html]);
 
     return (
 
         <>
-            <CustomizeTemplateAI templateHtml={templateHtml} showPreview={false} />
+            <CustomizeTemplateAI templateData={templateData || null} showPreview={false} />
             <div style={{ height: '100vh', width: '100%', display: 'flex', flexDirection: 'column' }}>
                 <div style={{
                     display: 'flex',

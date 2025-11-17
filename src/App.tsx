@@ -28,41 +28,73 @@ const SubmissionPage = lazy(() => import('./pages/submission-page'))
 const DomainPage = lazy(() => import('./pages/domain-page'))
 const AnalyticPage = lazy(() => import('./pages/analytic-page/AnalyticPage'))
 const RecordingPage = lazy(() => import('./pages/recording-page/RecordingPage'))
-
+const CreateProjectPage = lazy(() => import('./pages/create-project-page'))
 type MenuItem = Required<MenuProps>['items'][number]
 
-const items: MenuItem[] = [
+// Define routes configuration in one place
+const routesConfig = [
   {
     key: 'dashboard',
+    path: '/dashboard',
     icon: <DashboardOutlined />,
     label: 'Dashboard',
+    component: DashboardPage,
   },
   {
     key: 'project',
+    path: '/project',
     icon: <FolderOutlined />,
     label: 'Projects',
+    component: ProjectPage,
   },
   {
     key: 'submission',
+    path: '/submission',
     icon: <ProjectOutlined />,
     label: 'Submissions',
+    component: SubmissionPage,
   },
   {
     key: 'recording',
+    path: '/recording',
     icon: <VideoCameraOutlined />,
     label: 'Recordings',
+    component: RecordingPage,
   },
   {
     key: 'analytic',
+    path: '/analytic',
     icon: <BarChartOutlined />,
     label: 'Analytics',
+    component: AnalyticPage,
   },
   {
     key: 'domain',
+    path: '/domain',
     icon: <GlobalOutlined />,
     label: 'Domains',
-  }
+    component: DomainPage,
+  },
+  {
+    key: 'create-project',
+    path: '/project/create',
+    icon: <GlobalOutlined />,
+    label: 'Create Project',
+    component: CreateProjectPage,
+    hideInMenu: true,
+    parentKey: 'project',
+  },
 ]
+
+// Generate menu items from routes config
+const items: MenuItem[] = routesConfig.map((route) => {
+  if (route.hideInMenu) return null
+  return {
+    key: route.key,
+    icon: route.icon,
+    label: route.label
+  }
+}).filter(Boolean) as MenuItem[]
 
 const profileMenuItems: MenuProps['items'] = [
   {
@@ -89,47 +121,28 @@ function AppLayout() {
   const location = useLocation()
   const { darkMode } = useTheme()
   const { logout } = useAuth()
+
   useEffect(() => {
-    const pathToKeyMap: { [key: string]: string } = {
-      '/dashboard': 'dashboard',
-      '/project': 'project',
-      '/submission': 'submission',
-      '/recording': 'recording',
-      '/analytic': 'analytic',
-      '/domain': 'domain',
-      '/setting': 'setting',
-    }
+    // Generate path to key map from routes config
+    const pathToKeyMap: { [key: string]: string } = routesConfig.reduce((acc, route) => {
+      acc[route.path] = route.key
+      return acc
+    }, {} as { [key: string]: string })
+
     setTimeout(() => {
-      setSelectedKey(pathToKeyMap[location.pathname] || 'dashboard')
+      const currentRoute = routesConfig.find(r => r.path === location.pathname)
+      const keyToSelect = currentRoute?.parentKey || pathToKeyMap[location.pathname] || 'dashboard'
+      setSelectedKey(keyToSelect)
     }, 0)
   }, [location.pathname])
 
   const handleMenuClick: MenuProps['onClick'] = (e) => {
-    switch (e.key) {
-      case 'dashboard':
-        navigate('/dashboard')
-        break
-      case 'project':
-        navigate('/project')
-        break
-      case 'submission':
-        navigate('/submission')
-        break
-      case 'recording':
-        navigate('/recording')
-        break
-      case 'analytic':
-        navigate('/analytic')
-        break
-      case 'domain':
-        navigate('/domain')
-        break
-      case 'setting':
-        navigate('/setting')
-        break
-      default:
-        throw new Error(`Invalid menu key: ${e.key}`)
-        break
+    // Find route by key and navigate
+    const route = routesConfig.find(r => r.key === e.key)
+    if (route) {
+      navigate(route.path)
+    } else {
+      throw new Error(`Invalid menu key: ${e.key}`)
     }
   }
 
@@ -299,13 +312,15 @@ function AppLayout() {
             <Suspense fallback={<div className={darkMode ? 'text-[#e0e0e0]' : 'text-black'}>Loading...</div>}>
               <Routes>
                 <Route path="/" element={<Navigate to="/dashboard" replace />} />
+                {/* Generate routes dynamically from config */}
+                {routesConfig.map(route => (
+                  <Route
+                    key={route.key}
+                    path={route.path}
+                    element={<route.component />}
+                  />
+                ))}
                 <Route path="*" element={<div className="text-center p-12"><h1 className="text-7xl font-bold text-[#999]">404</h1><p className="text-lg text-[#666]">Page not found</p></div>} />
-                <Route path="/dashboard" element={<DashboardPage />} />
-                <Route path="/project" element={<ProjectPage />} />
-                <Route path="/submission" element={<SubmissionPage />} />
-                <Route path="/domain" element={<DomainPage />} />
-                <Route path="/analytic" element={<AnalyticPage />} />
-                <Route path="/recording" element={<RecordingPage />} />
               </Routes>
             </Suspense>
           </div>

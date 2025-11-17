@@ -2,8 +2,8 @@ import { DeleteOutlined, EditOutlined, EyeOutlined } from '@ant-design/icons';
 import { Button, Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { useCallback, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import GenericTable from '../components/GenericTable';
-import CreateNewProjectModal from '../modals/CreateNewProjectModal';
 import AddButton from '../ui-components/Button/AddButton';
 
 interface ProjectType {
@@ -15,6 +15,7 @@ interface ProjectType {
 }
 
 export default function ProjectPage() {
+    const navigate = useNavigate();
     const [openTemplateModal, setOpenTemplateModal] = useState(false);
     const [openCreateNewProjectModal, setOpenCreateNewProjectModal] = useState(false);
     const columns: ColumnsType<ProjectType> = [
@@ -157,14 +158,13 @@ export default function ProjectPage() {
                         <p className="text-gray-600 dark:text-gray-400">Manage and organize your projects</p>
                     </div>
                     <AddButton
-                        onClick={handleAddProject}
+                        onClick={() => navigate('/project/create')}
                         text="Add New Project"
                     />
                 </div>
 
                 <GenericTable columns={columns as ColumnsType<any>} data={data} tableKey="projects" fetchData={fetchData} shouldRefetch={0} setData={setData} />
             </div>
-            {openCreateNewProjectModal && <CreateNewProjectModal open={true} onClose={() => setOpenCreateNewProjectModal(false)} onComplete={handleCreateNewProjectComplete} />}
         </div>
     );
 }

@@ -1,25 +1,26 @@
 import { ReloadOutlined, SendOutlined } from '@ant-design/icons';
 import { Button, Card, Input, Spin } from 'antd';
 import { useState } from 'react';
+import { Template } from './SelectTemplateStep';
 
 const { TextArea } = Input;
 
 interface CustomizeTemplateAIProps {
     showPreview?: boolean;
-    templateHtml: string;
+    templateData: Template | null;
     onCustomize?: (customizedHtml: string) => void;
     darkMode?: boolean;
 }
 
 export default function CustomizeTemplateAI({
     showPreview = true,
-    templateHtml,
+    templateData,
     onCustomize,
     darkMode = false
 }: CustomizeTemplateAIProps) {
     const [prompt, setPrompt] = useState('');
     const [isLoading, setIsLoading] = useState(false);
-    const [previewHtml, setPreviewHtml] = useState(templateHtml);
+    const [previewHtml, setPreviewHtml] = useState(templateData?.html || '');
     const [error, setError] = useState('');
 
     const handleCustomize = async () => {
@@ -45,7 +46,7 @@ export default function CustomizeTemplateAI({
 
             // For now, just return the original HTML
             // Replace this with actual AI-customized HTML
-            const customizedHtml = templateHtml;
+            const customizedHtml = templateData?.html || '';
 
             setPreviewHtml(customizedHtml);
 
@@ -61,7 +62,7 @@ export default function CustomizeTemplateAI({
     };
 
     const handleReset = () => {
-        setPreviewHtml(templateHtml);
+        setPreviewHtml(templateData?.html || '');
         setPrompt('');
         setError('');
     };
