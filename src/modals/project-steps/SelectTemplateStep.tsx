@@ -22,7 +22,7 @@ export interface Template {
 }
 
 interface SelectTemplateStepProps {
-    onSelect?: (template: Template) => void;
+    onSelect: (template: Template) => void;
 }
 
 export default function SelectTemplateStep({ onSelect }: SelectTemplateStepProps) {
@@ -64,9 +64,7 @@ export default function SelectTemplateStep({ onSelect }: SelectTemplateStepProps
 
     const handleTemplateSelect = (template: Template) => {
         setSelectedTemplate(template.id);
-        if (onSelect) {
-            onSelect(template);
-        }
+        onSelect(template);
     };
 
     const handleTagClick = (tag: string) => {

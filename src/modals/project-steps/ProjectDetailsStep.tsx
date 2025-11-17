@@ -33,6 +33,7 @@ export default function ProjectDetailsStep({ onDataChange, projectData }: Projec
         control,
         formState: { errors },
         watch,
+        setValue,
     } = useForm<ProjectDetailsFormData>({
         resolver: zodResolver(projectDetailsSchema),
         defaultValues: {
@@ -47,11 +48,14 @@ export default function ProjectDetailsStep({ onDataChange, projectData }: Projec
         mode: 'onChange',
     });
 
+
+
     // Watch form changes and notify parent
     const formData = watch();
     if (onDataChange) {
         onDataChange(formData);
     }
+
 
     return (
         <div className="w-full h-full space-y-6">
@@ -60,6 +64,7 @@ export default function ProjectDetailsStep({ onDataChange, projectData }: Projec
                 className={darkMode ? 'dark:bg-gray-800 dark:border-gray-700 [&_.ant-card-head]:bg-gray-800 [&_.ant-card-head]:border-gray-700 [&_.ant-card-head-title]:text-gray-100' : ''}
             >
                 <div className="space-y-6">
+
                     <div>
                         <label className={`block text-sm font-medium mb-2 ${darkMode ? 'text-gray-200' : 'text-gray-700'}`}>
                             Project Name <span className="text-red-500">*</span>
