@@ -12,6 +12,8 @@ import { useEffect, useRef } from 'react';
 import CustomizeTemplateAI from './CustomizeTemplateAI';
 import { Template } from './SelectTemplateStep';
 
+import gjsTailwind from 'grapesjs-tailwind';
+
 export default function EditTemplateStep2({ templateData }: { templateData: Template | null }) {
     const editorRef = useRef<Editor | null>(null);
     const containerRef = useRef<HTMLDivElement>(null);
@@ -33,6 +35,7 @@ export default function EditTemplateStep2({ templateData }: { templateData: Temp
                     gjsTyped,
                     gjsStyleBg,
                     gjsPluginExport,
+                    gjsTailwind,
                 ],
                 pluginsOpts: {
                     [gjsPresetWebpage as any]: {
@@ -48,6 +51,7 @@ export default function EditTemplateStep2({ templateData }: { templateData: Temp
                     [gjsPluginExport as any]: {
                         inlineCss: true,
                     },
+                    [gjsTailwind as any]: {},
                 },
                 canvas: {
                     styles: [
@@ -212,6 +216,8 @@ export default function EditTemplateStep2({ templateData }: { templateData: Temp
                 },
             });
 
+
+
             // Add custom commands
             editorRef.current.Commands.add('set-device-desktop', {
                 run: (editor) => editor.setDevice('Desktop'),
@@ -268,8 +274,7 @@ export default function EditTemplateStep2({ templateData }: { templateData: Temp
     return (
 
         <>
-            <CustomizeTemplateAI templateData={templateData || null} showPreview={false} />
-            <div style={{ height: '100vh', width: '100%', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ height: '100vh', width: '105%', display: 'flex', flexDirection: 'column' }}>
                 <div style={{
                     display: 'flex',
                     justifyContent: 'space-between',
@@ -286,22 +291,33 @@ export default function EditTemplateStep2({ templateData }: { templateData: Temp
                     </div>
                 </div>
                 <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
+                    <div style={{
+                        width: '250px',
+                        backgroundColor: '#f8f8f8',
+                        borderRight: '1px solid #ddd',
+                        overflow: 'auto'
+                    }}>
+                        <div id="blocks" style={{ padding: '10px' }}></div>
+                    </div>
                     <div style={{ flex: 1 }}>
                         <div ref={containerRef} style={{ height: '100%', width: '100%' }} />
                     </div>
                     <div style={{
-                        width: '150px',
+                        width: '250px',
                         backgroundColor: '#f8f8f8',
                         borderLeft: '1px solid #ddd',
                         overflow: 'auto'
                     }}>
                         <div className="panel__right" style={{ height: '100%' }}>
-                            <div id="traits" style={{ padding: '3px' }}></div>
-                            <div id="styles" style={{ padding: '5px' }}></div>
+                            <div id="traits" style={{ padding: '10px' }}></div>
+                            <div id="styles" style={{ padding: '10px' }}></div>
                         </div>
                     </div>
                 </div>
             </div>
+
+            <CustomizeTemplateAI templateData={templateData || null} showPreview={false} />
+
 
         </>
     );

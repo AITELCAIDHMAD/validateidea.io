@@ -30,6 +30,7 @@
     "grapesjs-plugin-forms": "^2.0.6",
     "grapesjs-preset-webpage": "^1.0.3",
     "grapesjs-style-bg": "^2.0.2",
+    "grapesjs-tailwind": "^1.0.13",
     "grapesjs-tooltip": "^0.1.8",
     "grapesjs-typed": "^2.0.1",
     "joi": "^18.0.1",

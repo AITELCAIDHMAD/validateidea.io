@@ -1,6 +1,6 @@
 import { ArrowLeftOutlined, ArrowRightOutlined, SaveOutlined } from "@ant-design/icons";
 import { Button } from "antd";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useGlobal } from "../context/globalContext";
 import CustomizeTemplateAI from "../modals/project-steps/CustomizeTemplateAI";
@@ -33,6 +33,11 @@ export default function CreateProjectPage() {
             content: <EditTemplateStep2 templateData={templateData} />,
         },
     ];
+
+
+    useEffect(() => {
+        setCollapsed(true);
+    }, [currentStep]);
 
     const handleNext = () => {
         if (currentStep < steps.length - 1) {

@@ -84,10 +84,10 @@ export default function ProjectPage() {
                         type="link"
                         danger
                         icon={<DeleteOutlined />}
-                        onClick={() => console.log('Delete', record)}
+                        onClick={() => console.log('Archive', record)}
                         className="text-red-600 dark:text-red-400"
                     >
-                        Delete
+                        Archive
                     </Button>
                 </div>
             ),
@@ -156,8 +156,6 @@ export default function ProjectPage() {
 
                 <div className="flex justify-between items-center mb-8">
                     <div>
-                        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Projects</h1>
-                        <p className="text-gray-600 dark:text-gray-400">Manage and organize your projects</p>
                     </div>
                     <AddButton
                         onClick={() => {

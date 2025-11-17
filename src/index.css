@@ -2,13 +2,10 @@
 @import "tailwindcss";
 
 :root {
-  --main-blue-color: #1677ff;
-  --main-blue-color-hover: #4096ff;
+
 }
 
 @theme {
-  --color-main-blue-color: var(--main-blue-color);
-  --color-main-blue-color-hover: var(--main-blue-color-hover);
   --color-main-dark: #121212;
   --color-main-dark2: #111827;
   --color-main-dark3: #262626;
