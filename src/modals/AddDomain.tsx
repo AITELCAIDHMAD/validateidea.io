@@ -1,5 +1,7 @@
 import { Button, Form, Input, Select, Steps, Typography } from 'antd';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useGlobal } from '../context/globalContext';
+import { fetchServer2 } from '../fetchServer';
 import { showError, showSuccess } from '../notification/notification';
 import GenericModal from '../ui-components/GenericModal';
 
@@ -7,23 +9,30 @@ import GenericModal from '../ui-components/GenericModal';
 const IP_ADDRESS = '192.12.12.23';
 
 interface AddDomainModalProps {
-    open: boolean;
+    data: any;
     onClose: () => void;
     onComplete?: (data: any) => void;
 }
 
-export default function AddDomainModal({ open, onClose, onComplete }: AddDomainModalProps) {
+export default function AddDomainModal({ data, onClose, onComplete }: AddDomainModalProps) {
     const [form] = Form.useForm();
     const [loading, setLoading] = useState(false);
     const [currentStep, setCurrentStep] = useState(0);
     const [domainData, setDomainData] = useState<{ domain: string; landingPageId: number; landingPageName: string; isSubdomain: boolean } | null>(null);
 
-    // Mock landing pages data - replace with actual data from API
-    const landingPages = [
-        { id: 1, name: 'Landing Page 1', cname: 'lp1.yourdomain.com' },
-        { id: 2, name: 'Landing Page 2', cname: 'lp2.yourdomain.com' },
-        { id: 3, name: 'Landing Page 3', cname: 'lp3.yourdomain.com' },
-    ];
+
+    const listDomains = useGlobal(state => state.listDomain);
+
+    useEffect(() => {
+        if (data) {
+            form.setFieldsValue({
+                isSubdomain: data.isSubdomain,
+                domain: data?.domain,
+                landingPageId: data?.landingPageId,
+                landingPageName: data?.landingPageName
+            });
+        }
+    }, [data]);
 
     const isSubdomain = (domain: string): boolean => {
         const parts = domain.split('.');
@@ -33,12 +42,12 @@ export default function AddDomainModal({ open, onClose, onComplete }: AddDomainM
     const handleStepOne = async (values: any) => {
         const domain = values.domain.trim();
         const isSub = isSubdomain(domain);
-        const selectedLandingPage = landingPages.find(lp => lp.id === values.landingPageId);
+        const selectedLandingPage = listDomains.find(lp => lp === values.domain);
 
         setDomainData({
             domain,
             landingPageId: values.landingPageId,
-            landingPageName: selectedLandingPage?.name || '',
+            landingPageName: selectedLandingPage || '',
             isSubdomain: isSub
         });
 
@@ -48,13 +57,14 @@ export default function AddDomainModal({ open, onClose, onComplete }: AddDomainM
     const handleStepTwo = async () => {
         setLoading(true);
         try {
-            const selectedLandingPage = landingPages.find(lp => lp.id === domainData?.landingPageId);
+            const selectedLandingPage = listDomains.find(lp => lp === domainData?.domain);
             const recordType = domainData?.isSubdomain ? 'CNAME' : 'A';
             const recordValue = domainData?.isSubdomain
-                ? selectedLandingPage?.cname
+                ? selectedLandingPage
                 : IP_ADDRESS;
 
             const payload = {
+                _id: data?._id,
                 domain: domainData?.domain,
                 landingPageId: domainData?.landingPageId,
                 landingPageName: domainData?.landingPageName,
@@ -64,10 +74,11 @@ export default function AddDomainModal({ open, onClose, onComplete }: AddDomainM
             };
 
             // TODO: Add API call to create domain
-            console.log('Creating domain with DNS record:', payload);
-
-            // Simulate API call
-            await new Promise(resolve => setTimeout(resolve, 1000));
+            const response: any = await fetchServer2('/api/validateideaCustomDomain/createCustomDomain', payload);
+            if (response.error) {
+                showError('Failed to add domain');
+                return;
+            }
 
             showSuccess('Domain added successfully');
             form.resetFields();
@@ -139,9 +150,9 @@ export default function AddDomainModal({ open, onClose, onComplete }: AddDomainM
                         <Select
                             placeholder="Select a landing page"
                             size="large"
-                            options={landingPages.map(lp => ({
-                                label: lp.name,
-                                value: lp.id
+                            options={listDomains.map(lp => ({
+                                label: lp,
+                                value: lp
                             }))}
                         />
                     </Form.Item>
@@ -181,7 +192,7 @@ export default function AddDomainModal({ open, onClose, onComplete }: AddDomainM
                                 <strong>Value:</strong>
                                 <Typography.Text copyable className="ml-2">
                                     {domainData?.isSubdomain
-                                        ? landingPages.find(lp => lp.id === domainData.landingPageId)?.cname
+                                        ? listDomains.find(lp => lp === domainData.domain)
                                         : '192.12.12.23'}
                                 </Typography.Text>
                             </div>

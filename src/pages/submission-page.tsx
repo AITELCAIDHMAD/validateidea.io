@@ -1,10 +1,11 @@
 import { Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import GenericTable from '../components/GenericTable';
+import { fetchServer2 } from '../fetchServer';
 import FeedbackDataModal from '../modals/FeedbackDataModal';
 
-interface ProjectType {
+interface SubmissionType {
     key: string;
     name: string;
     description: string;
@@ -16,7 +17,9 @@ export default function SubmissionPage() {
 
     const [openModalSubmission, setOpenModalSubmission] = useState(false);
 
-    const columns: ColumnsType<ProjectType> = [
+    const [data, setData] = useState<SubmissionType[]>([]);
+
+    const columns: ColumnsType<SubmissionType> = [
         {
             title: 'Name',
             dataIndex: 'name',
@@ -70,29 +73,7 @@ export default function SubmissionPage() {
         },
     ];
 
-    const data: ProjectType[] = [
-        {
-            key: '1',
-            name: 'Project Alpha',
-            description: 'First project description',
-            createdAt: '2024-01-15',
-            status: 'Active',
-        },
-        {
-            key: '2',
-            name: 'Project Beta',
-            description: 'Second project description',
-            createdAt: '2024-02-20',
-            status: 'Active',
-        },
-        {
-            key: '3',
-            name: 'Project Gamma',
-            description: 'Third project description',
-            createdAt: '2024-03-10',
-            status: 'Inactive',
-        },
-    ];
+
 
     const fetchData = useCallback(async (params: {
         page: number;
@@ -103,10 +84,18 @@ export default function SubmissionPage() {
         filters?: Record<string, any>;
     }) => {
         console.log(params);
+
+        const response: any = await fetchServer2('/api/validateideaSubmission/listSubmissions');
+
+        if (response.error) {
+            return;
+        }
+
+        setData(response.data);
         return {
-            data: data,
+            data: response.data,
             pagination: {
-                total: data.length,
+                total: response.data.length,
                 pageSize: params.pageSize,
                 current: params.page,
                 totalPages: 1,
@@ -114,8 +103,9 @@ export default function SubmissionPage() {
         };
     }, []);
 
-    const setData = useCallback((data: ProjectType[]) => {
-        console.log(data);
+
+    useEffect(() => {
+        fetchData({ page: 1, pageSize: 10000 });
     }, []);
 
     return (
@@ -124,7 +114,7 @@ export default function SubmissionPage() {
 
                 <br />
 
-                <GenericTable columns={columns as ColumnsType<any>} data={data} tableKey="submissions" fetchData={fetchData} shouldRefetch={0} setData={setData} />
+                <GenericTable columns={columns as ColumnsType<any>} data={data} tableKey="submissions" fetchData={fetchData as any} shouldRefetch={0} setData={setData} />
 
             </div>
             {openModalSubmission && <FeedbackDataModal

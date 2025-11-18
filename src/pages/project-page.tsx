@@ -1,26 +1,53 @@
 import { DeleteOutlined, EditOutlined, EyeOutlined } from '@ant-design/icons';
-import { Button, Tag } from 'antd';
+import { Button } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import GenericTable from '../components/GenericTable';
 import { useGlobal } from '../context/globalContext';
+import { fetchServer2 } from '../fetchServer';
+import { Template } from '../modals/project-steps/SelectTemplateStep';
+import { showSuccess } from '../notification/notification';
 import AddButton from '../ui-components/Button/AddButton';
+import { showConfirmation } from '../ui-components/confirmation';
 
-interface ProjectType {
-    key: string;
-    name: string;
-    description: string;
-    createdAt: string;
-    status: string;
-}
 
 export default function ProjectPage() {
     const navigate = useNavigate();
     const setCollapsed = useGlobal((state) => state.setCollapsed);
-    const [openTemplateModal, setOpenTemplateModal] = useState(false);
-    const [openCreateNewProjectModal, setOpenCreateNewProjectModal] = useState(false);
-    const columns: ColumnsType<ProjectType> = [
+    const [shouldRefetch, setShouldRefetch] = useState<number>(new Date().getTime());
+
+    const setTemplateData = useGlobal((state) => state.setTemplateData);
+
+    const [data, setData] = useState<Template[]>([]);
+
+
+
+
+
+    const handleEdit = (record: Template) => {
+        setTemplateData(record as unknown as Template);
+        navigate(`/project/create`);
+    };
+
+    const handleDelete = async (record: Template) => {
+        const confirmed = await showConfirmation({
+            title: 'Delete Project',
+            content: 'Are you sure you want to delete this project?',
+        });
+        if (confirmed) {
+            const response = await fetchServer2('/api/validateideaProject/remove', {
+                _id: record._id,
+            });
+            if (response.error) {
+                return;
+            }
+            showSuccess('Project deleted successfully');
+            setShouldRefetch(new Date().getTime());
+        }
+    };
+
+    const columns: ColumnsType<Template> = [
         {
             title: 'Name',
             dataIndex: 'name',
@@ -49,24 +76,10 @@ export default function ProjectPage() {
             title: 'Created At',
             dataIndex: 'createdAt',
             key: 'createdAt',
-            sorter: (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
+            sorter: (a, b) => new Date(a?.createdAt || '').getTime() - new Date(b?.createdAt || '').getTime(),
             render: (text) => <span className="text-gray-600 dark:text-gray-400">{text}</span>,
         },
-        {
-            title: 'Status',
-            dataIndex: 'status',
-            key: 'status',
-            filters: [
-                { text: 'Active', value: 'Active' },
-                { text: 'Inactive', value: 'Inactive' },
-            ],
-            onFilter: (value, record) => record.status === value,
-            render: (status) => (
-                <Tag color={status === 'Active' ? 'green' : 'default'} className="dark:border-gray-600">
-                    {status}
-                </Tag>
-            ),
-        },
+
         {
             title: 'Actions',
             key: 'actions',
@@ -75,7 +88,7 @@ export default function ProjectPage() {
                     <Button
                         type="link"
                         icon={<EditOutlined />}
-                        onClick={() => console.log('Edit', record)}
+                        onClick={() => handleEdit(record)}
                         className="text-blue-600 dark:text-blue-400"
                     >
                         Edit
@@ -84,7 +97,7 @@ export default function ProjectPage() {
                         type="link"
                         danger
                         icon={<DeleteOutlined />}
-                        onClick={() => console.log('Archive', record)}
+                        onClick={() => handleDelete(record)}
                         className="text-red-600 dark:text-red-400"
                     >
                         Archive
@@ -94,37 +107,6 @@ export default function ProjectPage() {
         },
     ];
 
-    const data: ProjectType[] = [
-        {
-            key: '1',
-            name: 'Project Alpha',
-            description: 'First project description',
-            createdAt: '2024-01-15',
-            status: 'Active',
-        },
-        {
-            key: '2',
-            name: 'Project Beta',
-            description: 'Second project description',
-            createdAt: '2024-02-20',
-            status: 'Active',
-        },
-        {
-            key: '3',
-            name: 'Project Gamma',
-            description: 'Third project description',
-            createdAt: '2024-03-10',
-            status: 'Inactive',
-        },
-    ];
-
-    const handleAddProject = () => {
-        setOpenCreateNewProjectModal(true);
-    };
-
-    const handleCreateNewProjectComplete = (data: any) => {
-        console.log(data);
-    };
 
     const fetchData = useCallback(async (params: {
         page: number;
@@ -135,10 +117,21 @@ export default function ProjectPage() {
         filters?: Record<string, any>;
     }) => {
         console.log(params);
+
+
+
+        const response: any = await fetchServer2('/api/validateideaProject/listProjects');
+
+        if (response.error) {
+            return;
+        }
+
+        setData(response.data);
+
         return {
-            data: data,
+            data: response.data,
             pagination: {
-                total: data.length,
+                total: response.data.length,
                 pageSize: params.pageSize,
                 current: params.page,
                 totalPages: 1,
@@ -146,9 +139,12 @@ export default function ProjectPage() {
         };
     }, []);
 
-    const setData = useCallback((data: ProjectType[]) => {
-        console.log(data);
+
+    useEffect(() => {
+        fetchData({ page: 1, pageSize: 10000 });
     }, []);
+
+
     return (
         <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 p-6">
             <div className="max-w-7xl mx-auto">
@@ -166,7 +162,7 @@ export default function ProjectPage() {
                     />
                 </div>
 
-                <GenericTable columns={columns as ColumnsType<any>} data={data} tableKey="projects" fetchData={fetchData} shouldRefetch={0} setData={setData} />
+                <GenericTable columns={columns as ColumnsType<any>} data={data} tableKey="projects" fetchData={fetchData as any} shouldRefetch={0} setData={setData} />
             </div>
         </div>
     );

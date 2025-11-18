@@ -1,10 +1,55 @@
 import { FolderOutlined, GlobalOutlined, ProjectOutlined } from '@ant-design/icons';
 import { Card, Col, Row, Statistic } from 'antd';
+import { useEffect, useState } from 'react';
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { useTheme } from '../context/ThemeContext';
+import { fetchServer2 } from '../fetchServer';
 
 export default function DashboardPage() {
     const { darkMode } = useTheme();
+    const [stats, setStats] = useState<any>({
+        countProject: 0,
+        countSubmission: 0,
+        countCustomDomain: 0
+    });
+    const [chartData, setChartData] = useState<Array<{ date: string; submissions: number }>>([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchDashboardData = async () => {
+            try {
+                setLoading(true);
+                // Fetch stats
+                const statsResponse: any = await fetchServer2('/api/validateideaDashboard/get');
+
+                if (statsResponse) {
+                    setStats({
+                        countProject: statsResponse.countProject || 0,
+                        countSubmission: statsResponse.countSubmission || 0,
+                        countCustomDomain: statsResponse.countCustomDomain || 0,
+                    });
+                }
+
+                // Fetch chart data - you'll need to pass projectId if required
+                // For now, using a placeholder or you can modify the API to get all submissions
+                const chartResponse: any = await fetchServer2('/api/validateideaDashboard/getSubmissionByProjectOverTime');
+
+                if (chartResponse?.success && chartResponse?.data) {
+                    const formattedData = chartResponse.data.map((item: any) => ({
+                        date: new Date(item._id).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+                        submissions: item.count,
+                    }));
+                    setChartData(formattedData || []);
+                }
+            } catch (error) {
+                console.error('Error fetching dashboard data:', error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchDashboardData();
+    }, []);
 
     return (
         <div className="p-6 min-h-screen">
@@ -20,7 +65,7 @@ export default function DashboardPage() {
                     >
                         <Statistic
                             title={<span className={darkMode ? 'text-gray-300' : 'text-gray-600'}>Total Projects</span>}
-                            value={0}
+                            value={loading ? 0 : stats.countProject}
                             prefix={<FolderOutlined className="text-[#1677ff]" />}
                             valueStyle={{ color: '#1677ff' }}
                         />
@@ -36,7 +81,7 @@ export default function DashboardPage() {
                     >
                         <Statistic
                             title={<span className={darkMode ? 'text-gray-300' : 'text-gray-600'}>Total Submissions</span>}
-                            value={0}
+                            value={loading ? 0 : stats.countSubmission}
                             prefix={<ProjectOutlined className="text-[#52c41a]" />}
                             valueStyle={{ color: '#52c41a' }}
                         />
@@ -52,7 +97,7 @@ export default function DashboardPage() {
                     >
                         <Statistic
                             title={<span className={darkMode ? 'text-gray-300' : 'text-gray-600'}>Total Domains</span>}
-                            value={0}
+                            value={loading ? 0 : stats.countCustomDomain}
                             prefix={<GlobalOutlined className="text-[#fa8c16]" />}
                             valueStyle={{ color: '#fa8c16' }}
                         />
@@ -74,20 +119,7 @@ export default function DashboardPage() {
                 <div style={{ height: 400 }}>
                     <ResponsiveContainer width="100%" height="100%">
                         <LineChart
-                            data={[
-                                { date: 'Jan 1', submissions: 12 },
-                                { date: 'Jan 8', submissions: 19 },
-                                { date: 'Jan 15', submissions: 25 },
-                                { date: 'Jan 22', submissions: 31 },
-                                { date: 'Jan 29', submissions: 28 },
-                                { date: 'Feb 5', submissions: 35 },
-                                { date: 'Feb 12', submissions: 42 },
-                                { date: 'Feb 19', submissions: 38 },
-                                { date: 'Feb 26', submissions: 45 },
-                                { date: 'Mar 5', submissions: 52 },
-                                { date: 'Mar 12', submissions: 48 },
-                                { date: 'Mar 19', submissions: 55 }
-                            ]}
+                            data={chartData}
                             margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
                         >
                             <CartesianGrid strokeDasharray="3 3" stroke={darkMode ? '#333' : '#e0e0e0'} />

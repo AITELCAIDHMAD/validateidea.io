@@ -17,6 +17,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import { useGlobal } from './context/globalContext'
+import { StartupProvider } from './context/startupContext'
 import { ThemeProvider, useTheme } from './context/ThemeContext'
 import DarkMode from './ui-components/DarkMode'
 import ProfileComponent from './ui-components/ProfileComponent'
@@ -341,7 +342,9 @@ function App() {
       <ThemeProvider>
         <AuthProvider>
           <BrowserRouter>
-            <AppLayout />
+            <StartupProvider>
+              <AppLayout />
+            </StartupProvider>
 
             <Tooltip
               id="global"

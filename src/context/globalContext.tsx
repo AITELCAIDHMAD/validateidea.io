@@ -4,6 +4,7 @@ import { devtools, PersistStorage } from 'zustand/middleware';
 import { isDemo } from '../config/config-front-end';
 import { KPIsProps } from '../dashboard/KPIs';
 import { getTimeRange, isEmpty } from '../helper/helper-front-end';
+import { Template } from '../modals/project-steps/SelectTemplateStep';
 import { Filter, Visitor } from './models';
 
 
@@ -36,6 +37,10 @@ export type TimeName =
     | 'lastyear';
 
 interface GlobalStore {
+
+
+    templateData: Template | null;
+    setTemplateData: (template: Template | null) => void;
 
 
     collapsed: boolean;
@@ -193,6 +198,12 @@ export const useGlobal = create<GlobalStore>()(
             setCollapsed: (collapsed) => {
                 localStorage.setItem('collapsed', String(collapsed));
                 set({ collapsed: collapsed });
+            },
+
+
+            templateData: null,
+            setTemplateData: (template) => {
+                set({ templateData: template });
             },
 
             selectedDomain: !isEmpty(localStorage.getItem('selectedDomain')) ? localStorage.getItem('selectedDomain') : null,

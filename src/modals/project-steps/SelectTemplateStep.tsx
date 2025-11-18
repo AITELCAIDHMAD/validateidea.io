@@ -10,6 +10,7 @@ import { STATIC_TEMPLATES } from './staticTemplate';
 
 
 export interface Template {
+    _id?: string;
     id: string;
     name: string;
     html: string;
@@ -20,6 +21,10 @@ export interface Template {
     seoDescription: string;
     seoKeywords: string;
     favicon: string;
+
+
+    createdAt?: string;
+    updatedAt?: string;
 }
 
 const templateSchema = z.object({

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useGlobal } from "../context/globalContext";
+import { fetchServer2 } from "../fetchServer";
 import PricingModal from "../modals/PricingModal";
 import CustomizeTemplateAI from "../modals/project-steps/CustomizeTemplateAI";
 import EditTemplateStep2 from "../modals/project-steps/EditTemplateStep";
@@ -13,14 +14,13 @@ import { showSuccess } from "../notification/notification";
 
 
 
-
-
 export default function CreateProjectPage() {
     const [openPricingModal, setOpenPricingModal] = useState(false);
 
     const { userData } = useAuth();
     const [currentStep, setCurrentStep] = useState(0);
-    const [templateData, setTemplateData] = useState<Template | null>(null);
+    const templateData = useGlobal((state) => state.templateData);
+    const setTemplateData = useGlobal((state) => state.setTemplateData);
     const navigate = useNavigate();
     const setCollapsed = useGlobal((state) => state.setCollapsed);
     const steps = [
@@ -60,9 +60,15 @@ export default function CreateProjectPage() {
         }
     };
 
-    const handleFinish = () => {
+    const handleFinish = async () => {
         if (!userData?.isPaid) {
             setOpenPricingModal(true);
+            return;
+        }
+
+        const response: any = await fetchServer2('/api/validateideaProject/createProject', templateData as any);
+
+        if (response.error) {
             return;
         }
 

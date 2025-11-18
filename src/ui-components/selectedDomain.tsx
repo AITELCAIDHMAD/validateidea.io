@@ -50,11 +50,11 @@ export default function SelectedDomain({ size = 'medium' }: { size?: 'medium' | 
     };
 
     const handleAddDomain = () => {
-        navigate('/setting/domain?openModal=true');
+        navigate('/domain');
     };
 
     const handleDomainSettingsClicked = () => {
-        navigate('/setting/domain');
+        navigate('/domain');
     };
 
     return (

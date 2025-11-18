@@ -1,34 +1,67 @@
-import { Tag } from 'antd';
+import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
+import { Button, Space, Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import GenericTable from '../components/GenericTable';
+import { fetchServer2 } from '../fetchServer';
 import AddDomainModal from '../modals/AddDomain';
+import { showSuccess } from '../notification/notification';
 import AddButton from '../ui-components/Button/AddButton';
+import { showConfirmation } from '../ui-components/confirmation';
 
 interface DomainType {
     key: string;
-    name: string;
-    description: string;
+    domain: string;
     createdAt: string;
     status: string;
+    landingPageId: number;
+    landingPageName: string;
+    updatedAt: string;
+    recordType: string;
+    recordValue: string;
+    isSubdomain: boolean;
 }
 
 export default function DomainPage() {
     const [openAddDomainModal, setOpenAddDomainModal] = useState(false);
+    const [domainData, setDomainData] = useState<DomainType | null>(null);
+    const [data, setData] = useState<DomainType[]>([]);
+    const [shouldRefetch, setShouldRefetch] = useState<number>(new Date().getTime());
     const columns: ColumnsType<DomainType> = [
         {
-            title: 'Name',
-            dataIndex: 'name',
-            key: 'name',
-            sorter: (a, b) => a.name.localeCompare(b.name),
+            title: 'Domain',
+            dataIndex: 'domain',
+            key: 'domain',
+            sorter: (a, b) => a.domain.localeCompare(b.domain),
             render: (text) => <span className="font-semibold text-gray-900 dark:text-gray-100">{text}</span>,
         },
+
         {
-            title: 'Description',
-            dataIndex: 'description',
-            key: 'description',
+            title: 'Landing Page ID',
+            dataIndex: 'landingPageId',
+            key: 'landingPageId',
+            sorter: (a, b) => a.landingPageId - b.landingPageId,
             render: (text) => <span className="text-gray-600 dark:text-gray-400">{text}</span>,
         },
+        {
+            title: 'Subdomain',
+            dataIndex: 'isSubdomain',
+            key: 'isSubdomain',
+            sorter: (a, b) => Number(a.isSubdomain) - Number(b.isSubdomain),
+            render: (isSubdomain: boolean) => (
+                <Tag color={isSubdomain ? 'blue' : 'default'}>
+                    {isSubdomain ? 'Yes' : 'No'}
+                </Tag>
+            ),
+        },
+        {
+            title: 'Updated At',
+            dataIndex: 'updatedAt',
+            key: 'updatedAt',
+            sorter: (a, b) => new Date(a.updatedAt).getTime() - new Date(b.updatedAt).getTime(),
+            render: (text) => <span className="text-gray-600 dark:text-gray-400">{text}</span>,
+        },
+
         {
             title: 'Created At',
             dataIndex: 'createdAt',
@@ -36,49 +69,60 @@ export default function DomainPage() {
             sorter: (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
             render: (text) => <span className="text-gray-600 dark:text-gray-400">{text}</span>,
         },
+
         {
-            title: 'Status',
-            dataIndex: 'status',
-            key: 'status',
-            filters: [
-                { text: 'Active', value: 'Active' },
-                { text: 'Inactive', value: 'Inactive' },
-            ],
-            onFilter: (value, record) => record.status === value,
-            render: (status) => (
-                <Tag color={status === 'Active' ? 'green' : 'default'} className="dark:border-gray-600">
-                    {status}
-                </Tag>
+            title: 'Actions',
+            key: 'actions',
+            render: (_, record) => (
+                <Space size="middle">
+                    <Button
+                        type="link"
+                        icon={<EditOutlined />}
+                        onClick={() => handleEdit(record)}
+                    >
+                        Edit
+                    </Button>
+                    <Button
+                        type="link"
+                        danger
+                        icon={<DeleteOutlined />}
+                        onClick={() => handleDelete(record)}
+                    >
+                        Delete
+                    </Button>
+                </Space>
             ),
         },
+
     ];
 
-    const data: DomainType[] = [
-        {
-            key: '1',
-            name: 'example.com',
-            description: 'Primary domain',
-            createdAt: '2024-01-15',
-            status: 'Active',
-        },
-        {
-            key: '2',
-            name: 'subdomain.example.com',
-            description: 'Development subdomain',
-            createdAt: '2024-02-20',
-            status: 'Active',
-        },
-        {
-            key: '3',
-            name: 'old-domain.com',
-            description: 'Legacy domain',
-            createdAt: '2024-03-10',
-            status: 'Inactive',
-        },
-    ];
 
     const handleAddDomain = () => {
         setOpenAddDomainModal(true);
+    };
+
+    const handleEdit = (record: DomainType) => {
+        setOpenAddDomainModal(true);
+        setDomainData(record);
+    };
+
+    const handleDelete = async (record: DomainType) => {
+        const confirmed = await showConfirmation({
+            title: 'Delete Domain',
+            content: 'Are you sure you want to delete this domain?',
+
+        });
+        if (confirmed) {
+            const response = await fetchServer2('/api/validateideaCustomDomain/deleteCustomDomain', {
+                domain: record.domain,
+            });
+            if (response.error) {
+                return;
+            }
+
+            showSuccess('Domain deleted successfully');
+            setShouldRefetch(new Date().getTime());
+        }
     };
 
     const fetchData = useCallback(async (params: {
@@ -90,10 +134,19 @@ export default function DomainPage() {
         filters?: Record<string, any>;
     }) => {
         console.log(params);
+
+        const response: any = await fetchServer2('/api/validateideaCustomDomain/listCustomDomains');
+
+        if (response.error) {
+            return;
+        }
+
+        setData(response.data);
+
         return {
-            data: data,
+            data: response.data,
             pagination: {
-                total: data.length,
+                total: response.data.length,
                 pageSize: params.pageSize,
                 current: params.page,
                 totalPages: 1,
@@ -101,8 +154,8 @@ export default function DomainPage() {
         };
     }, []);
 
-    const setData = useCallback((data: DomainType[]) => {
-        console.log(data);
+    useEffect(() => {
+        fetchData({ page: 1, pageSize: 10000 });
     }, []);
     return (
         <div className="min-h-screen p-6">
@@ -119,10 +172,10 @@ export default function DomainPage() {
                     />
                 </div>
 
-                <GenericTable columns={columns as ColumnsType<any>} data={data} tableKey="domains" fetchData={fetchData} shouldRefetch={0} setData={setData} />
+                <GenericTable columns={columns as ColumnsType<any>} data={data} tableKey="domains" fetchData={fetchData as any} shouldRefetch={shouldRefetch} setData={setData} />
             </div>
 
-            {openAddDomainModal && <AddDomainModal open={openAddDomainModal} onClose={() => setOpenAddDomainModal(false)} onComplete={() => { }} />}
+            {openAddDomainModal && <AddDomainModal data={domainData} onClose={() => setOpenAddDomainModal(false)} onComplete={() => { setShouldRefetch(new Date().getTime()); }} />}
         </div>
     );
 }

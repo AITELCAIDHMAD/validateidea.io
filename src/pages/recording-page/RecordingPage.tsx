@@ -1,4 +1,3 @@
-import { Splitter } from "antd";
 import React, { useCallback, useEffect } from 'react';
 import { BASE_URL } from '../../config/config-front-end';
 import { useAuth } from '../../context/AuthContext';
@@ -252,32 +251,20 @@ export default function RecordingPage() {
 
 
 
+            <div className='flex flex-col w-full min-h-[600px] overflow-hidden'>
+                <div className=''>
+                    <UserDetails data={selectedRecording} isLoading={isLoading} />
 
+                </div>
+                <PlayRecording
+                    events={events as any}
+                    onShowNext={handleShowNextVideo}
+                    enableShowNextRecording={true}
+                    isLoading={isLoading}
+                    setIsCurrentRecordingPlaying={setIsCurrentRecordingPlaying}
+                />
+            </div>
 
-
-
-
-
-
-            <Splitter className=" rounded-[16px] p-[10px] mt-[20px] overflow-hidden ">
-                <Splitter.Panel defaultSize="60%" >
-                    <div className='flex flex-col w-full min-h-[600px] overflow-hidden'>
-                        <div className=''>
-                            <UserDetails data={selectedRecording} isLoading={isLoading} />
-
-                        </div>
-                        <PlayRecording
-                            events={events as any}
-                            onShowNext={handleShowNextVideo}
-                            enableShowNextRecording={true}
-                            isLoading={isLoading}
-                            setIsCurrentRecordingPlaying={setIsCurrentRecordingPlaying}
-                        />
-                    </div>
-                </Splitter.Panel>
-
-
-            </Splitter>
 
 
             <div className='flex w-full h-full mt-[16px]'>
