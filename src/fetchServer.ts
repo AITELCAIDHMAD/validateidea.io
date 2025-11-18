@@ -26,6 +26,13 @@ export async function fetchServer2(path: string, body: any = {}): Promise<ErrorR
         return { error: "This is a read only demo version. Please use the production version to make changes. at https://app.bugrecorder.com" };
     }
 
+
+    // check if logged in and if not, return error
+    const userData = JSON.parse(localStorage.getItem('userData') || '{}') as UserData;
+    if (path !== '/api/user/gmail2' && !userData.userEmail) {
+        return { error: 'You are not logged in. Please login to continue' };
+    }
+
     const response = await fetchServer(path, {
         body: JSON.stringify(body)
     })
