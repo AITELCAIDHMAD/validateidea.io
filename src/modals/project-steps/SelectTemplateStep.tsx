@@ -2,6 +2,7 @@ import { CheckOutlined, EyeOutlined } from '@ant-design/icons';
 import { Button, Input, Modal, Tag } from 'antd';
 import { useEffect, useState } from 'react';
 import { z } from 'zod';
+import { FRONT_END_URL } from '../../config/config-front-end';
 import { useTheme } from '../../context/ThemeContext';
 import IframeViewer from '../../ui-components/IframeViewer';
 import { STATIC_TEMPLATES } from './staticTemplate';
@@ -74,7 +75,7 @@ export default function SelectTemplateStep({ templateData, onSelect }: SelectTem
 
 
     const fetchTemplates = async (id) => {
-        const response = await fetch(`http://localhost:5173/templates/${id}.html`);
+        const response = await fetch(`${FRONT_END_URL}/templates/${id}.html`);
         const data = await response.text();
         return data;
     };
