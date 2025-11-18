@@ -39,6 +39,10 @@ export type TimeName =
 interface GlobalStore {
 
 
+    fetchAgainUserData: number;
+    setFetchAgainUserData: (fetchAgainUserData: number) => void;
+
+
     templateData: Template | null;
     setTemplateData: (template: Template | null) => void;
 
@@ -194,6 +198,11 @@ export const useGlobal = create<GlobalStore>()(
     devtools(
         (set, get) => ({
             // persisted states
+            fetchAgainUserData: 0,
+            setFetchAgainUserData: (fetchAgainUserData) => {
+                set({ fetchAgainUserData: fetchAgainUserData });
+            },
+
             collapsed: false,
             setCollapsed: (collapsed) => {
                 localStorage.setItem('collapsed', String(collapsed));

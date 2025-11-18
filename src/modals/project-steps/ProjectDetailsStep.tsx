@@ -1,7 +1,7 @@
 import { UploadOutlined } from '@ant-design/icons';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Collapse, Input, Upload } from 'antd';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { useTheme } from '../../context/ThemeContext';
@@ -29,6 +29,7 @@ interface ProjectDetailsStepProps {
 
 export default function ProjectDetailsStep({ onDataChange, projectData }: ProjectDetailsStepProps) {
     const { darkMode } = useTheme();
+    const isInitialMount = useRef(true);
 
     const {
         control,
@@ -51,6 +52,12 @@ export default function ProjectDetailsStep({ onDataChange, projectData }: Projec
     // Watch form changes and notify parent
     const formData = watch();
     useEffect(() => {
+        // Skip the initial mount to prevent triggering onDataChange with default values
+        if (isInitialMount.current) {
+            isInitialMount.current = false;
+            return;
+        }
+
         if (onDataChange) {
             onDataChange({
                 subdomain: formData.subdomain,
@@ -60,7 +67,7 @@ export default function ProjectDetailsStep({ onDataChange, projectData }: Projec
                 seoKeywords: formData.seoKeywords,
             });
         }
-    }, [formData.projectName, formData.subdomain, formData.description, formData.visibility, formData.seoTitle, formData.seoDescription, formData.seoKeywords, onDataChange]);
+    }, [formData.subdomain, formData.visibility, formData.seoTitle, formData.seoDescription, formData.seoKeywords]);
 
 
     return (

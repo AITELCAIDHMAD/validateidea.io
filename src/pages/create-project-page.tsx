@@ -23,6 +23,8 @@ export default function CreateProjectPage() {
     const setTemplateData = useGlobal((state) => state.setTemplateData);
     const navigate = useNavigate();
     const setCollapsed = useGlobal((state) => state.setCollapsed);
+
+    const setFetchAgainUserData = useGlobal((state) => state.setFetchAgainUserData);
     const steps = [
         {
             title: 'Select Template',
@@ -30,7 +32,7 @@ export default function CreateProjectPage() {
         },
         {
             title: 'Project Details',
-            content: <ProjectDetailsStep onDataChange={(data) => setTemplateData({ ...templateData, ...data } as Template)} projectData={templateData as Template} />,
+            content: <ProjectDetailsStep onDataChange={(data) => setTemplateData({ ...templateData, ...data } as Template)} projectData={templateData as unknown as Template} />,
         },
 
         {
@@ -73,10 +75,15 @@ export default function CreateProjectPage() {
         }
 
 
+        await setFetchAgainUserData(new Date().getTime());
+
+
+
 
         showSuccess('Project created successfully');
         setCollapsed(false);
         navigate('/project');
+
     };
 
     return (

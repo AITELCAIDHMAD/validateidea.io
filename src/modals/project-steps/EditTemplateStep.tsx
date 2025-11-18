@@ -13,6 +13,7 @@ import CustomizeTemplateAI from './CustomizeTemplateAI';
 import { Template } from './SelectTemplateStep';
 
 import gjsTailwind from 'grapesjs-tailwind';
+import { uploadFiles } from '../../fetchServer';
 
 export default function EditTemplateStep2({ templateData }: { templateData: Template | null }) {
     const editorRef = useRef<Editor | null>(null);
@@ -187,7 +188,7 @@ export default function EditTemplateStep2({ templateData }: { templateData: Temp
                     ],
                 },
                 assetManager: {
-                    upload: 'https://your-api-endpoint.com/upload',
+                    upload: '/api/upload/files',
                     uploadFile: async (e: any) => {
                         const files = e.dataTransfer ? e.dataTransfer.files : e.target.files;
                         const formData = new FormData();
@@ -197,20 +198,27 @@ export default function EditTemplateStep2({ templateData }: { templateData: Temp
                         }
 
                         try {
-                            // Custom upload logic - replace with your actual API endpoint
-                            const response = await fetch('https://your-api-endpoint.com/upload', {
-                                method: 'POST',
-                                body: formData,
-                            });
+                            const response = await uploadFiles('/api/upload/files', formData);
+                            if (response.error) {
+                                return [];
+                            }
 
-                            const result = await response.json();
+                            const S3_BASE_URL = "https://nbg1.your-objectstorage.com/bugrecorder-upload";
 
-                            // Return array of uploaded image URLs
-                            // Adjust based on your API response structure
-                            return result.data.map((item: any) => item.url);
+
+                            const assets = response.filePaths.map((url: string) => ({
+                                src: S3_BASE_URL + '/' + url,
+                                type: 'image',
+                                name: url.split('/').pop()
+                            }))
+
+                            // add assets to editor
+                            editorRef.current?.Assets.add(assets);
+
+                            return assets;
                         } catch (error) {
                             console.error('Error uploading file:', error);
-                            throw error;
+                            return [];
                         }
                     },
                 },

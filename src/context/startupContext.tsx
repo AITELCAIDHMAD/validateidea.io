@@ -28,6 +28,9 @@ export const StartupProvider: React.FC<StartupProviderProps> = ({ children }) =>
     const setSelectedDomain = useGlobal(state => state.setSelectedDomain);
     const setSelectedDomainObject = useGlobal(state => state.setSelectedDomainObject);
     const setListDomainObject = useGlobal(state => state.setListDomainObject);
+
+    const fetchAgainUserData = useGlobal(state => state.fetchAgainUserData);
+
     useEffect(() => {
         const initializeApp = async () => {
             // don't check if the URL is /private/reset-password or /status/:handle
@@ -65,7 +68,7 @@ export const StartupProvider: React.FC<StartupProviderProps> = ({ children }) =>
 
         }
         initializeApp();
-    }, []); // on start initialize the app
+    }, [fetchAgainUserData]); // on start initialize the app
 
 
     return (
