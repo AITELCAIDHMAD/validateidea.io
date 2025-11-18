@@ -48,6 +48,23 @@ export default function ProjectPage() {
     };
 
     const columns: ColumnsType<Template> = [
+
+        {
+            title: 'Subdomain',
+            dataIndex: 'subdomain',
+            key: 'subdomain',
+            sorter: (a, b) => (a.subdomain || '').localeCompare(b.subdomain || ''),
+            render: (text) => (
+                <a
+                    href={`http://localhost:4000/route/${text}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 dark:text-blue-400 hover:underline"
+                >
+                    {text || '-'}
+                </a>
+            ),
+        },
         {
             title: 'Name',
             dataIndex: 'name',
