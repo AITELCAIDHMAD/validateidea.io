@@ -7,7 +7,7 @@
     <title>Validate Idea - Test Your Startup Idea in Days, Not Months</title>
     <meta name="description"
         content="Create beautiful landing pages, collect user feedback, and analyze demand before building. Validate your startup idea fast with real data.">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/tailwindcss-cdn@3.4.1/tailwindcss.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- SEO Meta Tags 2 -->
     <meta name="keywords"
@@ -33,6 +33,9 @@
     <meta name="author" content="Validate Idea">
     <meta name="language" content="English">
 
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://validateidea.io">
+
     <!-- Privacy-friendly analytics by Plausible -->
     <script async src="https://plausible.io/js/pa-7eHQe30o3P25OeG6--ERh.js"></script>
     <script>
@@ -46,50 +49,70 @@
 <body class="bg-gradient-to-br from-slate-50 via-orange-50 to-amber-50 text-gray-900 font-sans antialiased">
 
 
+    <!-- Header -->
+    <header class="relative">
+        <div class="container mx-auto px-4 py-6 max-w-6xl flex items-center">
+            <a href="/" class="flex items-center gap-2">
+
+
+                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 12l5 5L20 6" stroke="#ea580c" stroke-width="3" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <span
+                    class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-amber-600">
+                    Validate Idea.io
+                </span>
+            </a>
+        </div>
+    </header>
+
 
     <!-- Hero Section -->
-    <section class="min-h-screen flex items-center justify-center px-4 py-20">
+    <section class="flex items-center justify-center px-4 py-20">
         <div class="container mx-auto max-w-6xl">
             <div class="text-center">
+
                 <!-- Badge -->
-                <div
-                    class="inline-flex items-center px-4 py-2 bg-orange-100 text-orange-700 rounded-full text-sm font-semibold mb-6">
-                    <i class="fas fa-rocket mr-2"></i>
-                    Trusted by 1325+ founders
+                <img src="images/badge.svg" alt="Badge" class="w-[200px] h-auto mb-6 mx-auto">
+                <div class="flex items-center justify-center gap-1 mb-6 relative top-[-40px]">
+                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                    <i class="fas fa-star text-yellow-400 text-sm"></i>
                 </div>
 
                 <!-- Main Headline -->
-                <h1 class="text-5xl md:text-7xl font-bold text-gray-900 mb-6 leading-tight">
+                <h1 class="text-3xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
                     Validate Your <span
-                        class="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-amber-600">Startup
-                        Idea</span><br>
-                    Before You Build
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-amber-600">
+                        Idea</span>
+                    Before spending months <br> building something nobody wants.
                 </h1>
 
                 <!-- Subheadline -->
-                <p class="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-                    Create stunning landing pages, capture early interest, and get real analytics—all in minutes.
-                    Stop wasting months building products nobody wants.
+                <p class="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed"
+                    style="line-height: 1.6;">
+                    we all have been there, spending months building something, but nobody cared. validate your idea
+                    with real users, then start building.
                 </p>
 
                 <!-- Email Form -->
                 <div class="max-w-md mx-auto mb-8">
-                    <form action="https://api.web3forms.com/submit" method="POST"
-                        class="flex flex-col sm:flex-row gap-3 items-center justify-center">
-                        <input type="hidden" name="access_key" value="1f74031d-b389-4da7-a0ea-26238a24f4e4">
-                        <input type="hidden" name="redirect" value="https://bugrecorder.com/thank-you.html" />
-                        <input type="email" name="email" placeholder="Enter your email address"
-                            class="w-full sm:flex-1 px-6 py-4 rounded-lg border-2 border-gray-200 focus:border-orange-500 focus:outline-none text-gray-900 shadow-sm"
-                            required>
-                        <button type="submit"
-                            class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-orange-600 to-amber-600 text-white font-semibold rounded-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-                            Start Validating Free
-                        </button>
-                    </form>
-                    <p class="text-sm text-gray-500 mt-3">
-                        <i class="fas fa-check-circle text-green-500 mr-1"></i>
-                        No credit card required • 14-day free trial
-                    </p>
+
+                    <button onclick="window.location.href='https://app.validateidea.io'" type="button"
+                        class="group w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-orange-600 to-amber-600 text-white font-semibold rounded-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 inline-flex items-center justify-center">
+                        Start Now
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                            class="h-5 w-5 ml-2 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                        </svg>
+                    </button>
+
+
                 </div>
 
                 <!-- Social Proof -->
@@ -105,7 +128,7 @@
                             <img src="https://i.pravatar.cc/40?img=4" alt="User"
                                 class="w-8 h-8 rounded-full border-2 border-white">
                         </div>
-                        <span>Join 5000+ founders</span>
+                        <span>175+ ideas validated</span>
                     </div>
                     <div class="flex items-center">
                         <i class="fas fa-star text-yellow-400 mr-1"></i>
@@ -116,56 +139,177 @@
         </div>
     </section>
 
-    <!-- Features Section -->
-    <section class="py-20 bg-white">
+
+    <!-- Video Demo Section -->
+    <section class="py-20 bg-gradient-to-br from-orange-50 to-amber-50">
         <div class="container mx-auto px-4 max-w-6xl">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-                    Everything You Need to Validate Fast
-                </h2>
-                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-                    All the tools founders need to test ideas and gather real market feedback
-                </p>
+
+            <div class="relative rounded-2xl overflow-hidden shadow-2xl max-w-4xl mx-auto">
+                <!-- Video Container -->
+                <div class="relative" style="padding-bottom: 56.25%;">
+                    <video class="absolute inset-0 w-full h-full object-cover" controls poster="/path/to/thumbnail.jpg">
+                        <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+                            type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+
+                <!-- Optional: Video Overlay for Custom Thumbnail -->
+                <!-- <div class="absolute inset-0 bg-gradient-to-br from-orange-600/20 to-amber-600/20 flex items-center justify-center cursor-pointer hover:bg-orange-600/30 transition-all duration-300">
+                    <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-xl">
+                        <i class="fas fa-play text-orange-600 text-3xl ml-1"></i>
+                    </div>
+                </div> -->
             </div>
 
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Feature 1 -->
+            <!-- Video Stats -->
+            <div class="flex flex-wrap items-center justify-center gap-8 mt-12 text-center">
+                <div>
+                    <div class="text-3xl font-bold text-orange-600 mb-1">5 min</div>
+                    <div class="text-gray-600">Average setup time</div>
+                </div>
+                <div class="hidden sm:block w-px h-12 bg-gray-300"></div>
+                <div>
+                    <div class="text-3xl font-bold text-orange-600 mb-1">No code</div>
+                    <div class="text-gray-600">Required to get started</div>
+                </div>
+                <div class="hidden sm:block w-px h-12 bg-gray-300"></div>
+                <div>
+                    <div class="text-3xl font-bold text-orange-600 mb-1">24/7</div>
+                    <div class="text-gray-600">Validation running</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                    How does it work?
+                </h2>
                 <div
-                    class="bg-gradient-to-br from-orange-50 to-amber-50 p-8 rounded-2xl hover:shadow-xl transition-shadow">
-                    <div class="w-14 h-14 bg-orange-600 rounded-xl flex items-center justify-center mb-6">
-                        <i class="fas fa-paint-brush text-white text-2xl"></i>
+                    class="bg-gradient-to-br from-orange-50 to-amber-50 border-l-4 border-orange-600 rounded-lg p-6 mb-8 max-w-3xl mx-auto shadow-sm">
+                    <div class="flex items-start gap-3">
+                        <div class="flex-shrink-0 mt-1">
+                            <i class="fas fa-lightbulb text-orange-600 text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">The Concept</h3>
+                            <p class="text-gray-900 leading-relaxed text-xl">
+                                Instead of spending months building, create a landing page as if you
+                                already have the product and try to sell it to the world. If people are interested in
+                                your idea (by collecting emails, early signups, etc.), you can start building your
+                                product right away with confidence. If not, you
+                                can pivot to a new idea.
+                            </p>
+                        </div>
                     </div>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Beautiful Landing Pages</h3>
-                    <p class="text-gray-600 leading-relaxed">
-                        Create professional, conversion-optimized landing pages in minutes with our intuitive builder.
-                        No coding required.
-                    </p>
                 </div>
 
-                <!-- Feature 2 -->
+            </div>
+
+            <div class="relative">
+                <!-- Connecting Line -->
                 <div
-                    class="bg-gradient-to-br from-orange-50 to-amber-50 p-8 rounded-2xl hover:shadow-xl transition-shadow">
-                    <div class="w-14 h-14 bg-orange-600 rounded-xl flex items-center justify-center mb-6">
-                        <i class="fas fa-inbox text-white text-2xl"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Capture Submissions</h3>
-                    <p class="text-gray-600 leading-relaxed">
-                        Collect emails, feedback, and early sign-ups with customizable forms. Build your waitlist before
-                        you build your product.
-                    </p>
+                    class="absolute left-7 top-0 bottom-0 w-0.5 bg-gradient-to-b from-orange-600 via-amber-500 to-orange-600">
                 </div>
 
-                <!-- Feature 3 -->
-                <div
-                    class="bg-gradient-to-br from-orange-50 to-amber-50 p-8 rounded-2xl hover:shadow-xl transition-shadow">
-                    <div class="w-14 h-14 bg-orange-600 rounded-xl flex items-center justify-center mb-6">
-                        <i class="fas fa-chart-bar text-white text-2xl"></i>
+                <div class="space-y-8">
+                    <!-- Feature 1 -->
+                    <div class="flex gap-6 items-start relative">
+                        <div
+                            class="w-14 h-14 bg-orange-600 rounded-xl flex items-center justify-center flex-shrink-0 relative z-10 shadow-lg">
+                            <i class="fas fa-paint-brush text-white text-2xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3">Step 1: Choose High converting Landing
+                                Pages
+                            </h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                We have a library of high converting landing pages for you to choose from. you can
+                                custumize
+                                it
+                                for your needs.
+                            </p>
+                        </div>
                     </div>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Real-Time Analytics</h3>
-                    <p class="text-gray-600 leading-relaxed">
-                        Get instant insights on visitor behavior, conversion rates, and user interest. Make data-driven
-                        decisions with confidence.
-                    </p>
+
+                    <!-- Feature 2 -->
+                    <div class="flex gap-6 items-start relative">
+                        <div
+                            class="w-14 h-14 bg-orange-600 rounded-xl flex items-center justify-center flex-shrink-0 relative z-10 shadow-lg">
+                            <i class="fas fa-share-alt text-white text-2xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3"> Step 2: Share Your Landing Page</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                Submit your landing page to producthunt,X, indiehackers, hackernews, reddit, etc.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="flex gap-6 items-start relative">
+                        <div
+                            class="w-14 h-14 bg-orange-600 rounded-xl flex items-center justify-center flex-shrink-0 relative z-10 shadow-lg">
+                            <i class="fas fa-inbox text-white text-2xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3"> Step 3: Collect Feedback</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                We collect feedback from your landing page and analyze it to decide whether to build
+                                your
+                                product or not.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Feature 4 -->
+                    <div class="flex gap-6 items-start relative">
+                        <div
+                            class="w-14 h-14 bg-orange-600 rounded-xl flex items-center justify-center flex-shrink-0 relative z-10 shadow-lg">
+                            <i class="fas fa-chart-bar text-white text-2xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3"> Step 4: Analyze Feedback</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                We provide you with analytics and insights to help you decide whether to build your
+                                product
+                                or not.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Feature 5 -->
+                    <div class="flex gap-6 items-start relative">
+                        <div
+                            class="w-14 h-14 bg-orange-600 rounded-xl flex items-center justify-center flex-shrink-0 relative z-10 shadow-lg">
+                            <i class="fas fa-sync-alt text-white text-2xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3"> Step 5: Decide to Build or Pivot</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                Decide to build your product or pivot based on the feedback you get from your landing
+                                page.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Loop Arrow Back -->
+                    <div class="flex gap-6 items-center relative mt-8">
+                        <div class="w-14 h-14 flex items-center justify-center flex-shrink-0 relative z-10">
+                            <i class="fas fa-arrow-up text-orange-600 text-3xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-lg text-orange-600 font-semibold italic">
+                                If pivoting, return to Step 1 with different idea.
+                            </p>
+                            (congratulations, you did not waste months building something nobody wants.)
+
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -243,93 +387,650 @@
         </div>
     </section>
 
-    <!-- How It Works -->
-    <section class="py-20 bg-white">
+
+
+    <!-- Comparison Section -->
+    <section class="py-20 px-4 bg-gradient-to-br from-slate-50 via-orange-50 to-amber-50">
+        <div class="container mx-auto max-w-5xl">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                    Two Paths. <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-amber-600">One Smart
+                        Choice.</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Which path will you take?
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Option 1: The Old Way -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 border-2 border-red-200 relative overflow-hidden">
+                    <div
+                        class="absolute top-0 right-0 bg-red-500 text-white px-4 py-1 text-sm font-semibold rounded-bl-lg">
+                        ❌ The Old Way
+                    </div>
+                    <div class="mt-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Wasting Time Building</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <i class="fas fa-times text-red-500 mt-1 mr-3"></i>
+                                <span class="text-gray-600">Spend 3-6 months building</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-times text-red-500 mt-1 mr-3"></i>
+                                <span class="text-gray-600">Invest thousands of dollars</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-times text-red-500 mt-1 mr-3"></i>
+                                <span class="text-gray-600">Launch to crickets</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-times text-red-500 mt-1 mr-3"></i>
+                                <span class="text-gray-600">Realize nobody wants it</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-times text-red-500 mt-1 mr-3"></i>
+                                <span class="text-gray-600">Start over from scratch</span>
+                            </li>
+                        </ul>
+                        <div class="mt-8 p-4 bg-red-50 rounded-lg border border-red-200">
+                            <p class="text-red-700 font-semibold text-center">Result: Wasted time, money, and energy</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Option 2: The Smart Way -->
+                <div
+                    class="bg-gradient-to-br from-orange-50 to-amber-50 rounded-2xl shadow-2xl p-8 border-2 border-orange-300 relative overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                    <div
+                        class="absolute top-0 right-0 bg-gradient-to-r from-orange-600 to-amber-600 text-white px-4 py-1 text-sm font-semibold rounded-bl-lg">
+                        ✓ The Smart Way
+                    </div>
+                    <div class="mt-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Use Validate Idea.io</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-orange-600 mt-1 mr-3"></i>
+                                <span class="text-gray-600"><strong>5 minutes</strong> to create validation page</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-orange-600 mt-1 mr-3"></i>
+                                <span class="text-gray-600">Get real user feedback instantly</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-orange-600 mt-1 mr-3"></i>
+                                <span class="text-gray-600">See actual demand before building</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-orange-600 mt-1 mr-3"></i>
+                                <span class="text-gray-600">Collect emails from interested users</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-orange-600 mt-1 mr-3"></i>
+                                <span class="text-gray-600">Build only what people want</span>
+                            </li>
+                        </ul>
+                        <div
+                            class="mt-8 p-4 bg-gradient-to-r from-orange-100 to-amber-100 rounded-lg border border-orange-300">
+                            <p class="text-orange-800 font-semibold text-center">Result: Save months and build with
+                                confidence</p>
+                        </div>
+                        <div class="mt-6 text-center">
+                            <button onclick="window.location.href='https://app.validateidea.io'" type="button"
+                                class="group w-full px-8 py-4 bg-gradient-to-r from-orange-600 to-amber-600 text-white font-semibold rounded-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 inline-flex items-center justify-center">
+                                Start Validating Now
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                    class="h-5 w-5 ml-2 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Pricing Section -->
+    <section class="py-20 px-4">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                    Simple, One-Time <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-amber-600">Pricing</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    No subscription, no hidden fees, no surprises. only one time payment.
+                    All plans include unlimited traffic, submissions,
+                    and analytics.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Plan 1: Starter -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 hover:shadow-2xl transition-shadow duration-300">
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Starter</h3>
+                        <div class="flex items-baseline justify-center mb-4">
+                            <span class="text-5xl font-bold text-gray-900">$24</span>
+                        </div>
+                        <p class="text-gray-600">Perfect for testing your first ideas</p>
+                    </div>
+
+                    <div class="mb-8">
+                        <div class="text-center py-3 bg-orange-50 rounded-lg mb-6">
+                            <span class="text-2xl font-bold text-orange-600">5 Ideas</span>
+                        </div>
+
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-orange-600 mt-1 mr-3"></i>
+                                <span class="text-gray-600">One time payment</span>
+                            </li>
+
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-orange-600 mt-1 mr-3"></i>
+                                <span class="text-gray-600">Unlimited traffic</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-orange-600 mt-1 mr-3"></i>
+                                <span class="text-gray-600">Unlimited submissions</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-orange-600 mt-1 mr-3"></i>
+                                <span class="text-gray-600">Advanced analytics</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-orange-600 mt-1 mr-3"></i>
+                                <span class="text-gray-600">Custom landing pages</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-orange-600 mt-1 mr-3"></i>
+                                <span class="text-gray-600">Email notifications</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="window.location.href='https://app.validateidea.io'"
+                        class="w-full py-3 px-6 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition-colors duration-300">
+                        Start Now
+                    </button>
+                </div>
+
+                <!-- Plan 2: Growth (Most Popular) -->
+                <div
+                    class="bg-white rounded-2xl shadow-2xl p-8 border-2 border-orange-600 relative transform md:scale-105 hover:shadow-3xl transition-all duration-300">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span
+                            class="bg-gradient-to-r from-orange-600 to-amber-600 text-white px-4 py-1 rounded-full text-sm font-semibold">
+                            Most Popular
+                        </span>
+                    </div>
+
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Growth</h3>
+                        <div class="flex items-baseline justify-center mb-4">
+                            <span class="text-5xl font-bold text-gray-900">$49</span>
+                        </div>
+                        <p class="text-gray-600">For serious entrepreneurs</p>
+                    </div>
+
+                    <div class="mb-8">
+                        <div class="text-center py-3 bg-gradient-to-r from-orange-100 to-amber-100 rounded-lg mb-6">
+                            <span
+                                class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-amber-600">20
+                                Ideas</span>
+                        </div>
+
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-orange-600 mt-1 mr-3"></i>
+                                <span class="text-gray-600">One time payment</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-orange-600 mt-1 mr-3"></i>
+                                <span class="text-gray-600">Unlimited traffic</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-orange-600 mt-1 mr-3"></i>
+                                <span class="text-gray-600">Unlimited submissions</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-orange-600 mt-1 mr-3"></i>
+                                <span class="text-gray-600">Advanced analytics</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-orange-600 mt-1 mr-3"></i>
+                                <span class="text-gray-600">Custom landing pages</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-orange-600 mt-1 mr-3"></i>
+                                <span class="text-gray-600">Email notifications</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="window.location.href='https://app.validateidea.io'"
+                        class="w-full py-3 px-6 bg-gradient-to-r from-orange-600 to-amber-600 text-white font-semibold rounded-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+                        Start Now
+                    </button>
+                </div>
+
+                <!-- Plan 3: Pro -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 hover:shadow-2xl transition-shadow duration-300">
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Pro</h3>
+                        <div class="flex items-baseline justify-center mb-4">
+                            <span class="text-5xl font-bold text-gray-900">$99</span>
+                        </div>
+                        <p class="text-gray-600">For power users & agencies</p>
+                    </div>
+
+                    <div class="mb-8">
+                        <div class="text-center py-3 bg-amber-50 rounded-lg mb-6">
+                            <span class="text-2xl font-bold text-amber-600">50 Ideas</span>
+                        </div>
+
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-orange-600 mt-1 mr-3"></i>
+                                <span class="text-gray-600">One time payment</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-orange-600 mt-1 mr-3"></i>
+                                <span class="text-gray-600">Unlimited traffic</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-orange-600 mt-1 mr-3"></i>
+                                <span class="text-gray-600">Unlimited submissions</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-orange-600 mt-1 mr-3"></i>
+                                <span class="text-gray-600">Advanced analytics</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-orange-600 mt-1 mr-3"></i>
+                                <span class="text-gray-600">Custom landing pages</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-orange-600 mt-1 mr-3"></i>
+                                <span class="text-gray-600">Email notifications</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="window.location.href='https://app.validateidea.io'"
+                        class="w-full py-3 px-6 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition-colors duration-300">
+                        Start Now
+                    </button>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <p class="text-gray-600">
+                    <i class="fas fa-shield-alt text-orange-600 mr-2"></i>
+                    All plans include 30-day money-back guarantee
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Social Proof / Testimonials Section -->
+    <section class="py-20 bg-gradient-to-br from-slate-50 via-orange-50 to-amber-50">
         <div class="container mx-auto px-4 max-w-6xl">
             <div class="text-center mb-16">
                 <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-                    How It Works
+                    Loved by Founders Worldwide
                 </h2>
-                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-                    Validate your startup idea in 3 simple steps
+                <p class="text-xl text-gray-600">
+                    See what our users are saying about ValidateIdea.io
                 </p>
             </div>
 
             <div class="grid md:grid-cols-3 gap-8">
-                <div class="text-center">
-                    <div
-                        class="w-20 h-20 bg-gradient-to-br from-orange-600 to-amber-600 rounded-full flex items-center justify-center mx-auto mb-6 text-white text-3xl font-bold">
-                        1
+                <!-- Testimonial 1 -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 hover:shadow-xl transition-shadow duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-orange-600">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
                     </div>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Create Your Page</h3>
-                    <p class="text-gray-600">
-                        Build a beautiful landing page for your idea in minutes using our drag-and-drop builder or
-                        templates.
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        "ValidateIdea.io saved me months of development time. I got real feedback in just 5 days and
+                        pivoted before wasting resources on the wrong product."
                     </p>
+                    <div class="flex items-center">
+                        <img src="https://i.pravatar.cc/60?img=12" alt="Sarah Chen" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-semibold text-gray-900">Sarah Chen</h4>
+                            <p class="text-sm text-gray-600">Founder, TechStart</p>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="text-center">
-                    <div
-                        class="w-20 h-20 bg-gradient-to-br from-orange-600 to-amber-600 rounded-full flex items-center justify-center mx-auto mb-6 text-white text-3xl font-bold">
-                        2
+                <!-- Testimonial 2 -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 hover:shadow-xl transition-shadow duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-orange-600">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
                     </div>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Collect Feedback</h3>
-                    <p class="text-gray-600">
-                        Share your page and start capturing emails, feedback, and early sign-ups from potential
-                        customers.
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        "The analytics dashboard is incredible. I could see exactly what resonated with users and what
+                        didn't. Best $49 I've ever spent on my startup."
                     </p>
+                    <div class="flex items-center">
+                        <img src="https://i.pravatar.cc/60?img=33" alt="Marcus Johnson"
+                            class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-semibold text-gray-900">Marcus Johnson</h4>
+                            <p class="text-sm text-gray-600">Solo Founder</p>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="text-center">
-                    <div
-                        class="w-20 h-20 bg-gradient-to-br from-orange-600 to-amber-600 rounded-full flex items-center justify-center mx-auto mb-6 text-white text-3xl font-bold">
-                        3
+                <!-- Testimonial 3 -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 hover:shadow-xl transition-shadow duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-orange-600">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
                     </div>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Analyze & Decide</h3>
-                    <p class="text-gray-600">
-                        Review analytics, understand demand, and make informed decisions about whether to build or
-                        pivot.
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        "I validated 3 different ideas before finding the one that actually had demand. This platform is
+                        a game-changer for lean startup methodology."
                     </p>
+                    <div class="flex items-center">
+                        <img src="https://i.pravatar.cc/60?img=27" alt="Emily Rodriguez"
+                            class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-semibold text-gray-900">Emily Rodriguez</h4>
+                            <p class="text-sm text-gray-600">Product Manager</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 4 -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 hover:shadow-xl transition-shadow duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-orange-600">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        "Super easy to use, even for non-technical founders like me. Had my landing page live in 10
+                        minutes and started getting feedback the same day."
+                    </p>
+                    <div class="flex items-center">
+                        <img src="https://i.pravatar.cc/60?img=15" alt="David Kim" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-semibold text-gray-900">David Kim</h4>
+                            <p class="text-sm text-gray-600">First-time Founder</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 5 -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 hover:shadow-xl transition-shadow duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-orange-600">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        "The feedback collection system is brilliant. I got 200+ responses in 2 weeks and the insights
+                        helped me refine my value proposition completely."
+                    </p>
+                    <div class="flex items-center">
+                        <img src="https://i.pravatar.cc/60?img=42" alt="Lisa Thompson"
+                            class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-semibold text-gray-900">Lisa Thompson</h4>
+                            <p class="text-sm text-gray-600">SaaS Entrepreneur</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 6 -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 hover:shadow-xl transition-shadow duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-orange-600">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        "Finally, a tool that actually helps you validate before you build. The templates are beautiful
+                        and the whole process is incredibly smooth."
+                    </p>
+                    <div class="flex items-center">
+                        <img src="https://i.pravatar.cc/60?img=68" alt="Alex Martinez"
+                            class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-semibold text-gray-900">Alex Martinez</h4>
+                            <p class="text-sm text-gray-600">Serial Entrepreneur</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-4xl font-bold text-orange-600 mb-2">1,325+</div>
+                    <div class="text-gray-600">Active Founders</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold text-orange-600 mb-2">5,000+</div>
+                    <div class="text-gray-600">Ideas Validated</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold text-orange-600 mb-2">98%</div>
+                    <div class="text-gray-600">Satisfaction Rate</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold text-orange-600 mb-2">$2M+</div>
+                    <div class="text-gray-600">Saved in Dev Costs</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="py-20 bg-gradient-to-r from-orange-600 to-amber-600">
-        <div class="container mx-auto px-4 max-w-4xl text-center">
-            <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
-                Ready to Validate Your Idea?
-            </h2>
-            <p class="text-xl text-orange-100 mb-8">
-                Join thousands of founders who test before they build
-            </p>
 
-            <div class="max-w-md mx-auto">
-                <form action="https://api.web3forms.com/submit" method="POST"
-                    class="flex flex-col sm:flex-row gap-3 items-center justify-center">
-                    <input type="hidden" name="access_key" value="1f74031d-b389-4da7-a0ea-26238a24f4e4">
-                    <input type="hidden" name="redirect" value="https://bugrecorder.com/thank-you.html" />
-                    <input type="email" name="email" placeholder="Enter your email address"
-                        class="w-full sm:flex-1 px-6 py-4 rounded-lg border-2 border-transparent focus:border-white focus:outline-none text-gray-900 shadow-lg"
-                        required>
-                    <button type="submit"
-                        class="w-full sm:w-auto px-8 py-4 bg-white text-orange-600 font-semibold rounded-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
-                        Start Validating Free
-                    </button>
-                </form>
-                <p class="text-sm text-orange-100 mt-3">
-                    <i class="fas fa-check-circle mr-1"></i>
-                    No credit card required • 14-day free trial • Cancel anytime
+    <!-- FAQ Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                    Frequently Asked Questions
+                </h2>
+                <p class="text-xl text-gray-600">
+                    Everything you need to know about validating your startup idea
                 </p>
             </div>
+
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="bg-gradient-to-br from-slate-50 via-orange-50 to-amber-50 rounded-xl overflow-hidden">
+                    <button
+                        class="w-full px-6 py-5 text-left flex items-center justify-between hover:bg-orange-50 transition-colors duration-200"
+                        onclick="this.parentElement.querySelector('.faq-answer').classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                        <span class="text-lg font-semibold text-gray-900">How long does it take to validate an
+                            idea?</span>
+                        <i class="fas fa-chevron-down text-orange-600 faq-icon transition-transform duration-200"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5">
+                        <p class="text-gray-600 leading-relaxed">
+                            You can create and launch your landing page in under 10 minutes. Most founders get
+                            meaningful feedback within 7-14 days after sharing their page on social media and startup
+                            communities.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="bg-gradient-to-br from-slate-50 via-orange-50 to-amber-50 rounded-xl overflow-hidden">
+                    <button
+                        class="w-full px-6 py-5 text-left flex items-center justify-between hover:bg-orange-50 transition-colors duration-200"
+                        onclick="this.parentElement.querySelector('.faq-answer').classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                        <span class="text-lg font-semibold text-gray-900">Do I need technical skills to use
+                            ValidateIdea.io?</span>
+                        <i class="fas fa-chevron-down text-orange-600 faq-icon transition-transform duration-200"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5">
+                        <p class="text-gray-600 leading-relaxed">
+                            No technical skills required! Our platform is designed for non-technical founders. Simply
+                            choose a template, customize it with your idea, and launch. No coding, no design skills
+                            needed.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="bg-gradient-to-br from-slate-50 via-orange-50 to-amber-50 rounded-xl overflow-hidden">
+                    <button
+                        class="w-full px-6 py-5 text-left flex items-center justify-between hover:bg-orange-50 transition-colors duration-200"
+                        onclick="this.parentElement.querySelector('.faq-answer').classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                        <span class="text-lg font-semibold text-gray-900">What kind of feedback will I receive?</span>
+                        <i class="fas fa-chevron-down text-orange-600 faq-icon transition-transform duration-200"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5">
+                        <p class="text-gray-600 leading-relaxed">
+                            You'll receive email signups, user comments, feature requests, and detailed analytics
+                            including page views, conversion rates, and user engagement metrics. This data helps you
+                            make informed decisions about building your product.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="bg-gradient-to-br from-slate-50 via-orange-50 to-amber-50 rounded-xl overflow-hidden">
+                    <button
+                        class="w-full px-6 py-5 text-left flex items-center justify-between hover:bg-orange-50 transition-colors duration-200"
+                        onclick="this.parentElement.querySelector('.faq-answer').classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                        <span class="text-lg font-semibold text-gray-900">Can I test multiple ideas?</span>
+                        <i class="fas fa-chevron-down text-orange-600 faq-icon transition-transform duration-200"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5">
+                        <p class="text-gray-600 leading-relaxed">
+                            Yes! Our Starter plan allows 3 ideas, Pro plan allows 10 ideas, and Agency plan allows 50
+                            ideas. You can test multiple concepts simultaneously and compare their performance.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 5 -->
+                <div class="bg-gradient-to-br from-slate-50 via-orange-50 to-amber-50 rounded-xl overflow-hidden">
+                    <button
+                        class="w-full px-6 py-5 text-left flex items-center justify-between hover:bg-orange-50 transition-colors duration-200"
+                        onclick="this.parentElement.querySelector('.faq-answer').classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                        <span class="text-lg font-semibold text-gray-900">What if my idea doesn't get traction?</span>
+                        <i class="fas fa-chevron-down text-orange-600 faq-icon transition-transform duration-200"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5">
+                        <p class="text-gray-600 leading-relaxed">
+                            That's exactly why validation is important! If your idea doesn't resonate, you've saved
+                            months of development time and can pivot to a new idea. We provide insights to help you
+                            understand why and what to try next.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 6 -->
+                <div class="bg-gradient-to-br from-slate-50 via-orange-50 to-amber-50 rounded-xl overflow-hidden">
+                    <button
+                        class="w-full px-6 py-5 text-left flex items-center justify-between hover:bg-orange-50 transition-colors duration-200"
+                        onclick="this.parentElement.querySelector('.faq-answer').classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                        <span class="text-lg font-semibold text-gray-900">Is there a money-back guarantee?</span>
+                        <i class="fas fa-chevron-down text-orange-600 faq-icon transition-transform duration-200"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5">
+                        <p class="text-gray-600 leading-relaxed">
+                            Yes! All plans come with a 30-day money-back guarantee. If you're not satisfied with the
+                            platform for any reason, we'll refund your payment in full, no questions asked.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 7 -->
+                <div class="bg-gradient-to-br from-slate-50 via-orange-50 to-amber-50 rounded-xl overflow-hidden">
+                    <button
+                        class="w-full px-6 py-5 text-left flex items-center justify-between hover:bg-orange-50 transition-colors duration-200"
+                        onclick="this.parentElement.querySelector('.faq-answer').classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                        <span class="text-lg font-semibold text-gray-900">Can I use my own domain?</span>
+                        <i class="fas fa-chevron-down text-orange-600 faq-icon transition-transform duration-200"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5">
+                        <p class="text-gray-600 leading-relaxed">
+                            Yes! All paid plans support custom domains. You can connect your own domain to make your
+                            landing page look more professional and build trust with your audience.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 8 -->
+                <div class="bg-gradient-to-br from-slate-50 via-orange-50 to-amber-50 rounded-xl overflow-hidden">
+                    <button
+                        class="w-full px-6 py-5 text-left flex items-center justify-between hover:bg-orange-50 transition-colors duration-200"
+                        onclick="this.parentElement.querySelector('.faq-answer').classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                        <span class="text-lg font-semibold text-gray-900">Where should I share my landing page?</span>
+                        <i class="fas fa-chevron-down text-orange-600 faq-icon transition-transform duration-200"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5">
+                        <p class="text-gray-600 leading-relaxed">
+                            Share your landing page on Product Hunt, Twitter/X, IndieHackers, Hacker News, Reddit,
+                            LinkedIn, and relevant online communities where your target audience hangs out. We provide
+                            guidance on the best platforms for your specific idea.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Still have questions CTA -->
+            <div class="mt-16 text-center">
+                <p class="text-gray-600 mb-4">Still have questions?</p>
+                <button onclick="window.location.href='https://app.validateidea.io'"
+                    class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-orange-600 to-amber-600 text-white font-semibold rounded-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+                    Start Now
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
         </div>
     </section>
+
 
     <!-- Footer -->
     <footer class="bg-gray-900 text-gray-300 py-12">
         <div class="container mx-auto px-4 max-w-6xl text-center">
-            <p class="text-lg mb-4">© 2025 Validate Idea. All rights reserved.</p>
+            <p class="text-lg mb-4">© 2025 ValidateIdea.io All rights reserved.</p>
             <div class="flex justify-center gap-6">
                 <a href="/legal/privacy.html" class="hover:text-white transition-colors">Privacy Policy</a>
                 <a href="/legal/terms.html" class="hover:text-white transition-colors">Terms of Service</a>
