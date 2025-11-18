@@ -8,8 +8,12 @@ import PricingModal from "../modals/PricingModal";
 import CustomizeTemplateAI from "../modals/project-steps/CustomizeTemplateAI";
 import EditTemplateStep2 from "../modals/project-steps/EditTemplateStep";
 import ProjectDetailsStep from "../modals/project-steps/ProjectDetailsStep";
-import SelectTemplateStep, { Template } from "../modals/project-steps/SelectTemplateStep";
+import SelectTemplateStep, { isValidTemplate, Template, TemplateFormData } from "../modals/project-steps/SelectTemplateStep";
 import { showSuccess } from "../notification/notification";
+
+
+
+
 
 export default function CreateProjectPage() {
     const [openPricingModal, setOpenPricingModal] = useState(false);
@@ -22,11 +26,11 @@ export default function CreateProjectPage() {
     const steps = [
         {
             title: 'Select Template',
-            content: <SelectTemplateStep onSelect={setTemplateData} />,
+            content: <SelectTemplateStep templateData={templateData} onSelect={setTemplateData} />,
         },
         {
             title: 'Project Details',
-            content: <ProjectDetailsStep projectData={templateData} />,
+            content: <ProjectDetailsStep onDataChange={(data) => setTemplateData({ ...templateData, ...data } as Template)} projectData={templateData as Template} />,
         },
 
         {
@@ -91,6 +95,7 @@ export default function CreateProjectPage() {
                             type="primary"
                             onClick={handleNext}
                             icon={<ArrowRightOutlined />}
+                            disabled={!isValidTemplate(templateData as TemplateFormData)}
                         >
                             Next
                         </Button>
@@ -98,6 +103,7 @@ export default function CreateProjectPage() {
                                 type="primary"
                                 onClick={handleFinish}
                                 icon={<SaveOutlined />}
+                                disabled={templateData === null}
                             >
                                 Finish
                             </Button>

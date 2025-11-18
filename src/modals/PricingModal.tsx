@@ -23,7 +23,7 @@ const pricingPlans = [
         bgClass: "bg-orange-50 dark:bg-orange-900/20",
         textClass: "text-orange-600 dark:text-orange-400",
         buttonClass: "bg-gray-900 dark:bg-gray-700 text-white hover:bg-gray-800 dark:hover:bg-gray-600",
-        buttonText: "Start Now",
+        buttonText: "Buy Now",
         features: [
             "Unlimited traffic",
             "Unlimited submissions",
@@ -34,7 +34,7 @@ const pricingPlans = [
             "Spam protection",
             "Email notifications",
         ],
-        stripeLink: "https://buy.stripe.com/cN26pW7eO27078U9AB"
+        stripeLink: "https://buy.stripe.com/dRm28s6uQ2pCbs27Tt4ko01"
     },
     {
         name: "Growth",
@@ -43,21 +43,21 @@ const pricingPlans = [
         bgClass: "bg-gradient-to-r from-orange-100 to-amber-100 dark:from-orange-900/30 dark:to-amber-900/30",
         textClass: "text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-amber-600 dark:from-orange-400 dark:to-amber-400",
         buttonClass: "bg-gradient-to-r from-orange-600 to-amber-600 text-white hover:shadow-xl transform hover:scale-105",
-        buttonText: "Start Now",
+        buttonText: "Buy Now",
         isPopular: true,
         scale: true,
         features: [
+            "Unlimited session recording",
             "Unlimited traffic",
             "Unlimited submissions",
             "Unlimited analytics",
-            "Unlimited session recording",
             "Custom landing pages",
             "Custom domains",
             "AI-powered editing",
             "Spam protection",
             "Email notifications",
         ],
-        stripeLink: "https://buy.stripe.com/cN26pW7eO27078U9AB"
+        stripeLink: "https://buy.stripe.com/8x2bJ2dXi6FSeEe7Tt4ko02"
     },
     {
         name: "Pro",
@@ -66,7 +66,7 @@ const pricingPlans = [
         bgClass: "bg-amber-50 dark:bg-amber-900/20",
         textClass: "text-amber-600 dark:text-amber-400",
         buttonClass: "bg-gray-900 dark:bg-gray-700 text-white hover:bg-gray-800 dark:hover:bg-gray-600",
-        buttonText: "Start Now",
+        buttonText: "Buy Now",
         features: [
             "Unlimited traffic",
             "Unlimited submissions",
@@ -79,7 +79,7 @@ const pricingPlans = [
             "Email notifications",
             "Priority support",
         ],
-        stripeLink: "https://buy.stripe.com/cN26pW7eO27078U9AB"
+        stripeLink: "https://buy.stripe.com/dRm5kE06s0hu67IgpZ4ko03"
     }
 ];
 
@@ -143,7 +143,7 @@ export default function PricingModal({ onClose }: { onClose: () => void }) {
                                 </div>
 
                                 <button
-                                    onClick={() => window.location.href = plan.stripeLink}
+                                    onClick={() => window.open(plan.stripeLink, '_blank')}
                                     className={`w-full py-3 px-6 font-semibold rounded-lg transition-all duration-300 ${plan.buttonClass} cursor-pointer`}
                                 >
                                     {plan.buttonText}

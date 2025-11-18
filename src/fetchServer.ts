@@ -1,5 +1,9 @@
-import { BASE_URL, isDevelopment } from "./config/config-front-end";
+import { BASE_URL, isDemo, isDevelopment } from "./config/config-front-end";
 import { useGlobal } from "./context/globalContext";
+import { UserData, UserRole } from "./modals/LoginModal";
+import { showError } from "./notification/notification";
+
+
 
 interface ErrorResponse {
     error: string;
@@ -13,8 +17,15 @@ const MAX_RETRIES = 10;
 
 const NON_AUTH_PATHS = ["/api/user", "/api/domain/list"];
 
+const READ_ONLY_PATHS = ["/api/health/history", "/api/funnel/one", "/list", "/get", "/templates", "/all", "/ai/analytic", "/s3", "/logs", "/getKeys", "/api/user/login", "/api/metrics", "/api/metric", "/api/analytic2/", "/api/note/list", "/api/proxy/", "/api/user/", "/api/note/recording"];
 
-export async function fetchServer2(path: string, body: Record<string, unknown> = {}): Promise<ErrorResponse | Record<string, unknown> | any> {
+export async function fetchServer2(path: string, body: any = {}): Promise<ErrorResponse | any> {
+
+    if ((isDemo) && !READ_ONLY_PATHS.some(allowedPath => path.includes(allowedPath))) {
+        showError(`This is a read only demo version. Please use the production version to make changes. at https://app.bugrecorder.com ${isDevelopment ? path : ''}`);
+        return { error: "This is a read only demo version. Please use the production version to make changes. at https://app.bugrecorder.com" };
+    }
+
     const response = await fetchServer(path, {
         body: JSON.stringify(body)
     })
@@ -22,20 +33,27 @@ export async function fetchServer2(path: string, body: Record<string, unknown> =
     const errorMessage = response.error === "Failed to fetch" ? "Please check your internet connection and try again" : response.error;
 
     if (response.error && isDevelopment) {
-        console.error(`${BASE_URL}${path} ${errorMessage}`);
+        showError(`${BASE_URL}${path} ${errorMessage}`);
     } else if (response.error && !isDevelopment) {
-        console.error(`${errorMessage}`);
+        showError(`${errorMessage}`);
     }
 
     return response;
 }
 
-const getDataFromStore = (): { userData: Record<string, unknown>, selectedDomain: string | null, startDate: string | null, endDate: string | null, selectedTimeName: string | null, organizationId: string | null } => {
+const getDataFromStore = (): { role: UserRole, userData: UserData, selectedDomain: string | null, startDate: string | null, endDate: string | null, selectedTimeName: string | null, selectedFilters: string | null, organizationId: string | null } => {
     const store = useGlobal.getState();
 
-    const userData = JSON.parse(localStorage.getItem('userData') || '{}') as Record<string, unknown>;
-    const organizationId = userData?.organizationId as string | null;
+    const userData = JSON.parse(localStorage.getItem('userData') || '{}') as UserData;
+    const isAdmin = localStorage.getItem('isAdmin') === "true";
+    let organizationId: string | null = null;
 
+    if (isAdmin) {
+        const list = JSON.parse(localStorage.getItem('listDomainsOfAllOrganizations') || '[]');
+        organizationId = list?.find((org: any) => org?.domains?.includes(store.selectedDomain))?._id || userData?.organizationId;
+    } else {
+        organizationId = userData?.organizationId || null;
+    }
 
     return {
         userData,
@@ -43,14 +61,17 @@ const getDataFromStore = (): { userData: Record<string, unknown>, selectedDomain
         startDate: store.timeRange.startDate,
         endDate: store.timeRange.endDate,
         selectedTimeName: store.timeRange.name,
-        organizationId: organizationId,
+        selectedFilters: JSON.stringify(store.selectedFilters),
+        organizationId,
+        role: userData.role || 'admin'
     };
 }
 
-async function fetchServer(path: string, options: FetchOptions = {}): Promise<ErrorResponse | Record<string, unknown>> {
+async function fetchServer(path: string, options: FetchOptions = {}): Promise<ErrorResponse | any> {
+    const delayMs = options.delayMs || 1000;
     let lastError: Error = new Error('Error Happened, Please check your internet connection and try again');
 
-    const { userData, selectedDomain, startDate, endDate, selectedTimeName, organizationId } = getDataFromStore();
+    const { userData, selectedDomain, startDate, endDate, selectedTimeName, selectedFilters, organizationId, role } = getDataFromStore();
 
     if (!NON_AUTH_PATHS.some(allowedPath => path.includes(allowedPath))) {
         if (!userData || !startDate || !endDate || !selectedTimeName) {
@@ -59,6 +80,11 @@ async function fetchServer(path: string, options: FetchOptions = {}): Promise<Er
     }
 
 
+    // if role is readonly, then we need to check if the path is in the readonly paths
+    if (role === 'read_only' && !READ_ONLY_PATHS.some(allowedPath => path.includes(allowedPath))) {
+        return { error: 'You are not allowed to perform this action since you are a readonly user' };
+    }
+
     for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
         try {
             const response = await fetch(`${BASE_URL}${path}`, {
@@ -66,11 +92,12 @@ async function fetchServer(path: string, options: FetchOptions = {}): Promise<Er
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-User-Id': encodeURIComponent(userData?.userId as string || ""),
+                    'X-User-Id': encodeURIComponent(userData?.userId || ""),
                     'X-Domain': encodeURIComponent(selectedDomain as string),
                     'X-StartDate': encodeURIComponent(startDate as string),
                     'X-EndDate': encodeURIComponent(endDate as string),
                     'X-SelectedTimeName': encodeURIComponent(selectedTimeName as string),
+                    'X-SelectedFilters': encodeURIComponent(selectedFilters as string),
                     'X-Organization-Id': encodeURIComponent(organizationId as string)
                 }
             });
@@ -107,7 +134,7 @@ const specialWait = async (attempt: number) => {
 
 export const uploadFiles = async (path: string, body: FormData, MAX_RETRIES = 3, delayMs = 1000) => {
     let lastError = new Error('');
-    const { userData, selectedDomain, startDate, endDate, selectedTimeName, organizationId } = getDataFromStore();
+    const { userData, selectedDomain, startDate, endDate, selectedTimeName, selectedFilters, organizationId } = getDataFromStore();
 
     for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
         try {
@@ -115,11 +142,12 @@ export const uploadFiles = async (path: string, body: FormData, MAX_RETRIES = 3,
                 method: 'POST',
                 body: body,
                 headers: {
-                    'X-User-Id': encodeURIComponent(userData?.userId as string || ""),
+                    'X-User-Id': encodeURIComponent(userData?.userId || ""),
                     'X-Domain': encodeURIComponent(selectedDomain as string),
                     'X-StartDate': encodeURIComponent(startDate as string),
                     'X-EndDate': encodeURIComponent(endDate as string),
                     'X-SelectedTimeName': encodeURIComponent(selectedTimeName as string || ""),
+                    'X-SelectedFilters': encodeURIComponent(selectedFilters as string || ""),
                     'X-Organization-Id': encodeURIComponent(organizationId as string),
 
                 }
@@ -137,7 +165,7 @@ export const uploadFiles = async (path: string, body: FormData, MAX_RETRIES = 3,
 
             return await response.json();
 
-        } catch (error: unknown) {
+        } catch (error: any) {
             lastError = error as Error;
             if (attempt < MAX_RETRIES - 1) {
                 await new Promise(resolve =>
@@ -150,12 +178,12 @@ export const uploadFiles = async (path: string, body: FormData, MAX_RETRIES = 3,
     return { error: lastError.message };
 }
 
-export const downloadFile = async (path: string, body: unknown, filename: string) => {
+export const downloadFile = async (path: string, body: any, filename: string) => {
     const MAX_RETRIES = isDevelopment ? 10 : 8;
     const delayMs = 2500;
     let lastError: Error | null = null;
 
-    const { userData, selectedDomain, startDate, endDate, selectedTimeName } = getDataFromStore();
+    const { userData, selectedDomain, startDate, endDate, selectedTimeName, selectedFilters } = getDataFromStore();
 
     for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
         try {
@@ -163,12 +191,13 @@ export const downloadFile = async (path: string, body: unknown, filename: string
                 method: 'POST',
                 body: JSON.stringify(body),
                 headers: {
-                    'X-User-Id': encodeURIComponent(userData?.userId as string || ""),
+                    'X-User-Id': encodeURIComponent(userData?.userId || ""),
                     'Content-Type': 'application/json',
                     'X-Domain': encodeURIComponent(selectedDomain as string),
                     'X-StartDate': encodeURIComponent(startDate as string),
                     'X-EndDate': encodeURIComponent(endDate as string),
                     'X-SelectedTimeName': encodeURIComponent(selectedTimeName as string),
+                    'X-SelectedFilters': encodeURIComponent(selectedFilters as string)
                 }
             });
 
@@ -187,7 +216,7 @@ export const downloadFile = async (path: string, body: unknown, filename: string
             document?.body?.removeChild(a);
             return { success: true };
 
-        } catch (error: unknown) {
+        } catch (error: any) {
             lastError = error as Error;
             if (attempt < MAX_RETRIES - 1) {
                 await new Promise(resolve =>

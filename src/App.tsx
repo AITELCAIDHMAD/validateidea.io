@@ -201,7 +201,7 @@ function AppLayout() {
           height: '80px',
         }}>
           {!collapsed && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+            <div className='cursor-pointer' onClick={() => navigate('/dashboard')} style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M20 6L9 17l-5-5" stroke={darkMode ? '#f5f5f5' : '#1a1a1a'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -217,7 +217,7 @@ function AppLayout() {
           )}
 
           {collapsed && (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg onClick={() => navigate('/dashboard')} className='cursor-pointer' width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M20 6L9 17l-5-5" stroke={darkMode ? '#f5f5f5' : '#1a1a1a'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           )}
@@ -341,7 +341,6 @@ function App() {
       <ThemeProvider>
         <AuthProvider>
           <BrowserRouter>
-            <AppLayout />
             <AppLayout />
 
             <Tooltip

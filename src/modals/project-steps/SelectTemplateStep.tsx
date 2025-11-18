@@ -1,36 +1,66 @@
 import { CheckOutlined, EyeOutlined } from '@ant-design/icons';
 import { Button, Input, Modal, Tag } from 'antd';
 import { useEffect, useState } from 'react';
+import { z } from 'zod';
 import { useTheme } from '../../context/ThemeContext';
 import IframeViewer from '../../ui-components/IframeViewer';
 import { STATIC_TEMPLATES } from './staticTemplate';
+
+
+
 
 export interface Template {
     id: string;
     name: string;
     html: string;
     tags: string[];
-    projectName: string;
     subdomain: string;
-    description: string;
-    visibility: string;
+    visibility: 'public' | 'private';
     seoTitle: string;
     seoDescription: string;
     seoKeywords: string;
-    logo: string;
     favicon: string;
 }
 
+const templateSchema = z.object({
+    id: z.string().min(1, 'ID is required'),
+    name: z.string().min(1, 'Name is required').max(100, 'Name must be less than 100 characters'),
+    html: z.string().min(1, 'HTML is required'),
+    tags: z.array(z.string()).min(1, 'Tags are required'),
+    subdomain: z.string()
+        .min(1, 'Subdomain is required')
+        .max(63, 'Subdomain must be less than 63 characters')
+        .regex(/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/, 'Subdomain must contain only lowercase letters, numbers, and hyphens'),
+    description: z.string().max(500, 'Description must be less than 500 characters').optional(),
+    visibility: z.enum(['public', 'private']).default('public'),
+    seoTitle: z.string().max(60, 'SEO title must be less than 60 characters').optional(),
+    seoDescription: z.string().max(160, 'SEO description must be less than 160 characters').optional(),
+    seoKeywords: z.string().max(200, 'SEO keywords must be less than 200 characters').optional(),
+    favicon: z.string().optional(),
+});
+
+export type TemplateFormData = z.infer<typeof templateSchema>;
+
+export const isValidTemplate = (template: TemplateFormData): boolean => {
+    const result = templateSchema.safeParse(template);
+    if (!result.success) {
+        return false;
+    }
+    return true;
+};
+
+
 interface SelectTemplateStepProps {
     onSelect: (template: Template) => void;
+    templateData: Template | null;
 }
 
-export default function SelectTemplateStep({ onSelect }: SelectTemplateStepProps) {
+export default function SelectTemplateStep({ templateData, onSelect }: SelectTemplateStepProps) {
     const { darkMode } = useTheme();
-    const [selectedTemplate, setSelectedTemplate] = useState<string | null>(null);
+    const [selectedTemplate, setSelectedTemplate] = useState<string | null>(templateData?.id || null);
     const [searchText, setSearchText] = useState('');
     const [selectedTags, setSelectedTags] = useState<string[]>([]);
-    const [previewTemplate, setPreviewTemplate] = useState<Template | null>(null);
+    const [previewTemplate, setPreviewTemplate] = useState<Template | null>(templateData || null);
     const [isPreviewOpen, setIsPreviewOpen] = useState(false);
 
     const allTags = ['Mobile App', 'SaaS', 'Agency', 'Portfolio', 'E-commerce', 'Business', 'Restaurant', 'Fitness', 'Real Estate', 'Education', 'Photography', 'Events', 'Travel', 'Modern', 'Minimalist', 'Creative', 'Professional'];
@@ -50,11 +80,6 @@ export default function SelectTemplateStep({ onSelect }: SelectTemplateStepProps
             const html = await fetchTemplates(template.id);
             template.html = html;
             setTemplates(prev => [...prev, template]);
-
-            if (index === 0) {
-                onSelect(template);
-            }
-
         });
 
 

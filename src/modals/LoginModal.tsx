@@ -11,10 +11,11 @@ import { useAuth } from '../context/AuthContext';
 
 import FingerprintJS from '@fingerprintjs/fingerprintjs';
 import { isDemo } from '../config/config-front-end';
+import { fetchServer2 } from '../fetchServer';
 
 
 
-type UserRole = 'admin' | 'user' | 'read_only';
+export type UserRole = 'admin' | 'user' | 'read_only';
 
 
 export interface UserData {
@@ -82,16 +83,15 @@ export default function LoginModal() {
 
     setIsLoadingGmail(true)
     setHasError(null)
-    /*const response = await fetchServer2('/api/user/gmail', {
+    const response = await fetchServer2('/api/user/gmail2', {
       ...userData,
-      from: "gmail",
+      from: "validateidea.io",
       timezone: timezone,
       browserId: await getFingerprint(),
       userId: localStorage?.getItem('userId'),
       referrer: document.referrer
-    })*/
+    })
 
-    const response: any = userData;
 
     setIsLoadingGmail(false)
 

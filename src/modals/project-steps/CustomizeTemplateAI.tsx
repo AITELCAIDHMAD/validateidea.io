@@ -70,7 +70,7 @@ export default function CustomizeTemplateAI({
     return (
         <div className={`space-y-6 ${darkMode ? 'dark' : ''}`}>
             <Card
-                title="AI Template Customization"
+                title="Customization your template with AI"
                 className={darkMode ? 'dark:bg-gray-800 dark:border-gray-700 [&_.ant-card-head]:bg-gray-800 [&_.ant-card-head]:border-gray-700 [&_.ant-card-head-title]:text-gray-100' : ''}
             >
                 <div className="space-y-4">
