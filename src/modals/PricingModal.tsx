@@ -25,10 +25,10 @@ const pricingPlans = [
         buttonClass: "bg-gray-900 dark:bg-gray-700 text-white hover:bg-gray-800 dark:hover:bg-gray-600",
         buttonText: "Buy Now",
         features: [
+            "50 landing pages templates",
             "Unlimited traffic",
             "Unlimited submissions",
             "Unlimited analytics",
-            "Custom landing pages",
             "Custom domains",
             "AI-powered editing",
             "Spam protection",
@@ -47,11 +47,11 @@ const pricingPlans = [
         isPopular: true,
         scale: true,
         features: [
+            "200 landing pages templates",
             "Unlimited session recording",
             "Unlimited traffic",
             "Unlimited submissions",
             "Unlimited analytics",
-            "Custom landing pages",
             "Custom domains",
             "AI-powered editing",
             "Spam protection",
@@ -68,15 +68,15 @@ const pricingPlans = [
         buttonClass: "bg-gray-900 dark:bg-gray-700 text-white hover:bg-gray-800 dark:hover:bg-gray-600",
         buttonText: "Buy Now",
         features: [
+            "600 landing pages templates",
             "Unlimited traffic",
             "Unlimited submissions",
             "Unlimited analytics",
-            "Unlimited session recording",
-            "Custom landing pages",
             "Custom domains",
             "AI-powered editing",
             "Spam protection",
             "Email notifications",
+            "Unlimited session recording",
             "Priority support",
         ],
         stripeLink: "https://buy.stripe.com/dRm5kE06s0hu67IgpZ4ko03"
@@ -90,7 +90,7 @@ export default function PricingModal({ onClose }: { onClose: () => void }) {
 
 
 
-            <section className="py-20 px-4">
+            <section className="py-20 px-4" style={{ zIndex: '9999999999999999' }}>
                 <div className="container mx-auto max-w-6xl">
                     <div className="text-center mb-16">
                         <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-4">

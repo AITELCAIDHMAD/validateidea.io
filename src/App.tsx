@@ -3,6 +3,7 @@ import {
   BarChartOutlined,
   CreditCardOutlined,
   DashboardOutlined,
+  DollarOutlined,
   FolderOutlined,
   GlobalOutlined,
   LogoutOutlined,
@@ -19,6 +20,7 @@ import { AuthProvider, useAuth } from './context/AuthContext'
 import { useGlobal } from './context/globalContext'
 import { StartupProvider } from './context/startupContext'
 import { ThemeProvider, useTheme } from './context/ThemeContext'
+import PricingModal from './modals/PricingModal'
 import DarkMode from './ui-components/DarkMode'
 import ProfileComponent from './ui-components/ProfileComponent'
 
@@ -109,6 +111,11 @@ const profileMenuItems: MenuProps['items'] = [
     label: 'Billing',
   },
   {
+    key: 'pricing',
+    icon: <DollarOutlined />,
+    label: 'Pricing',
+  },
+  {
     key: 'logout',
     icon: <LogoutOutlined />,
     label: 'Logout',
@@ -124,7 +131,7 @@ function AppLayout() {
   const location = useLocation()
   const { darkMode } = useTheme()
   const { logout } = useAuth()
-
+  const [showPricingModal, setShowPricingModal] = useState(false)
 
 
 
@@ -167,6 +174,9 @@ function AppLayout() {
       case 'logout':
         console.log('Logout user')
         logout()
+        break;
+      case 'pricing':
+        setShowPricingModal(true)
         break
       default:
         break
@@ -329,6 +339,9 @@ function AppLayout() {
                 <Route path="*" element={<div className="text-center p-12"><h1 className="text-7xl font-bold text-[#999]">404</h1><p className="text-lg text-[#666]">Page not found</p></div>} />
               </Routes>
             </Suspense>
+
+            {showPricingModal && <PricingModal onClose={() => setShowPricingModal(false)} />}
+
           </div>
         </Content>
       </Layout>
