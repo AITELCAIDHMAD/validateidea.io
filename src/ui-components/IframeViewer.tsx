@@ -63,9 +63,39 @@ export default function IframeViewer({ html, viewport, maxHight }: { html: strin
         doc.write(html);
         doc.close();
 
+        // Mute all audio and video elements in the iframe
+        const muteMedia = () => {
+            try {
+                const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                if (iframeDoc) {
+                    // Mute all video elements
+                    const videos = iframeDoc.querySelectorAll('video');
+                    videos.forEach((video: HTMLVideoElement) => {
+                        video.muted = true;
+                        video.volume = 0;
+                    });
+
+                    // Mute all audio elements
+                    const audios = iframeDoc.querySelectorAll('audio');
+                    audios.forEach((audio: HTMLAudioElement) => {
+                        audio.muted = true;
+                        audio.volume = 0;
+                    });
+                }
+            } catch (err) {
+                console.error("Could not mute iframe media:", err);
+            }
+        };
+
         // update height after content loads
-        iframe.onload = updateHeight;
-        setTimeout(updateHeight, 100); // fallback in case onload misses
+        iframe.onload = () => {
+            updateHeight();
+            muteMedia();
+        };
+        setTimeout(() => {
+            updateHeight();
+            muteMedia();
+        }, 100); // fallback in case onload misses
 
         // optional: recalc if window resizes
         window.addEventListener("resize", updateHeight);

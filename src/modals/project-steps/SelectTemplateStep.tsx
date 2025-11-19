@@ -1,6 +1,6 @@
 import { CheckOutlined, EyeOutlined } from '@ant-design/icons';
-import { Button, Input, Modal, Tag } from 'antd';
-import { useEffect, useState } from 'react';
+import { Button, Input, Modal, Spin, Tag } from 'antd';
+import { useEffect, useRef, useState } from 'react';
 import { z } from 'zod';
 import { FRONT_END_URL } from '../../config/config-front-end';
 import { useTheme } from '../../context/ThemeContext';
@@ -72,24 +72,85 @@ export default function SelectTemplateStep({ templateData, onSelect }: SelectTem
     const allTags = ['Mobile App', 'SaaS', 'Agency', 'Portfolio', 'E-commerce', 'Business', 'Restaurant', 'Fitness', 'Real Estate', 'Education', 'Photography', 'Events', 'Travel', 'Modern', 'Minimalist', 'Creative', 'Professional'];
 
     const [templates, setTemplates] = useState<Template[]>([]);
+    const [displayCount, setDisplayCount] = useState(10);
+    const [isLoading, setIsLoading] = useState(false);
+    const [hasMore, setHasMore] = useState(true);
+    const observerTarget = useRef<HTMLDivElement>(null);
 
 
-    const fetchTemplates = async (id) => {
-        const response = await fetch(`${FRONT_END_URL}/templates/${id}.html`);
+    const fetchTemplates = async (id: string) => {
+        const response = await fetch(`${FRONT_END_URL}/templates/${id}/finalized.html`);
         const data = await response.text();
         return data;
     };
 
     useEffect(() => {
+        const loadInitialTemplates = async () => {
+            setIsLoading(true);
+            const initialTemplates = STATIC_TEMPLATES.slice(0, 10);
+            const loadedTemplates: Template[] = [];
 
-        STATIC_TEMPLATES.forEach(async (template, index) => {
-            const html = await fetchTemplates(template.id);
-            template.html = html;
-            setTemplates(prev => [...prev, template]);
-        });
+            for (const template of initialTemplates) {
+                const html = await fetchTemplates(template.id);
+                loadedTemplates.push({ ...template, html });
+            }
 
+            setTemplates(loadedTemplates);
+            setIsLoading(false);
+            setHasMore(STATIC_TEMPLATES.length > 10);
+        };
 
+        loadInitialTemplates();
     }, []);
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries[0].isIntersecting && hasMore && !isLoading) {
+                    loadMoreTemplates();
+                }
+            },
+            { threshold: 0.1 }
+        );
+
+        if (observerTarget.current) {
+            observer.observe(observerTarget.current);
+        }
+
+        return () => {
+            if (observerTarget.current) {
+                observer.unobserve(observerTarget.current);
+            }
+        };
+    }, [hasMore, isLoading, templates.length]);
+
+    const loadMoreTemplates = async () => {
+        if (isLoading || !hasMore) return;
+
+        setIsLoading(true);
+        const currentCount = templates.length;
+        const nextBatch = STATIC_TEMPLATES.slice(currentCount, currentCount + 10);
+
+        if (nextBatch.length === 0) {
+            setHasMore(false);
+            setIsLoading(false);
+            return;
+        }
+
+        const loadedTemplates: Template[] = [];
+
+        for (const template of nextBatch) {
+            const html = await fetchTemplates(template.id);
+            loadedTemplates.push({ ...template, html });
+        }
+
+        setTemplates((prev) => [...prev, ...loadedTemplates]);
+        setIsLoading(false);
+
+        if (currentCount + nextBatch.length >= STATIC_TEMPLATES.length) {
+            setHasMore(false);
+        }
+    };
 
 
 
@@ -231,7 +292,7 @@ export default function SelectTemplateStep({ templateData, onSelect }: SelectTem
                     ))}
                 </div>
 
-                {filteredTemplates.length === 0 && (
+                {filteredTemplates.length === 0 && !isLoading && (
                     <div className="text-center py-20">
                         <div className="text-6xl mb-4">🔍</div>
                         <h3 className="text-2xl font-semibold text-gray-700 dark:text-gray-300 mb-2">
@@ -242,6 +303,15 @@ export default function SelectTemplateStep({ templateData, onSelect }: SelectTem
                         </p>
                     </div>
                 )}
+
+                {isLoading && (
+                    <div className="text-center py-10">
+                        <Spin size="large" />
+                        <p className="mt-4 text-gray-600 dark:text-gray-400">Loading more templates...</p>
+                    </div>
+                )}
+
+                <div ref={observerTarget} className="h-10" />
             </div>
 
             <Modal
