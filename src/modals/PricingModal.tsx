@@ -68,7 +68,7 @@ const pricingPlans = [
         buttonClass: "bg-gray-900 dark:bg-gray-700 text-white hover:bg-gray-800 dark:hover:bg-gray-600",
         buttonText: "Buy Now",
         features: [
-            "600 landing pages templates",
+            "600+ landing pages templates",
             "Unlimited traffic",
             "Unlimited submissions",
             "Unlimited analytics",

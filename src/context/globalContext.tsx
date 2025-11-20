@@ -8,19 +8,12 @@ import { Template } from '../modals/project-steps/SelectTemplateStep';
 import { Filter, Visitor } from './models';
 
 
+
+
 export interface Domain {
+    _id?: string;
     domain: string;
-    enableRecording: boolean;
-    enableForms: boolean;
-    enableHeatmap: boolean;
-    datacenter: string;
-    sslInfo: {
-        validTo: string;
-        daysLeft: number;
-    };
-    lastSSLCheck: string;
-    createdAt: string;
-    updatedAt: string;
+    subdomain: string;
 }
 
 export type TimeName =

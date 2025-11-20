@@ -7,12 +7,14 @@ export default function RenderTimeAgo({ time }: { time: string | Date }) {
         <div className="my-2">
             <Tag
                 color={"green"}
-                className="flex items-center gap-[8px] m-1"
+                className="m-1"
                 data-tooltip-id='global'
                 data-tooltip-content={time.toString()}
             >
-                <ClockCircleOutlined />
-                {getTimeAgo(time)}
+                <span className="flex items-center gap-2">
+                    <ClockCircleOutlined />
+                    {getTimeAgo(time)}
+                </span>
             </Tag>
         </div>
     );

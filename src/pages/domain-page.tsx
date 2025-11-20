@@ -7,6 +7,7 @@ import { fetchServer2 } from '../fetchServer';
 import AddDomainModal from '../modals/AddDomain';
 import { showSuccess } from '../notification/notification';
 import AddButton from '../ui-components/Button/AddButton';
+import RenderTimeAgo from '../ui-components/Button/RenderTimeAgo';
 import { showConfirmation } from '../ui-components/confirmation';
 
 interface DomainType {
@@ -59,7 +60,7 @@ export default function DomainPage() {
             dataIndex: 'updatedAt',
             key: 'updatedAt',
             sorter: (a, b) => new Date(a.updatedAt).getTime() - new Date(b.updatedAt).getTime(),
-            render: (text) => <span className="text-gray-600 dark:text-gray-400">{text}</span>,
+            render: (text) => <span className="text-gray-600 dark:text-gray-400">{<RenderTimeAgo time={new Date(text)} />}</span>,
         },
 
         {
@@ -67,11 +68,11 @@ export default function DomainPage() {
             dataIndex: 'createdAt',
             key: 'createdAt',
             sorter: (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
-            render: (text) => <span className="text-gray-600 dark:text-gray-400">{text}</span>,
+            render: (text) => <span className="text-gray-600 dark:text-gray-400">{<RenderTimeAgo time={new Date(text)} />}</span>,
         },
 
         {
-            title: 'Actions',
+            title: '',
             key: 'actions',
             render: (_, record) => (
                 <Space size="middle">

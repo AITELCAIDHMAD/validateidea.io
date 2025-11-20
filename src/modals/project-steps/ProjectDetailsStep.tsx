@@ -18,6 +18,8 @@ const projectDetailsSchema = z.object({
     seoTitle: z.string().max(60, 'SEO title must be less than 60 characters').optional(),
     seoDescription: z.string().max(160, 'SEO description must be less than 160 characters').optional(),
     seoKeywords: z.string().max(200, 'SEO keywords must be less than 200 characters').optional(),
+
+    formConfirmationMessage: z.string().max(1000, 'Form confirmation message must be less than 1000 characters').optional(),
 });
 
 type ProjectDetailsFormData = z.infer<typeof projectDetailsSchema>;
@@ -40,10 +42,12 @@ export default function ProjectDetailsStep({ onDataChange, projectData }: Projec
         resolver: zodResolver(projectDetailsSchema),
         defaultValues: {
             subdomain: projectData?.subdomain || '',
+
             visibility: projectData?.visibility || 'public',
             seoTitle: projectData?.seoTitle || '',
             seoDescription: projectData?.seoDescription || '',
             seoKeywords: projectData?.seoKeywords || '',
+            formConfirmationMessage: projectData?.formConfirmationMessage,
         },
         mode: 'onChange',
     });
@@ -65,6 +69,7 @@ export default function ProjectDetailsStep({ onDataChange, projectData }: Projec
                 seoTitle: formData.seoTitle,
                 seoDescription: formData.seoDescription,
                 seoKeywords: formData.seoKeywords,
+                formConfirmationMessage: formData.formConfirmationMessage,
             });
         }
     }, [formData.subdomain, formData.visibility, formData.seoTitle, formData.seoDescription, formData.seoKeywords]);
@@ -106,6 +111,34 @@ export default function ProjectDetailsStep({ onDataChange, projectData }: Projec
                                     )}
                                     <p className={`text-xs mt-1 ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>
                                         Your project will be available at: https://{watch('subdomain') || 'your-subdomain'}.validateidea.io
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <label className={`block text-sm font-medium mb-2 ${darkMode ? 'text-gray-200' : 'text-gray-700'}`}>
+                                        Form Confirmation Message
+                                    </label>
+                                    <Controller
+                                        name="formConfirmationMessage"
+                                        control={control}
+                                        render={({ field }) => (
+                                            <Input.TextArea
+                                                {...field}
+                                                placeholder={formData.formConfirmationMessage}
+                                                size="large"
+                                                rows={3}
+                                                maxLength={1000}
+                                                showCount
+                                                status={errors.formConfirmationMessage ? 'error' : ''}
+                                                className={darkMode ? '[&_.ant-input]:bg-gray-700 [&_.ant-input]:text-gray-100 [&_.ant-input]:border-gray-600' : ''}
+                                            />
+                                        )}
+                                    />
+                                    {errors.formConfirmationMessage && (
+                                        <p className="text-red-500 text-sm mt-1">{errors.formConfirmationMessage.message}</p>
+                                    )}
+                                    <p className={`text-xs mt-1 ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>
+                                        Message shown to users after they submit a form
                                     </p>
                                 </div>
 

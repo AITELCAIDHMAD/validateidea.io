@@ -9,13 +9,14 @@ import { fetchServer2 } from '../fetchServer';
 import { Template } from '../modals/project-steps/SelectTemplateStep';
 import { showSuccess } from '../notification/notification';
 import AddButton from '../ui-components/Button/AddButton';
+import RenderTimeAgo from '../ui-components/Button/RenderTimeAgo';
 import { showConfirmation } from '../ui-components/confirmation';
 
 
 export default function ProjectPage() {
     const navigate = useNavigate();
     const setCollapsed = useGlobal((state) => state.setCollapsed);
-    const [shouldRefetch, setShouldRefetch] = useState<number>(new Date().getTime());
+    const [shouldRefetch, setShouldRefetch] = useState<number>(0);
 
     const setTemplateData = useGlobal((state) => state.setTemplateData);
 
@@ -43,7 +44,7 @@ export default function ProjectPage() {
                 return;
             }
             showSuccess('Project deleted successfully');
-            setShouldRefetch(new Date().getTime());
+            setShouldRefetch(shouldRefetch + 1);
         }
     };
 
@@ -83,22 +84,17 @@ export default function ProjectPage() {
                 </div>
             ),
         },
-        {
-            title: 'Description',
-            dataIndex: 'description',
-            key: 'description',
-            render: (text) => <span className="text-gray-600 dark:text-gray-400">{text}</span>,
-        },
+
         {
             title: 'Created At',
             dataIndex: 'createdAt',
             key: 'createdAt',
             sorter: (a, b) => new Date(a?.createdAt || '').getTime() - new Date(b?.createdAt || '').getTime(),
-            render: (text) => <span className="text-gray-600 dark:text-gray-400">{text}</span>,
+            render: (text) => <span className="text-gray-600 dark:text-gray-400">{<RenderTimeAgo time={new Date(text)} />}</span>,
         },
 
         {
-            title: 'Actions',
+            title: '',
             key: 'actions',
             render: (_, record) => (
                 <div className="flex gap-2">
@@ -140,7 +136,15 @@ export default function ProjectPage() {
         const response: any = await fetchServer2('/api/validateideaProject/listProjects');
 
         if (response.error) {
-            return;
+            return {
+                data: [],
+                pagination: {
+                    total: 0,
+                    pageSize: params.pageSize,
+                    current: params.page,
+                    totalPages: 0,
+                },
+            };
         }
 
         setData(response.data);
@@ -179,7 +183,7 @@ export default function ProjectPage() {
                     />
                 </div>
 
-                <GenericTable columns={columns as ColumnsType<any>} data={data} tableKey="projects" fetchData={fetchData as any} shouldRefetch={0} setData={setData} />
+                <GenericTable emptyText="No projects found. Add a new project to get started." columns={columns as ColumnsType<any>} data={data} tableKey="projects" fetchData={fetchData} shouldRefetch={shouldRefetch} setData={setData} />
             </div>
         </div>
     );

@@ -1,15 +1,2 @@
 @import "tailwindcss";
 
-:root {
-
-}
-
-@theme {
-  --color-main-dark: #121212;
-  --color-main-dark2: #111827;
-  --color-main-dark3: #262626;
-  --color-bright-white: #ffffff;
-  --color-main: #ea580c;
-  --color-main-from: #ea580c;
-  --color-main-to: #d97706;
-}

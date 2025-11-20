@@ -6,7 +6,7 @@ import { showError, showSuccess } from '../notification/notification';
 import GenericModal from '../ui-components/GenericModal';
 
 
-const IP_ADDRESS = '192.12.12.23';
+const IP_ADDRESS = '167.235.111.120';
 
 interface AddDomainModalProps {
     data: any;
@@ -18,18 +18,16 @@ export default function AddDomainModal({ data, onClose, onComplete }: AddDomainM
     const [form] = Form.useForm();
     const [loading, setLoading] = useState(false);
     const [currentStep, setCurrentStep] = useState(0);
-    const [domainData, setDomainData] = useState<{ domain: string; landingPageId: number; landingPageName: string; isSubdomain: boolean } | null>(null);
+    const [domainData, setDomainData] = useState<{ domain: string; _id: string | null; isSubdomain: boolean } | null>(null);
 
 
-    const listDomains = useGlobal(state => state.listDomain);
+    const listDomains = useGlobal(state => state.listDomainObject);
 
     useEffect(() => {
         if (data) {
             form.setFieldsValue({
                 isSubdomain: data.isSubdomain,
                 domain: data?.domain,
-                landingPageId: data?.landingPageId,
-                landingPageName: data?.landingPageName
             });
         }
     }, [data]);
@@ -46,8 +44,7 @@ export default function AddDomainModal({ data, onClose, onComplete }: AddDomainM
 
         setDomainData({
             domain,
-            landingPageId: values.landingPageId,
-            landingPageName: selectedLandingPage || '',
+            _id: selectedLandingPage?._id || null,
             isSubdomain: isSub
         });
 
@@ -57,17 +54,15 @@ export default function AddDomainModal({ data, onClose, onComplete }: AddDomainM
     const handleStepTwo = async () => {
         setLoading(true);
         try {
-            const selectedLandingPage = listDomains.find(lp => lp === domainData?.domain);
+            const selectedLandingPage = listDomains.find(lp => lp?._id === domainData?._id);
             const recordType = domainData?.isSubdomain ? 'CNAME' : 'A';
             const recordValue = domainData?.isSubdomain
                 ? selectedLandingPage
                 : IP_ADDRESS;
 
             const payload = {
-                _id: data?._id,
                 domain: domainData?.domain,
-                landingPageId: domainData?.landingPageId,
-                landingPageName: domainData?.landingPageName,
+                _id: domainData?._id,
                 recordType,
                 recordValue,
                 isSubdomain: domainData?.isSubdomain
@@ -192,8 +187,8 @@ export default function AddDomainModal({ data, onClose, onComplete }: AddDomainM
                                 <strong>Value:</strong>
                                 <Typography.Text copyable className="ml-2">
                                     {domainData?.isSubdomain
-                                        ? listDomains.find(lp => lp === domainData.domain)
-                                        : '192.12.12.23'}
+                                        ? listDomains.find(lp => lp?._id === domainData?._id)?.domain || ''
+                                        : IP_ADDRESS}
                                 </Typography.Text>
                             </div>
                         </div>

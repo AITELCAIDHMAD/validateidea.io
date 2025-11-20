@@ -48,7 +48,7 @@ export const StartupProvider: React.FC<StartupProviderProps> = ({ children }) =>
                 localStorage.setItem('userId', user?.userId)
             }
 
-            const listDomains = user?.domains?.map((domain: Domain) => domain + ".validateidea.io")?.filter(Boolean) || [];
+            const listDomains = user?.domains?.map((domain: Domain) => domain?.domain)?.filter(Boolean) || [];
 
             setListDomain(listDomains);
             setListDomainObject(user?.domains || []);
@@ -58,7 +58,7 @@ export const StartupProvider: React.FC<StartupProviderProps> = ({ children }) =>
                 setSelectedDomain(listDomains?.[0]);
             }
 
-            setSelectedDomainObject(user?.domains?.find((domain: Domain) => domain?.domain === listDomains?.[0]) || null);
+            setSelectedDomainObject(user?.domains?.find((domain: Domain) => domain?.subdomain === listDomains?.[0]) || null);
 
 
             // delete saved recording viewed

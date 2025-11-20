@@ -1,9 +1,10 @@
-import { CheckOutlined, EyeOutlined } from '@ant-design/icons';
-import { Button, Input, Modal, Spin, Tag } from 'antd';
+import { CheckOutlined, EyeOutlined, SearchOutlined } from '@ant-design/icons';
+import { Button, Input, Spin, Tag } from 'antd';
 import { useEffect, useRef, useState } from 'react';
 import { z } from 'zod';
 import { FRONT_END_URL } from '../../config/config-front-end';
 import { useTheme } from '../../context/ThemeContext';
+import GenericModal from '../../ui-components/GenericModal';
 import IframeViewer from '../../ui-components/IframeViewer';
 import { STATIC_TEMPLATES } from './staticTemplate';
 
@@ -22,7 +23,7 @@ export interface Template {
     seoDescription: string;
     seoKeywords: string;
     favicon: string;
-
+    formConfirmationMessage: string;
 
     createdAt?: string;
     updatedAt?: string;
@@ -37,12 +38,12 @@ const templateSchema = z.object({
         .min(1, 'Subdomain is required')
         .max(63, 'Subdomain must be less than 63 characters')
         .regex(/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/, 'Subdomain must contain only lowercase letters, numbers, and hyphens'),
-    description: z.string().max(500, 'Description must be less than 500 characters').optional(),
     visibility: z.enum(['public', 'private']).default('public'),
     seoTitle: z.string().max(60, 'SEO title must be less than 60 characters').optional(),
     seoDescription: z.string().max(160, 'SEO description must be less than 160 characters').optional(),
     seoKeywords: z.string().max(200, 'SEO keywords must be less than 200 characters').optional(),
     favicon: z.string().optional(),
+    formConfirmationMessage: z.string().max(1000, 'Form confirmation message must be less than 1000 characters').optional(),
 });
 
 export type TemplateFormData = z.infer<typeof templateSchema>;
@@ -80,8 +81,7 @@ export default function SelectTemplateStep({ templateData, onSelect }: SelectTem
 
     const fetchTemplates = async (id: string) => {
         const response = await fetch(`${FRONT_END_URL}/templates/${id}/finalized.html`);
-        const data = await response.text();
-        return data;
+        return await response.text();
     };
 
     useEffect(() => {
@@ -92,6 +92,7 @@ export default function SelectTemplateStep({ templateData, onSelect }: SelectTem
 
             for (const template of initialTemplates) {
                 const html = await fetchTemplates(template.id);
+
                 loadedTemplates.push({ ...template, html });
             }
 
@@ -163,6 +164,8 @@ export default function SelectTemplateStep({ templateData, onSelect }: SelectTem
 
     const handleTemplateSelect = (template: Template) => {
         setSelectedTemplate(template.id);
+
+        template.formConfirmationMessage = 'Thank you for your submission! you have been added to the waitlist.';
         onSelect(template);
     };
 
@@ -181,62 +184,107 @@ export default function SelectTemplateStep({ templateData, onSelect }: SelectTem
     };
 
     return (
-        <div className="w-full h-full px-8 py-10 bg-gradient-to-br from-gray-50 via-white to-gray-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
-            <div className="max-w-7xl mx-auto">
-                <div className="mb-10 text-center">
-                    <h2 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-3">
+        <div className="w-full h-full px-6 py-12 bg-gradient-to-br from-slate-50 via-blue-50/30 to-purple-50/30 dark:from-gray-950 dark:via-blue-950/20 dark:to-purple-950/20 overflow-auto">
+            <div className="max-w-[1400px] mx-auto">
+                {/* Header Section */}
+                <div className="mb-12 text-center space-y-4 animate-fade-in">
+                    <div className="inline-block">
+                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-blue-500/10 to-purple-500/10 border border-blue-200/50 dark:border-blue-500/30 mb-4">
+                            <span className="w-2 h-2 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 animate-pulse"></span>
+                            <span className="text-sm font-medium bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                                Premium Templates
+                            </span>
+                        </div>
+                    </div>
+                    <h2 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-4 tracking-tight">
                         Choose Your Perfect Template
                     </h2>
-                    <p className="text-lg text-gray-600 dark:text-gray-400">
-                        Select a stunning template to kickstart your project
+                    <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                        Discover stunning, professionally crafted templates to bring your vision to life
                     </p>
                 </div>
 
-                <div className="mb-8 space-y-4">
+                {/* Search and Filter Section */}
+                <div className="mb-10 space-y-6">
+                    {/* Search Bar */}
                     <div className="flex justify-center">
-                        <Input.Search
-                            placeholder="Search templates..."
-                            value={searchText}
-                            onChange={(e) => setSearchText(e.target.value)}
-                            className={`w-full max-w-md shadow-lg rounded-full ${darkMode ? 'dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700' : 'bg-white'}`}
-                            size="large"
-                            style={{ borderRadius: '9999px' }}
-                        />
+                        <div className="relative w-full max-w-2xl group">
+                            <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-500 rounded-2xl blur-xl opacity-20 group-hover:opacity-30 transition-opacity duration-300"></div>
+                            <Input
+                                placeholder="Search for your ideal template..."
+                                value={searchText}
+                                onChange={(e) => setSearchText(e.target.value)}
+                                prefix={<SearchOutlined className="text-gray-400 text-lg" />}
+                                className={`relative w-full h-14 text-base rounded-2xl border-2 shadow-lg backdrop-blur-sm transition-all duration-300 ${darkMode
+                                    ? 'bg-gray-800/80 text-gray-100 border-gray-700 hover:border-blue-500 focus:border-purple-500'
+                                    : 'bg-white/80 border-gray-200 hover:border-blue-400 focus:border-purple-400'
+                                    }`}
+                                size="large"
+                            />
+                        </div>
                     </div>
 
-                    <div className="flex flex-wrap gap-2 justify-center">
-                        {allTags.map((tag) => (
-                            <Tag
-                                key={tag}
-                                onClick={() => handleTagClick(tag)}
-                                className={`cursor-pointer transition-all duration-300 px-4 py-1.5 rounded-full text-sm font-medium ${selectedTags.includes(tag)
-                                    ? 'bg-gradient-to-r from-blue-500 to-purple-500 text-white border-transparent shadow-lg scale-105'
-                                    : 'bg-white text-gray-700 border-gray-200 hover:border-blue-400 hover:shadow-md dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700 dark:hover:border-blue-500'
-                                    }`}
-                            >
-                                {tag}
-                            </Tag>
-                        ))}
+                    {/* Tags Filter */}
+                    <div className="bg-white/60 dark:bg-gray-800/60 backdrop-blur-md rounded-2xl p-6 shadow-lg border border-gray-200/50 dark:border-gray-700/50">
+                        <div className="flex items-center gap-3 mb-4">
+                            <div className="w-1 h-6 bg-gradient-to-b from-blue-500 to-purple-500 rounded-full"></div>
+                            <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+                                Filter by Category
+                            </h3>
+                        </div>
+                        <div className="flex flex-wrap gap-2.5">
+                            {allTags.map((tag) => (
+                                <Tag
+                                    key={tag}
+                                    onClick={() => handleTagClick(tag)}
+                                    className={`cursor-pointer transition-all duration-300 px-5 py-2 rounded-xl text-sm font-medium border-2 ${selectedTags.includes(tag)
+                                        ? 'bg-gradient-to-r from-blue-500 to-purple-500 text-white border-transparent shadow-lg shadow-blue-500/30 scale-105 hover:shadow-xl hover:shadow-purple-500/40'
+                                        : 'bg-white/80 text-gray-700 border-gray-200 hover:border-blue-400 hover:shadow-md hover:scale-105 dark:bg-gray-700/80 dark:text-gray-300 dark:border-gray-600 dark:hover:border-blue-500'
+                                        }`}
+                                >
+                                    {tag}
+                                </Tag>
+                            ))}
+                        </div>
+                        {selectedTags.length > 0 && (
+                            <div className="mt-4 flex items-center gap-2">
+                                <span className="text-sm text-gray-600 dark:text-gray-400">
+                                    {selectedTags.length} filter{selectedTags.length > 1 ? 's' : ''} active
+                                </span>
+                                <button
+                                    onClick={() => setSelectedTags([])}
+                                    className="text-sm text-blue-600 hover:text-purple-600 dark:text-blue-400 dark:hover:text-purple-400 font-medium transition-colors"
+                                >
+                                    Clear all
+                                </button>
+                            </div>
+                        )}
                     </div>
                 </div>
 
+                {/* Templates Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {filteredTemplates.map((template) => (
+                    {filteredTemplates.map((template, index) => (
                         <div
                             key={template.id}
-                            className={`group cursor-pointer rounded-2xl overflow-hidden transition-all duration-300 transform hover:scale-105 hover:-translate-y-2 ${selectedTemplate === template.id
-                                ? 'border-2 border-blue-500 shadow-2xl shadow-blue-500/30'
-                                : 'ring-1 ring-gray-200 hover:ring-blue-400 hover:shadow-2xl dark:ring-gray-700 dark:hover:ring-blue-500'
-                                } bg-white dark:bg-gray-800`}
+                            className={`group cursor-pointer rounded-3xl overflow-hidden transition-all duration-500 transform hover:scale-[1.02] hover:-translate-y-1 ${selectedTemplate === template.id
+                                ? 'ring-4 ring-blue-500 shadow-2xl shadow-blue-500/40 dark:ring-blue-400 dark:shadow-blue-400/30'
+                                : 'ring-1 ring-gray-200/50 hover:ring-blue-400/50 hover:shadow-2xl dark:ring-gray-700/50 dark:hover:ring-blue-500/50'
+                                } bg-white dark:bg-gray-800 backdrop-blur-sm`}
+                            style={{
+                                animationDelay: `${index * 50}ms`,
+                                animation: 'fadeInUp 0.6s ease-out forwards',
+                            }}
                         >
-                            <div className="relative">
-                                <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 flex items-center justify-center gap-3">
+                            <div className="relative overflow-hidden">
+                                {/* Hover Overlay */}
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 z-10 flex items-center justify-center gap-3">
                                     <Button
                                         type="primary"
                                         size="large"
                                         icon={<EyeOutlined />}
                                         onClick={(e) => handlePreview(template, e)}
-                                        className="shadow-lg bg-white text-blue-600 hover:bg-blue-500 hover:text-white border-0"
+                                        className="shadow-2xl bg-white/95 text-blue-600 hover:bg-white hover:text-purple-600 border-0 rounded-xl backdrop-blur-sm transform hover:scale-110 transition-all duration-300"
                                     >
                                         Preview
                                     </Button>
@@ -248,42 +296,47 @@ export default function SelectTemplateStep({ templateData, onSelect }: SelectTem
                                             e.stopPropagation();
                                             handleTemplateSelect(template);
                                         }}
-                                        className="shadow-lg bg-gradient-to-r from-blue-500 to-purple-500 border-0"
+                                        className="shadow-2xl bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 border-0 rounded-xl transform hover:scale-110 transition-all duration-300"
                                     >
                                         Select
                                     </Button>
                                 </div>
 
+                                {/* Selected Badge */}
                                 {selectedTemplate === template.id && (
-                                    <div className="absolute top-3 left-3 z-20">
-                                        <div className="bg-green-500 text-white px-3 py-1 rounded-full text-xs font-semibold shadow-lg flex items-center gap-1">
-                                            <span>✓</span> Selected
+                                    <div className="absolute top-4 left-4 z-20 animate-bounce-in">
+                                        <div className="bg-gradient-to-r from-green-400 to-emerald-500 text-white px-4 py-2 rounded-full text-xs font-bold shadow-xl flex items-center gap-2 backdrop-blur-sm">
+                                            <CheckOutlined className="text-sm" />
+                                            <span>Selected</span>
                                         </div>
                                     </div>
                                 )}
 
-                                <div className="overflow-hidden bg-gray-100 dark:bg-gray-900">
+                                {/* Template Preview */}
+                                <div className="overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-900 dark:to-gray-950 relative">
+                                    <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5 pointer-events-none"></div>
                                     <IframeViewer html={template.html} viewport="mobile" maxHight={400} />
                                 </div>
                             </div>
 
-                            <div className="p-5">
-                                <h3 className="font-bold text-xl text-gray-900 dark:text-gray-100 mb-3 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                            {/* Template Info */}
+                            <div className="p-6 space-y-4">
+                                <h3 className="font-bold text-xl text-gray-900 dark:text-gray-100 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 group-hover:bg-clip-text transition-all duration-300 line-clamp-1">
                                     {template.name}
                                 </h3>
 
-                                <div className="flex flex-wrap gap-1.5">
+                                <div className="flex flex-wrap gap-2">
                                     {template.tags.slice(0, 3).map((tag) => (
                                         <Tag
                                             key={tag}
-                                            className="text-xs px-2 py-0.5 rounded-md bg-gradient-to-r from-blue-50 to-purple-50 text-blue-700 border-blue-200 dark:from-gray-700 dark:to-gray-700 dark:text-blue-400 dark:border-gray-600"
+                                            className="text-xs px-3 py-1 rounded-lg bg-gradient-to-r from-blue-50 to-purple-50 text-blue-700 border border-blue-200/50 dark:from-blue-900/30 dark:to-purple-900/30 dark:text-blue-400 dark:border-blue-500/30 font-medium"
                                         >
                                             {tag}
                                         </Tag>
                                     ))}
                                     {template.tags.length > 3 && (
-                                        <Tag className="text-xs px-2 py-0.5 rounded-md bg-gray-100 text-gray-600 border-gray-200 dark:bg-gray-700 dark:text-gray-400 dark:border-gray-600">
-                                            +{template.tags.length - 3}
+                                        <Tag className="text-xs px-3 py-1 rounded-lg bg-gray-100 text-gray-600 border border-gray-200 dark:bg-gray-700 dark:text-gray-400 dark:border-gray-600 font-medium">
+                                            +{template.tags.length - 3} more
                                         </Tag>
                                     )}
                                 </div>
@@ -292,70 +345,110 @@ export default function SelectTemplateStep({ templateData, onSelect }: SelectTem
                     ))}
                 </div>
 
+                {/* Empty State */}
                 {filteredTemplates.length === 0 && !isLoading && (
-                    <div className="text-center py-20">
-                        <div className="text-6xl mb-4">🔍</div>
-                        <h3 className="text-2xl font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                    <div className="text-center py-24 animate-fade-in">
+                        <div className="inline-block p-8 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-3xl mb-6">
+                            <div className="text-7xl mb-4 animate-bounce">🔍</div>
+                        </div>
+                        <h3 className="text-3xl font-bold text-gray-800 dark:text-gray-200 mb-3">
                             No templates found
                         </h3>
-                        <p className="text-gray-500 dark:text-gray-400">
-                            Try adjusting your search or filters
+                        <p className="text-lg text-gray-600 dark:text-gray-400 mb-6">
+                            Try adjusting your search or filters to discover more templates
                         </p>
+                        <Button
+                            type="primary"
+                            size="large"
+                            onClick={() => {
+                                setSearchText('');
+                                setSelectedTags([]);
+                            }}
+                            className="bg-gradient-to-r from-blue-500 to-purple-500 border-0 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+                        >
+                            Clear Filters
+                        </Button>
                     </div>
                 )}
 
+                {/* Loading State */}
                 {isLoading && (
-                    <div className="text-center py-10">
-                        <Spin size="large" />
-                        <p className="mt-4 text-gray-600 dark:text-gray-400">Loading more templates...</p>
+                    <div className="text-center py-16 animate-fade-in">
+                        <div className="inline-block p-6 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-3xl">
+                            <Spin size="large" />
+                        </div>
+                        <p className="mt-6 text-lg text-gray-600 dark:text-gray-400 font-medium">
+                            Loading amazing templates...
+                        </p>
                     </div>
                 )}
 
                 <div ref={observerTarget} className="h-10" />
             </div>
 
-            <Modal
+            {/* Preview Modal */}
+            {isPreviewOpen && <GenericModal
+                onCancel={() => setIsPreviewOpen(false)}
                 title={
-                    <div className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                        {previewTemplate?.name}
+                    <div className="flex items-center gap-3 py-2">
+                        <div className="w-1 h-8 bg-gradient-to-b from-blue-500 to-purple-500 rounded-full"></div>
+                        <div className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                            {previewTemplate?.name}
+                        </div>
                     </div>
                 }
-                open={isPreviewOpen}
-                onCancel={() => setIsPreviewOpen(false)}
                 width="90%"
-                footer={[
-                    <Button
-                        key="close"
-                        onClick={() => setIsPreviewOpen(false)}
-                        size="large"
-                        className="rounded-lg"
-                    >
-                        Close
-                    </Button>,
-                    <Button
-                        key="select"
-                        type="primary"
-                        size="large"
-                        onClick={() => {
-                            if (previewTemplate) {
-                                handleTemplateSelect(previewTemplate);
-                                setIsPreviewOpen(false);
-                            }
-                        }}
-                        className="rounded-lg bg-gradient-to-r from-blue-500 to-purple-500 border-0 shadow-lg"
-                    >
-                        Select Template
-                    </Button>
-                ]}
-                className={darkMode ? 'dark:bg-gray-800' : ''}
-                style={{ top: 20 }}
+                footer={null}
             >
                 {previewTemplate && (
-                    <div className="w-full rounded-lg overflow-hidden shadow-2xl">
+                    <div className="w-full rounded-2xl overflow-hidden shadow-2xl ring-1 ring-gray-200 dark:ring-gray-700">
                         <IframeViewer html={previewTemplate.html} viewport="desktop" />
                     </div>
                 )}
-            </Modal>
+            </GenericModal>}
+
+            <style>{`
+                @keyframes fadeInUp {
+                    from {
+                        opacity: 0;
+                        transform: translateY(20px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+                @keyframes fade-in {
+                    from {
+                        opacity: 0;
+                    }
+                    to {
+                        opacity: 1;
+                    }
+                }
+                @keyframes bounce-in {
+                    0% {
+                        transform: scale(0.3);
+                        opacity: 0;
+                    }
+                    50% {
+                        transform: scale(1.05);
+                    }
+                    70% {
+                        transform: scale(0.9);
+                    }
+                    100% {
+                        transform: scale(1);
+                        opacity: 1;
+                    }
+                }
+                .animate-fade-in {
+                    animation: fade-in 0.6s ease-out;
+                }
+                .animate-bounce-in {
+                    animation: bounce-in 0.6s ease-out;
+                }
+            `}</style>
         </div>
     );
 }
