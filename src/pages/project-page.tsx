@@ -57,7 +57,7 @@ export default function ProjectPage() {
             sorter: (a, b) => (a.subdomain || '').localeCompare(b.subdomain || ''),
             render: (text) => (
                 <a
-                    href={`http://localhost:4000/route/${text}`}
+                    href={`http://localhost:4000/router/${text}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-blue-600 dark:text-blue-400 hover:underline"

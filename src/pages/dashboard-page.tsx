@@ -143,6 +143,12 @@ export default function DashboardPage() {
                 >
                     {loading ? (
                         <Skeleton active paragraph={{ rows: 8 }} />
+                    ) : chartData.length === 0 ? (
+                        <div style={{ height: 400, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                            <span className={`text-base ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>
+                                No submission data available yet
+                            </span>
+                        </div>
                     ) : (
                         <div style={{ height: 400 }}>
                             <ResponsiveContainer width="100%" height="100%">
