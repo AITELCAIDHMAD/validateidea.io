@@ -359,7 +359,14 @@ export default function FeedbackDataModal({ onClose, form_id }: { onClose: () =>
             <br />
 
             <div className='flex flex-row justify-between align-center'>
+
                 <TopHeader />
+            </div>
+
+
+            <div className='flex flex-col w-full'>
+                <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2">Form Submissions</h1>
+                <p className="text-gray-600 dark:text-gray-400">View submissions for your form</p>
             </div>
 
             <br />

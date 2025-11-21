@@ -1,24 +1,6 @@
-@import "tailwindcss/preflight";
-@import "tailwindcss/theme";
-@import "tailwindcss/utilities";
-
-
-
-/* Add your custom colors here */
-@theme {
-    --color-main-dark2: #0f1115;
-    --color-main: #2563eb;
-    --color-main-blue-color: var(--main-blue-color);
-    --color-main-blue-color-hover: var(--main-blue-color-hover);
-    --color-main-dark: #121212;
-    --color-main-dark2_: #1A1A1A;
-    --color-main-dark3: #262626;
-    --color-bright-white: #FFFFFF;
-    
-    --color-bg-main-blue-color: var(--main-blue-color);
-    --color-bg-main-blue-color-hover: var(--main-blue-color-hover);
-  }
-
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 /* Custom responsive utilities */
 @layer utilities {
