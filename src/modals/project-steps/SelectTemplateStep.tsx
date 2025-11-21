@@ -23,7 +23,7 @@ export interface Template {
     seoDescription: string;
     seoKeywords: string;
     favicon: string;
-    formConfirmationMessage: string;
+    formConfirmationMessage?: string;
 
     createdAt?: string;
     updatedAt?: string;

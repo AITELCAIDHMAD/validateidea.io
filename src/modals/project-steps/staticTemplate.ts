@@ -12,6 +12,7 @@ export const STATIC_TEMPLATES: Template[] = [
         seoDescription: 'A modern landing page template',
         seoKeywords: 'modern, landing, page, template',
         favicon: 'https://via.placeholder.com/150',
+
     },
     {
         id: 'saas-platform',
