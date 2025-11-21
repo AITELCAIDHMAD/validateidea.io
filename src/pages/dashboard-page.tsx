@@ -1,7 +1,8 @@
 import { FolderOutlined, GlobalOutlined, ProjectOutlined } from '@ant-design/icons';
 import { Card, Col, Row, Skeleton, Statistic } from 'antd';
 import { useEffect, useState } from 'react';
-import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { useGlobal } from '../context/globalContext';
 import { useTheme } from '../context/ThemeContext';
 import { fetchServer2 } from '../fetchServer';
 
@@ -12,8 +13,11 @@ export default function DashboardPage() {
         countSubmission: 0,
         countCustomDomain: 0
     });
-    const [chartData, setChartData] = useState<Array<{ date: string; submissions: number }>>([]);
+    const [chartData, setChartData] = useState<Array<{ period: string; count: number, domain: string }>>([]);
     const [loading, setLoading] = useState(true);
+
+
+    const listDomainObject = useGlobal(state => state.listDomainObject);
 
     useEffect(() => {
         const fetchDashboardData = async () => {
@@ -30,14 +34,14 @@ export default function DashboardPage() {
                     });
                 }
 
-                // Fetch chart data - you'll need to pass projectId if required
-                // For now, using a placeholder or you can modify the API to get all submissions
-                const chartResponse: any = await fetchServer2('/api/validateideaDashboard/getSubmissionByProjectOverTime');
 
-                if (chartResponse?.success && chartResponse?.data) {
+                const chartResponse: any = await fetchServer2('/api/validateideaSubmission/getSubmissionOverTime');
+
+                if (chartResponse?.data) {
                     const formattedData = chartResponse.data.map((item: any) => ({
-                        date: new Date(item._id).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-                        submissions: item.count,
+                        period: item.period,
+                        count: item.count,
+                        domain: listDomainObject.find(domain => domain._id === item.domain)?.domain || item.domain,
                     }));
                     setChartData(formattedData || []);
                 }
@@ -132,7 +136,7 @@ export default function DashboardPage() {
 
                 {/* Submissions Over Time Chart */}
                 <Card
-                    title={<span className={`text-lg font-semibold ${darkMode ? 'text-gray-200' : 'text-gray-800'}`}>Submissions Over Time</span>}
+                    title={<span className={`text-lg font-semibold ${darkMode ? 'text-gray-200' : 'text-gray-800'}`}>Submissions by Domain</span>}
                     className={`${darkMode ? 'bg-[#111111] border-[#1f1f1f]' : 'bg-white border-gray-200'} shadow-lg rounded-xl mt-8`}
                     style={{
                         background: darkMode ? '#111111' : '#ffffff',
@@ -152,13 +156,13 @@ export default function DashboardPage() {
                     ) : (
                         <div style={{ height: 400 }}>
                             <ResponsiveContainer width="100%" height="100%">
-                                <LineChart
+                                <BarChart
                                     data={chartData}
                                     margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
                                 >
                                     <CartesianGrid strokeDasharray="3 3" stroke={darkMode ? '#333' : '#e0e0e0'} />
                                     <XAxis
-                                        dataKey="date"
+                                        dataKey="domain"
                                         stroke={darkMode ? '#888' : '#666'}
                                         style={{ fontSize: '12px' }}
                                     />
@@ -175,15 +179,12 @@ export default function DashboardPage() {
                                         }}
                                     />
                                     <Legend />
-                                    <Line
-                                        type="monotone"
-                                        dataKey="submissions"
-                                        stroke="#52c41a"
-                                        strokeWidth={3}
-                                        dot={{ fill: '#52c41a', r: 5 }}
-                                        activeDot={{ r: 7 }}
+                                    <Bar
+                                        dataKey="count"
+                                        name="Submissions"
+                                        fill="#52c41a"
                                     />
-                                </LineChart>
+                                </BarChart>
                             </ResponsiveContainer>
                         </div>
                     )}

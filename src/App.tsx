@@ -5,11 +5,11 @@ import {
   DashboardOutlined,
   DollarOutlined,
   FolderOutlined,
+  FormOutlined,
   GlobalOutlined,
   LogoutOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
-  ProjectOutlined,
   VideoCameraOutlined
 } from '@ant-design/icons'
 import type { MenuProps } from 'antd'
@@ -54,7 +54,7 @@ const routesConfig = [
   {
     key: 'submission',
     path: '/submission',
-    icon: <ProjectOutlined />,
+    icon: <FormOutlined />,
     label: 'Submissions',
     component: SubmissionPage,
   },
@@ -333,7 +333,7 @@ function AppLayout() {
                   <Route
                     key={route.key}
                     path={route.path}
-                    element={<route.component />}
+                    element={<route.component onClose={() => setShowPricingModal(false)} form_id="pricing" />}
                   />
                 ))}
                 <Route path="*" element={<div className="text-center p-12"><h1 className="text-7xl font-bold text-[#999]">404</h1><p className="text-lg text-[#666]">Page not found</p></div>} />

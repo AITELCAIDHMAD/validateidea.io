@@ -28,7 +28,11 @@ export default function CreateProjectPage() {
     const steps = [
         {
             title: 'Select Template',
-            content: <SelectTemplateStep templateData={templateData} onSelect={setTemplateData} />,
+            content: <SelectTemplateStep templateData={templateData} onSelect={(template) => {
+                setTemplateData(template);
+                // move to next step
+                setCurrentStep(currentStep + 1);
+            }} />,
         },
         {
             title: 'Project Details',

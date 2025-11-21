@@ -163,10 +163,12 @@ export default function DomainPage() {
 
                 <div className="flex justify-between items-center mb-8">
                     <div>
+                        <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2">Domains</h1>
+                        <p className="text-gray-600 dark:text-gray-400">Manage and organize your custom domains</p>
                     </div>
                     <AddButton
                         onClick={handleAddDomain}
-                        text="Add New Domain"
+                        text="New Custom Domain"
 
                     />
                 </div>

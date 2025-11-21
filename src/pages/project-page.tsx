@@ -174,13 +174,15 @@ export default function ProjectPage() {
 
                 <div className="flex justify-between items-center mb-8">
                     <div>
+                        <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2">Projects</h1>
+                        <p className="text-gray-600 dark:text-gray-400">Manage and organize your project ideas</p>
                     </div>
                     <AddButton
                         onClick={() => {
                             setCollapsed(true);
                             navigate('/project/create')
                         }}
-                        text="Add New Project"
+                        text="New Project Idea"
                     />
                 </div>
 
