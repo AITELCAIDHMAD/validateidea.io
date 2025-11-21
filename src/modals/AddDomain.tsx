@@ -1,6 +1,6 @@
 import { Button, Form, Input, Select, Steps, Typography } from 'antd';
 import { useEffect, useState } from 'react';
-import { useGlobal } from '../context/globalContext';
+import { Domain, useGlobal } from '../context/globalContext';
 import { fetchServer2 } from '../fetchServer';
 import { showError, showSuccess } from '../notification/notification';
 import GenericModal from '../ui-components/GenericModal';
@@ -21,7 +21,7 @@ export default function AddDomainModal({ data, onClose, onComplete }: AddDomainM
     const [domainData, setDomainData] = useState<{ domain: string; _id: string | null; isSubdomain: boolean } | null>(null);
 
 
-    const listDomains = useGlobal(state => state.listDomainObject);
+    const listDomains: Domain[] = useGlobal(state => state.listDomainObject);
 
     useEffect(() => {
         if (data) {
@@ -40,7 +40,7 @@ export default function AddDomainModal({ data, onClose, onComplete }: AddDomainM
     const handleStepOne = async (values: any) => {
         const domain = values.domain.trim();
         const isSub = isSubdomain(domain);
-        const selectedLandingPage = listDomains.find(lp => lp === values.domain);
+        const selectedLandingPage = listDomains.find(lp => lp._id === values.landingPageId || lp.domain === values.landingPageId);
 
         setDomainData({
             domain,
@@ -57,12 +57,12 @@ export default function AddDomainModal({ data, onClose, onComplete }: AddDomainM
             const selectedLandingPage = listDomains.find(lp => lp?._id === domainData?._id);
             const recordType = domainData?.isSubdomain ? 'CNAME' : 'A';
             const recordValue = domainData?.isSubdomain
-                ? selectedLandingPage
+                ? selectedLandingPage?.domain
                 : IP_ADDRESS;
 
             const payload = {
                 domain: domainData?.domain,
-                _id: domainData?._id,
+                projectId: domainData?._id,
                 recordType,
                 recordValue,
                 isSubdomain: domainData?.isSubdomain
@@ -146,8 +146,8 @@ export default function AddDomainModal({ data, onClose, onComplete }: AddDomainM
                             placeholder="Select a landing page"
                             size="large"
                             options={listDomains.map(lp => ({
-                                label: lp,
-                                value: lp
+                                label: lp.domain || lp.subdomain || String(lp),
+                                value: lp._id || lp.domain || String(lp)
                             }))}
                         />
                     </Form.Item>

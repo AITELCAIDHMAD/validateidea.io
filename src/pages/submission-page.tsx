@@ -1,131 +1,388 @@
-import { Tag } from 'antd';
-import type { ColumnsType } from 'antd/es/table';
-import { useCallback, useEffect, useState } from 'react';
-import GenericTable from '../components/GenericTable';
-import { fetchServer2 } from '../fetchServer';
-import FeedbackDataModal from '../modals/FeedbackDataModal';
-import TopHeader from '../ui-components/topHeader';
+import { Tag, Typography } from 'antd'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import GenericTable from '../components/GenericTable'
+import { useGlobal } from '../context/globalContext'
+import SimpleListView from '../dashboard/SimpleListView'
+import { downloadFile, fetchServer2 } from '../fetchServer'
+import { countryFlags } from '../helper/flags-front-end'
+import { getEmptyPaginationResponse, isEmpty } from '../helper/helper-front-end'
+import { formatLanguage } from '../helper/LanguageFormat'
+import { tableBrowserFilter, tableDeviceFilter, tableOsFilter } from '../helper/table-filter'
+import { capitalize } from '../helper/utils'
+import { useDeviceDetection } from '../hooks/useDeviceDetection'
+import { showSuccess } from '../notification/notification'
+import Favicon from '../ui-components/Button/Favicon'
+import RenderSVG from '../ui-components/Button/RenderSVG'
+import RenderTheme from '../ui-components/Button/RenderTheme'
+import RenderTimeAgo from '../ui-components/Button/RenderTimeAgo'
+import RenderResolution from '../ui-components/RenderResoltion'
+import TopHeader from '../ui-components/topHeader'
 
-interface SubmissionType {
-    key: string;
-    name: string;
-    description: string;
-    createdAt: string;
-    status: string;
+const { Title } = Typography
+
+
+interface FeedbackResult {
+    date: string;
+    page: string;
+    form_data: any;
+    city: string;
+    country: string;
+    browser: string;
+    device: string;
+    os: string;
+    viewport: string;
+    language: string;
+    timezone: string;
+    dark_mode: number;
+    utm_source: string;
+    utm_medium: string;
+    utm_campaign: string;
+    utm_content: string;
+    utm_term: string;
+    custom_data: any;
+    referrer: string;
+    full_url: string;
 }
 
-export default function SubmissionPage() {
+export default function FeedbackDataModal({ onClose, form_id }: { onClose: () => void, form_id: string }) {
+    // Listen to filter changes
+    const selectedDomain = useGlobal(state => state.selectedDomain);
+    const timeRange = useGlobal(state => state.timeRange);
+    const [shouldRefetch, setShouldRefetch] = useState(0)
+    const { isMobile, isTablet } = useDeviceDetection();
+    const [isExportLoading, setIsExportLoading] = useState(false)
+    const [params, setParams] = useState({
+        page: 1,
+        pageSize: 10
+    })
 
-    const [openModalSubmission, setOpenModalSubmission] = useState(false);
+    const [data, setData] = useState<FeedbackResult[]>([]);
 
-    const [data, setData] = useState<SubmissionType[]>([]);
+    const [isLoading, setIsLoading] = useState(true)
 
-    const columns: ColumnsType<SubmissionType> = [
-        {
-            title: 'Name',
-            dataIndex: 'name',
-            key: 'name',
-            sorter: (a, b) => a.name.localeCompare(b.name),
-            render: (text, record) => (
-                <div className="flex items-center gap-2">
-                    <span className="font-semibold text-gray-900 dark:text-gray-100">{text}</span>
-                    <button
-                        onClick={() => {
-                            setOpenModalSubmission(true);
-                            console.log('Open modal for:', record);
-                        }}
-                        className="text-blue-500 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 cursor-pointer"
-                    >
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                        </svg>
-                    </button>
-                </div>
-            ),
-        },
-        {
-            title: 'Description',
-            dataIndex: 'description',
-            key: 'description',
-            render: (text) => <span className="text-gray-600 dark:text-gray-400">{text}</span>,
-        },
-        {
-            title: 'Created At',
-            dataIndex: 'createdAt',
-            key: 'createdAt',
-            sorter: (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
-            render: (text) => <span className="text-gray-600 dark:text-gray-400">{text}</span>,
-        },
-        {
-            title: 'Status',
-            dataIndex: 'status',
-            key: 'status',
-            filters: [
-                { text: 'Active', value: 'Active' },
-                { text: 'Inactive', value: 'Inactive' },
-            ],
-            onFilter: (value, record) => record.status === value,
-            render: (status) => (
-                <Tag color={status === 'Active' ? 'green' : 'default'} className="dark:border-gray-600">
-                    {status}
-                </Tag>
-            ),
-        },
-    ];
+    // Trigger initial load when modal opens
+    useEffect(() => {
+        const fetchData = async () => {
+            const response = await fetchFeedbackData(params);
+            setData(response.data);
+            setIsLoading(false);
+        }
+        fetchData();
+    }, []);
 
 
-
-    const fetchData = useCallback(async (params: {
-        page: number;
-        pageSize: number;
-        column?: string;
-        searchText?: string;
-        globalSearch?: string;
-        filters?: Record<string, any>;
-    }) => {
-        console.log(params);
-
-        const response: any = await fetchServer2('/api/validateideaSubmission/listSubmissions');
-
-        if (response.error) {
+    const firstRender = useRef(true);
+    useEffect(() => {
+        if (firstRender.current) {
+            firstRender.current = false;
             return;
         }
 
-        setData(response.data);
-        return {
-            data: response.data,
-            pagination: {
-                total: response.data.length,
-                pageSize: params.pageSize,
-                current: params.page,
-                totalPages: 1,
-            },
-        };
-    }, []);
+        setShouldRefetch(new Date().getTime());
+    }, [selectedDomain, timeRange])
+
+    const onExport = async (type: 'current' | 'all') => {
+        setIsExportLoading(true)
+
+        const response = await downloadFile(`/api/form/exportData`, {
+            form_id,
+            type,
+            page: params.page,
+            pageSize: params.pageSize
+        }, `form_data_${selectedDomain}_${form_id}_${type}.csv`)
+
+        showSuccess('Data exported successfully')
+
+        setIsExportLoading(false)
+    }
+
+    const columns = [
+        {
+            title: 'Date',
+            dataIndex: 'date',
+            key: 'date',
+            render: (date: string | Date) => <RenderTimeAgo time={date} />
+        },
+        {
+            title: 'Page',
+            dataIndex: 'page',
+            key: 'page',
+            render: (url: string, record: FeedbackResult) => (
+                <Tag className='underline decoration-dotted' color='blue' data-tooltip-id="global" data-tooltip-content={record.full_url}>
+                    {url}
+                </Tag>
+            )
+        },
+        {
+            title: 'Data',
+            dataIndex: 'form_data',
+            key: 'form_data',
+            render: (form_data: any) => {
+                if (!form_data || form_data === '{}' || form_data === '[]') return <span>-</span>;
+
+                return (
+                    <div className="flex flex-col gap-[8px]">
+                        {Object.entries(JSON.parse(form_data)).map(([key, value]: [string, any]) => (
+                            <div key={key} className="flex items-center gap-[8px] p-[8px] bg-gray-50 dark:bg-main-dark2 rounded">
+                                <span className="text-gray-900 dark:text-gray-100">{String(value["name"] || value["id"]) || '-'}</span> :
+                                <span className="text-gray-900 dark:text-gray-100">{String((value as any)["value"] || '-')}</span>
+
+                            </div>
+                        ))}
+                    </div>
+                );
+            }
+        },
+        {
+            title: 'Location',
+            dataIndex: 'city',
+            key: 'city',
+            render: (city: string, record: any) => (
+                <Typography.Text className="text-gray-900 dark:text-gray-100">
+                    {!isEmpty(record?.country) && countryFlags[record.country as keyof typeof countryFlags].flag} {record?.country ? `${countryFlags[record.country as keyof typeof countryFlags].countryName || ""}${city !== "unknown" ? `, ${city}` : ""}` : "-"}
+                </Typography.Text>
+            )
+        },
+        {
+            title: 'Browser',
+            dataIndex: 'browser',
+            key: 'browser',
+            filters: tableBrowserFilter,
+            sorter: true,
+            render: (text: string) => (
+                <div className="flex items-center ">
+                    <div className="flex items-center">
+                        <RenderSVG name={text} context='browser' />
+                        <span className="text-[14px]  ">{text}</span>
+                    </div>
+                </div>
+            )
+        },
+        {
+            title: 'Device',
+            dataIndex: 'device',
+            key: 'device',
+            filters: tableDeviceFilter,
+            sorter: true,
+            render: (device: string) => (
+                <div className="flex items-center ">
+                    <RenderSVG name={device} context='device' />
+                    <span className="text-[14px]  ">{device}</span>
+                </div>
+            )
+        },
+        {
+            title: 'OS',
+            dataIndex: 'os',
+            key: 'os',
+            filters: tableOsFilter,
+            sorter: true,
+            render: (text: string) => (
+                <div className="flex items-center ">
+                    <RenderSVG name={text} context='os' />
+                    <span className="text-[14px]  ">{text}</span>
+                </div>
+            )
+        },
+
+        {
+            title: 'Referrer',
+            dataIndex: 'referrer',
+            key: 'referrer',
+            filters: [...new Set(data.map((item: FeedbackResult) => item.referrer))].map(referrer => ({ text: referrer || '-', value: referrer })).filter(referrer => !isEmpty(referrer.value)),
+            sorter: (a: FeedbackResult, b: FeedbackResult) => (a.referrer || '').localeCompare(b.referrer || ''),
+            render: (text: string) => (
+                <div className="text-gray-900 dark:text-gray-100 flex items-center gap-2">
+                    <Favicon domain={text} /> {capitalize(text) || '-'}
+                </div>
+            )
+        },
 
 
-    useEffect(() => {
-        fetchData({ page: 1, pageSize: 10000 });
-    }, []);
+
+        {
+            title: 'Viewport',
+            dataIndex: 'viewport',
+            key: 'viewport',
+            filters: [...new Set(data.map((item: FeedbackResult) => item.viewport))].map(viewport => ({ text: viewport, value: viewport })).filter(viewport => !isEmpty(viewport.value)),
+            sorter: (a: FeedbackResult, b: FeedbackResult) => a.viewport.localeCompare(b.viewport),
+            render: (text: string, record: FeedbackResult) => <div className="text-gray-900 dark:text-gray-100"><RenderResolution resolution={text} /></div>
+        },
+        {
+            title: 'Language',
+            dataIndex: 'language',
+            key: 'language',
+            filters: [...new Set(data.map((item: FeedbackResult) => item.language))].map(language => ({ text: language, value: language })).filter(language => !isEmpty(language.value)),
+            sorter: (a: FeedbackResult, b: FeedbackResult) => a.language.localeCompare(b.language),
+            render: (text: string, record: FeedbackResult) => (
+                <div className="text-gray-900 dark:text-gray-100">
+                    {record?.language ? formatLanguage(record?.language) : '-'}
+                </div>
+            )
+        },
+        {
+            title: 'Timezone',
+            dataIndex: 'timezone',
+            key: 'timezone',
+            filters: [...new Set(data.map((item: FeedbackResult) => item.timezone))].map(timezone => ({ text: timezone, value: timezone })).filter(timezone => !isEmpty(timezone.value)),
+            sorter: (a: FeedbackResult, b: FeedbackResult) => a.timezone.localeCompare(b.timezone),
+            render: (text: string, record: FeedbackResult) => (
+                <div className="text-gray-900 dark:text-gray-100">
+                    {record?.timezone || '-'}
+                </div>
+            )
+        },
+        {
+            title: 'Theme',
+            dataIndex: 'dark_mode',
+            key: 'dark_mode',
+            filters: [
+                { text: 'Light', value: 0 },
+                { text: 'Dark', value: 1 }
+            ],
+            sorter: (a: FeedbackResult, b: FeedbackResult) => a.dark_mode - b.dark_mode,
+            render: (text: number, record: FeedbackResult) => (
+                <RenderTheme theme={record.dark_mode} />
+            )
+        },
+        {
+            title: 'UTM Source',
+            dataIndex: 'utm_source',
+            key: 'utm_source',
+            filters: [...new Set(data.map((item: FeedbackResult) => item.utm_source))].map(source => ({ text: source || '-', value: source })).filter(source => !isEmpty(source.value)),
+            sorter: (a: FeedbackResult, b: FeedbackResult) => (a.utm_source || '').localeCompare(b.utm_source || ''),
+            render: (text: string) => (
+                <div className="text-gray-900 dark:text-gray-100">
+                    {text || '-'}
+                </div>
+            )
+        },
+        {
+            title: 'UTM Medium',
+            dataIndex: 'utm_medium',
+            key: 'utm_medium',
+            filters: [...new Set(data.map((item: FeedbackResult) => item.utm_medium))].map(medium => ({ text: medium || '-', value: medium })).filter(medium => !isEmpty(medium.value)),
+            sorter: (a: FeedbackResult, b: FeedbackResult) => (a.utm_medium || '').localeCompare(b.utm_medium || ''),
+            render: (text: string) => (
+                <div className="text-gray-900 dark:text-gray-100">
+                    {text || '-'}
+                </div>
+            )
+        },
+        {
+            title: 'UTM Campaign',
+            dataIndex: 'utm_campaign',
+            key: 'utm_campaign',
+            filters: [...new Set(data.map((item: FeedbackResult) => item.utm_campaign))].map(campaign => ({ text: campaign || '-', value: campaign })).filter(campaign => !isEmpty(campaign.value)),
+            sorter: (a: FeedbackResult, b: FeedbackResult) => (a.utm_campaign || '').localeCompare(b.utm_campaign || ''),
+            render: (text: string) => (
+                <div className="text-gray-900 dark:text-gray-100">
+                    {text || '-'}
+                </div>
+            )
+        },
+        {
+            title: 'UTM Content',
+            dataIndex: 'utm_content',
+            key: 'utm_content',
+            filters: [...new Set(data.map((item: FeedbackResult) => item.utm_content))].map(content => ({ text: content || '-', value: content })).filter(content => !isEmpty(content.value)),
+            sorter: (a: FeedbackResult, b: FeedbackResult) => (a.utm_content || '').localeCompare(b.utm_content || ''),
+            render: (text: string) => (
+                <div className="text-gray-900 dark:text-gray-100">
+                    {text || '-'}
+                </div>
+            )
+        },
+        {
+            title: 'UTM Term',
+            dataIndex: 'utm_term',
+            key: 'utm_term',
+            filters: [...new Set(data.map((item: FeedbackResult) => item.utm_term))].map(term => ({ text: term || '-', value: term })).filter(term => !isEmpty(term.value)),
+            sorter: (a: FeedbackResult, b: FeedbackResult) => (a.utm_term || '').localeCompare(b.utm_term || ''),
+            render: (text: string) => (
+                <div className="text-gray-900 dark:text-gray-100">
+                    {text || '-'}
+                </div>
+            )
+        }
+    ]
+
+
+
+    const fetchFeedbackData = useCallback(async (params: any) => {
+
+        if (!selectedDomain) {
+            setIsLoading(false)
+            return getEmptyPaginationResponse(params);
+        }
+
+        setParams(params)
+        setIsLoading(true)
+        const response = await fetchServer2(`/api/validateideaSubmission/get`)
+
+
+        setIsLoading(false)
+
+        if (response.error) {
+            return getEmptyPaginationResponse(params);
+        }
+
+
+        return response
+    }, [selectedDomain, form_id]);
+
+
+
+
+    const renderItem = (item: any) => {
+        return (
+            <div className="w-full  dark:border-gray-700 p-[12px]">
+                <ul className="w-full m-0 p-0  mb-[8px]">
+                    {columns.map((column: any, index: number) => (
+                        <li key={index} className="w-full mb-[8px] flex justify-between">
+                            <span className="text-[14px] text-gray-700 dark:text-gray-200 font-bold">{column.title}: </span>
+                            <span className="text-[14px] text-gray-900 dark:text-gray-50">
+                                {column.render ? column.render(item[column.dataIndex], item) : item[column.dataIndex]}
+                            </span>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        );
+    };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 p-6">
-            <div className="max-w-7xl mx-auto">
+        <div
+            className='flex flex-col w-full  rounded-[20px] p-[24px]'
+        >
 
-                <div className="flex  flex-col space-y-4">
-                    <TopHeader />
-                </div>
+            <br />
 
-                <br />
-
-                <GenericTable columns={columns as ColumnsType<any>} data={data} tableKey="submissions" fetchData={fetchData as any} shouldRefetch={0} setData={setData} />
-
+            <div className='flex flex-row justify-between align-center'>
+                <TopHeader />
             </div>
-            {openModalSubmission && <FeedbackDataModal
-                onClose={() => setOpenModalSubmission(false)}
-                form_id="123"
-            />}
+
+            <br />
+            <div className="bg-gray-50 dark:bg-main-dark min-h-[400px] w-full mt-[20px]">
+                <div className="dark:text-gray-200">
+                    {isMobile || isTablet ? (
+                        <SimpleListView dataSource={data} renderItem={renderItem} isLoading={isLoading} />
+                    ) : (
+                        <GenericTable
+                            emptyText="No Feedback Data found"
+                            columns={columns}
+                            tableKey="feedback"
+                            fetchData={fetchFeedbackData}
+                            shouldRefetch={shouldRefetch}
+                            showExportButton={true}
+                            isExportLoading={isExportLoading}
+                            onExport={onExport}
+                            data={data}
+                            setData={setData}
+                        />
+                    )}
+                </div>
+            </div>
         </div>
-    );
+    )
 }

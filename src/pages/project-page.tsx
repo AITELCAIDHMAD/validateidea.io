@@ -35,10 +35,10 @@ export default function ProjectPage() {
     const handleDelete = async (record: Template) => {
         const confirmed = await showConfirmation({
             title: 'Delete Project',
-            content: 'Are you sure you want to delete this project?',
+            content: 'Are you sure you want to delete this project? This action cannot be undone. it will delete the custom domains as well?',
         });
         if (confirmed) {
-            const response = await fetchServer2('/api/validateideaProject/remove', {
+            const response = await fetchServer2('/api/validateideaProject/deleteProject', {
                 _id: record._id,
             });
             if (response.error) {
@@ -114,7 +114,7 @@ export default function ProjectPage() {
                         onClick={() => handleDelete(record)}
                         className="text-red-600 dark:text-red-400"
                     >
-                        Archive
+                        Delete
                     </Button>
                 </div>
             ),

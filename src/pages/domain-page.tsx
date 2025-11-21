@@ -11,15 +11,12 @@ import RenderTimeAgo from '../ui-components/Button/RenderTimeAgo';
 import { showConfirmation } from '../ui-components/confirmation';
 
 interface DomainType {
-    key: string;
+    _id: string;
+    projectId: string;
+    recordValue: string;
     domain: string;
     createdAt: string;
-    status: string;
-    landingPageId: number;
-    landingPageName: string;
     updatedAt: string;
-    recordType: string;
-    recordValue: string;
     isSubdomain: boolean;
 }
 
@@ -38,10 +35,10 @@ export default function DomainPage() {
         },
 
         {
-            title: 'Landing Page ID',
-            dataIndex: 'landingPageId',
-            key: 'landingPageId',
-            sorter: (a, b) => a.landingPageId - b.landingPageId,
+            title: 'Landing Page',
+            dataIndex: 'recordValue',
+            key: 'recordValue',
+            sorter: (a, b) => a.recordValue?.localeCompare(b.recordValue || ''),
             render: (text) => <span className="text-gray-600 dark:text-gray-400">{text}</span>,
         },
         {
@@ -115,7 +112,8 @@ export default function DomainPage() {
         });
         if (confirmed) {
             const response = await fetchServer2('/api/validateideaCustomDomain/deleteCustomDomain', {
-                domain: record.domain,
+                projectId: record.projectId,
+                _id: record._id,
             });
             if (response.error) {
                 return;
