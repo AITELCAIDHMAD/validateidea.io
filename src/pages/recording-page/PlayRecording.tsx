@@ -68,7 +68,7 @@ export default function PlayRecording({ events, onShowNext, isLoading, enableSho
         showController: true,
         inactiveColor: darkMode ? '#facc15' : '#fef08a',
         autoPlay: true,
-        width: window.innerWidth < 768 ? window.innerWidth - 32 : 730,
+        width: window.innerWidth < 768 ? window.innerWidth - 32 : 1000,
         // Adjust height calculation to leave room for controls
         height: window.innerWidth < 768 ? Math.min((window.innerWidth - 32) * 0.5625, window.innerHeight - 120) : 400,
         speedOption: window.innerWidth < 768 ? [1, 2] : [1, 2, 4],

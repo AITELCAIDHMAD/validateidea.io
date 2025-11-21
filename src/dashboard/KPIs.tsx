@@ -208,21 +208,21 @@ const KPIs = () => {
           };
 
           return (
-            <div data-tooltip-id='global' data-tooltip-content={getTooltipContent(getTooltipKey(key))} key={index} className="text-center text-gray-800 dark:text-gray-200 px-[8px] md:px-[16px] py-[12px] md:py-0 border-b md:border-b-0 md:border-r md:last:border-r-0 border-gray-200 dark:border-gray-700">
-              <h3 className="text-[12px] md:text-[14px] mb-[8px] md:mb-[12px] text-gray-700 dark:text-gray-300 font-medium tracking-wide">
+            <div data-tooltip-id='global' data-tooltip-content={getTooltipContent(getTooltipKey(key))} key={index} className="text-center px-[8px] md:px-[16px] py-[12px] md:py-0 border-b md:border-b-0 md:border-r md:last:border-r-0 border-gray-200 dark:border-gray-700">
+              <h3 className="text-[12px] md:text-[14px] mb-[8px] md:mb-[12px] text-gray-600 dark:text-gray-400 font-medium tracking-wide">
                 {getLabel(key).toUpperCase()}
               </h3>
               <div className="flex items-center justify-center gap-[10px] whitespace-nowrap">
-                <p className="text-[24px] md:text-[28px] font-bold whitespace-nowrap">
+                <p className="text-[24px] md:text-[28px] font-bold text-gray-900 dark:text-gray-100 whitespace-nowrap">
                   {key === "visit_duration" && formatFromSeconds(Number(kpi.value), 2)}
                   {key === "bounce_rate" && formatNumber(Number(kpi.value || 0), 1) + "%"}
                   {key !== "visit_duration" && key !== "bounce_rate" && roundNumberToHumanReadable(Number(kpi.value || 0), 1)}
                 </p>
-                {key != "bounce_rate" ? <p data-tooltip-id='global' data-tooltip-content={`percentage change relatively to ${getPreviousTimeName(timeRange.name as TimeName)} `} className={`text-[11px] md:text-[12px] font-medium flex items-center gap-[4px] whitespace-nowrap ${kpi?.increase && kpi.percentage !== 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
+                {key != "bounce_rate" ? <p data-tooltip-id='global' data-tooltip-content={`percentage change relatively to ${getPreviousTimeName(timeRange.name as TimeName)} `} className={`text-[11px] md:text-[12px] font-medium flex items-center gap-[4px] whitespace-nowrap ${kpi?.increase && kpi.percentage !== 0 ? 'text-green-600 dark:text-green-500' : 'text-red-600 dark:text-red-500'}`}>
                   {kpi.percentage !== 0 && <span className="text-[12px] md:text-[14px] font-thin">{kpi?.increase ? '↗' : '↙'}</span>}
                   {formatNumber(kpi?.percentage || 0, 1)}%
                 </p>
-                  : <p data-tooltip-id='global' data-tooltip-content={`percentage change relatively to ${getPreviousTimeName(timeRange.name as TimeName)} `} className={`text-[11px] md:text-[12px] font-medium flex items-center gap-[4px] whitespace-nowrap ${kpi?.increase && kpi.percentage !== 0 ? 'text-red-600 dark:text-red-400' : 'text-green-600 dark:text-green-400'}`}>
+                  : <p data-tooltip-id='global' data-tooltip-content={`percentage change relatively to ${getPreviousTimeName(timeRange.name as TimeName)} `} className={`text-[11px] md:text-[12px] font-medium flex items-center gap-[4px] whitespace-nowrap ${kpi?.increase && kpi.percentage !== 0 ? 'text-red-600 dark:text-red-500' : 'text-green-600 dark:text-green-500'}`}>
                     {kpi.percentage !== 0 && <span className="text-[12px] md:text-[14px] font-thin">{kpi?.increase ? '↗' : '↙'}</span>}
                     {formatNumber(kpi?.percentage || 0, 0)}%
                   </p>}

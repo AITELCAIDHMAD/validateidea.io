@@ -1,2 +1,115 @@
-@import "tailwindcss";
+@import "tailwindcss/preflight";
+@import "tailwindcss/theme";
+@import "tailwindcss/utilities";
 
+
+
+/* Add your custom colors here */
+@theme {
+    --color-main-dark2: #0f1115;
+    --color-main: #2563eb;
+    --color-main-blue-color: var(--main-blue-color);
+    --color-main-blue-color-hover: var(--main-blue-color-hover);
+    --color-main-dark: #121212;
+    --color-main-dark2_: #1A1A1A;
+    --color-main-dark3: #262626;
+    --color-bright-white: #FFFFFF;
+    
+    --color-bg-main-blue-color: var(--main-blue-color);
+    --color-bg-main-blue-color-hover: var(--main-blue-color-hover);
+  }
+
+
+/* Custom responsive utilities */
+@layer utilities {
+  .mobile-only {
+    @apply block md:hidden;
+  }
+
+  .desktop-only {
+    @apply hidden md:block;
+  }
+
+  .tablet-only {
+    @apply hidden md:block lg:hidden;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+}
+
+/* Mobile-first responsive design */
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+:root {
+  --main-blue-color: #3b82f6;
+  --main-blue-color-hover: #4f46e5;
+}
+
+a:hover {
+  color: var(--main-blue-color);
+}
+
+button:focus {
+  outline: 2px solid var(--main-blue-color);
+  outline-offset: 2px;
+}
+
+.maplibregl-ctrl-bottom-right {
+  display: none !important;
+}
+
+.ant-splitter-bar {
+  width: 20px !important;
+}
+
+/* Ant Design Switch hover styles */
+.ant-switch:hover {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Ant Design Tag styles */
+.ant-tag {
+  transition: all 0.3s ease-in-out;
+}
+
+.ant-tag:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.ant-tag-close-icon {
+  transition: all 0.2s ease-in-out;
+}
+
+.ant-tag-close-icon:hover {
+  transform: scale(1.2);
+}
+
+
+.highlight-row {
+  background-color: #e6f7ff !important;
+}
+
+
+.swal2-container {
+  z-index: 99999 !important;
+}

@@ -83,14 +83,14 @@ export default function AnalyticPage() {
 
 
   return (
-    <div className='p-[24px] w-full h-full'>
+    <div className='p-[24px] w-full h-full bg-gray-50 dark:bg-gray-900'>
       <div className='flex flex-row justify-between align-center'>
         <TopHeader />
       </div>
 
 
-      <div className="min-h-screen w-full bg-white dark:bg-main-dark py-[24px] mt-[5px] flex flex-col">
-        <div className="flex justify-between items-center px-[20px] mb-[16px] shadow p-[10px] rounded-md">
+      <div className="min-h-screen w-full bg-white dark:bg-gray-800 py-[24px] mt-[5px] flex flex-col rounded-[8px]">
+        <div className="flex justify-between items-center px-[20px] mb-[16px] shadow-md dark:shadow-gray-900/50 p-[10px] rounded-md bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
           <h2 className="text-[20px] font-bold text-gray-800 dark:text-gray-100 flex items-center gap-[8px] min-w-[300px]">
             <ActiveVisitor />
             Online

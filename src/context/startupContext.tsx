@@ -28,7 +28,7 @@ export const StartupProvider: React.FC<StartupProviderProps> = ({ children }) =>
     const setSelectedDomain = useGlobal(state => state.setSelectedDomain);
     const setSelectedDomainObject = useGlobal(state => state.setSelectedDomainObject);
     const setListDomainObject = useGlobal(state => state.setListDomainObject);
-
+    const selectedDomainObject = useGlobal(state => state.selectedDomainObject);
     const fetchAgainUserData = useGlobal(state => state.fetchAgainUserData);
 
     useEffect(() => {
@@ -58,7 +58,13 @@ export const StartupProvider: React.FC<StartupProviderProps> = ({ children }) =>
                 setSelectedDomain(listDomains?.[0]);
             }
 
-            setSelectedDomainObject(user?.domains?.find((domain: Domain) => domain?.subdomain === listDomains?.[0]) || null);
+
+            if (listDomains.length > 0 && !selectedDomainObject) {
+                setSelectedDomainObject(user?.domains?.find((domain: Domain) => domain?.domain === listDomains?.[0]) || null);
+            }
+
+
+
 
 
             // delete saved recording viewed

@@ -304,7 +304,7 @@ export default function TopSource() {
   }, [selectedFilters, selectedDomain, topSourceDeepData, topChannelDeepData, topUtmDeepData])
 
   return (
-    <div className="bg-white dark:bg-main-dark2  p-1 rounded-[8px] shadow-md h-full">
+    <div className="bg-white dark:bg-main-dark2 p-1 rounded-[8px] shadow-md h-full">
       {/* Header section - responsive layout */}
       <div className="flex flex-col sm:flex-row sm:justify-end p-[12px] sm:p-[15px] mb-[12px] sm:mb-[15px] space-y-[8px] sm:space-y-0 sm:space-x-[10px]">
 
@@ -314,9 +314,9 @@ export default function TopSource() {
             {tabs.map((tab) => (
               <span
                 key={tab.value}
-                className={`px-[8px] sm:px-[12px] py-[4px] sm:py-[6px] text-[12px] sm:text-[14px] cursor-pointer whitespace-nowrap ${activeTab === tab.value
-                  ? "text-blue-500 border-b-2 border-blue-500"
-                  : "text-gray-700 dark:text-gray-300"
+                className={`px-[8px] sm:px-[12px] py-[4px] sm:py-[6px] text-[12px] sm:text-[14px] cursor-pointer whitespace-nowrap transition-colors ${activeTab === tab.value
+                  ? "text-blue-500 dark:text-blue-400 border-b-2 border-blue-500 dark:border-blue-400"
+                  : "text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100"
                   }`}
                 onClick={() => handleTabClick(tab.value as tabType)}
               >
@@ -328,7 +328,7 @@ export default function TopSource() {
       </div>
 
       {/* Table section - responsive height and scrolling */}
-      <div className=" min-h-[300px]">
+      <div className="min-h-[300px]">
         {activeTab === "referrer" && <SimpleTable emptyText="No Sources found" isLoading={isLoading} columns={columnsSources as any} dataSource={topSource || []} clickableColumnKey="name" onRowClick={(row: any) => handleRowClick(row.name, "referrer")} />}
         {activeTab === "channel" && <SimpleTable emptyText="No Channels found" isLoading={isLoading} columns={columnsChannels as any} dataSource={topChannel || []} clickableColumnKey="name" onRowClick={(row: any) => handleRowClick(row.name, "channel")} />}
         {activeTab === "utm" && (

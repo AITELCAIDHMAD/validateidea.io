@@ -4,6 +4,7 @@ import type { ColumnsType } from 'antd/es/table';
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import GenericTable from '../components/GenericTable';
+import { isDevelopment } from '../config/config-front-end';
 import { useGlobal } from '../context/globalContext';
 import { fetchServer2 } from '../fetchServer';
 import { Template } from '../modals/project-steps/SelectTemplateStep';
@@ -57,7 +58,7 @@ export default function ProjectPage() {
             sorter: (a, b) => (a.subdomain || '').localeCompare(b.subdomain || ''),
             render: (text) => (
                 <a
-                    href={`http://localhost:4000/router/${text}`}
+                    href={isDevelopment ? `http://localhost:4000/router/${text}` : `https://${text}.validateidea.io`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-blue-600 dark:text-blue-400 hover:underline"

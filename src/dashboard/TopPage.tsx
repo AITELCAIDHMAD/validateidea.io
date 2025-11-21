@@ -297,7 +297,7 @@ export default function TopPage() {
   }, [selectedFilters, selectedDomain, topPageDeep, topEntryDeep, topExitDeep, topMiddleDeep]);
 
   return (
-    <div className="bg-white dark:bg-main-dark2  p-1 rounded-[8px] shadow-md h-full">
+    <div className="bg-white dark:bg-gray-800 p-1 rounded-[8px] shadow-md dark:shadow-gray-900/50 h-full border border-gray-200 dark:border-gray-700">
       <div className="flex flex-col sm:flex-row sm:justify-end p-[12px] sm:p-[15px] mb-[12px] sm:mb-[15px] space-y-[8px] sm:space-y-0 sm:space-x-[10px]">
 
         {/* Tabs - responsive design */}
@@ -306,9 +306,9 @@ export default function TopPage() {
             {tabs.map((tab) => (
               <span
                 key={tab.value}
-                className={`px-[8px] sm:px-[12px] py-[4px] sm:py-[6px] text-[12px] sm:text-[14px] cursor-pointer whitespace-nowrap ${activeTab === tab.value
-                  ? "text-[var(--main-blue-color)] border-b-2 border-[var(--main-blue-color)]"
-                  : "text-gray-700 dark:text-gray-300"
+                className={`px-[8px] sm:px-[12px] py-[4px] sm:py-[6px] text-[12px] sm:text-[14px] cursor-pointer whitespace-nowrap rounded-[4px] sm:rounded-none transition-colors ${activeTab === tab.value
+                  ? "text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 sm:bg-transparent dark:sm:bg-transparent sm:border-b-2 sm:border-blue-600 dark:sm:border-blue-400"
+                  : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 sm:hover:bg-transparent dark:sm:hover:bg-transparent"
                   }`}
                 onClick={() => handleTabClick(tab.value as tabType)}
               >
@@ -334,7 +334,9 @@ export default function TopPage() {
         />
       </div>
 
-      <MoreDetailButton onClick={() => setShowModal(true)} />
+      <div className="mt-[12px] sm:mt-[16px]">
+        <MoreDetailButton onClick={() => setShowModal(true)} />
+      </div>
 
       {showModal && <ShowDataModal
         isLoading={isLoading}

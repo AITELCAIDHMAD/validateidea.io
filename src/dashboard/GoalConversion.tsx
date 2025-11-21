@@ -206,19 +206,19 @@ export default function GoalConversion() {
   }
 
   return (
-    <div className="bg-white dark:bg-main-dark2  p-1  rounded-[8px] shadow-md w-full h-full">
+    <div className="bg-white dark:bg-gray-800 p-1 rounded-[8px] shadow-md dark:shadow-gray-900/50 w-full h-full border border-gray-200 dark:border-gray-700">
       {/* Header section - responsive layout */}
       <div className="flex flex-col sm:flex-row sm:justify-end p-[12px] sm:p-[15px] mb-[12px] sm:mb-[15px] space-y-[8px] sm:space-y-0 sm:space-x-[10px]">
 
         {/* Tabs - responsive design */}
-        <div className="flex justify-start sm:justify-end">
-          <div className="flex gap-[2px]">
+        <div className="flex justify-start sm:justify-end mb-[10px] sm:mb-[15px]">
+          <div className="flex flex-wrap sm:flex-nowrap gap-[4px] sm:gap-0">
             {tabs.map((tab) => (
               <span
                 key={tab.value}
-                className={`px-[14px] sm:px-[18px] py-[8px] sm:py-[10px] text-[13px] sm:text-[14px] cursor-pointer font-medium transition-all duration-300 ease-in-out ${activeTab === tab.value
-                  ? "text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400 bg-transparent"
-                  : "text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 border-b-2 border-transparent"
+                className={`px-[8px] sm:px-[12px] py-[4px] sm:py-[6px] text-[12px] sm:text-[14px] cursor-pointer whitespace-nowrap rounded-[4px] sm:rounded-none transition-colors ${activeTab === tab.value
+                  ? "text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 sm:bg-transparent dark:sm:bg-transparent sm:border-b-2 sm:border-blue-600 dark:sm:border-blue-400"
+                  : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 sm:hover:bg-transparent dark:sm:hover:bg-transparent"
                   }`}
                 onClick={() => handleTabClick(tab.value)}
               >
@@ -233,11 +233,11 @@ export default function GoalConversion() {
       {activeTab === "goal" && (
         <>
           {isDesktop && (
-            <div className="flex w-full flex-row items-center justify-end gap-[8px] mb-[16px] p-[12px] ">
+            <div className="flex w-full flex-row items-center justify-end gap-[8px] mb-[16px] p-[12px]">
               <AddButton text="Configure Goals" icon={<SettingOutlined />} onClick={() => setShowGoalModal(true)} />
             </div>
           )}
-          <div className="h-[calc(100%-120px)] overflow-auto">
+          <div className="min-h-[300px]">
             <SimpleTable emptyText="No Goals found" isLoading={isLoading} columns={columnsGoal} dataSource={goalData as any} />
           </div>
         </>
@@ -247,25 +247,27 @@ export default function GoalConversion() {
       {activeTab === "custom_data" && (
         <>
           {isDesktop && (
-            <div className="flex w-full flex-row items-center justify-end gap-[8px] mb-[16px] p-[12px] ">
+            <div className="flex w-full flex-row items-center justify-end gap-[8px] mb-[16px] p-[12px]">
               <AddButton text="Configure Properties" icon={<SettingOutlined />} onClick={() => setShowCustomPropertyModal(true)} />
             </div>
           )}
-          <div className="h-[calc(100%-120px)] overflow-auto">
+          <div className="min-h-[300px]">
             <SimpleTable emptyText="No Properties found" isLoading={isLoading} columns={columnsProperty} dataSource={topCustomValue as any} clickableColumnKey="name" />
           </div>
         </>
       )}
 
-
-
       {activeTab === "funnel" && (
-        <div className="h-[calc(100%-120px)]">
+        <div className="min-h-[300px]">
           <FunnelPage />
         </div>
       )}
 
-      {activeTab !== "funnel" && <MoreDetailButton onClick={() => setShowModal(true)} />}
+      {activeTab !== "funnel" && (
+        <div className="mt-[12px] sm:mt-[16px]">
+          <MoreDetailButton onClick={() => setShowModal(true)} />
+        </div>
+      )}
 
       {showModal && (
         <ShowDataModal
@@ -277,8 +279,6 @@ export default function GoalConversion() {
             setFunnelDataDeep([]);
           }}
           columns={activeTab === "goal" ? columnsGoal : columnsProperty}
-
-
           dataSource={getDeepDataSource()}
           isLoading={isLoading}
           fetchMoreData={(offset: number) => fetchDeepData(activeTab as tabType, offset, 100)}

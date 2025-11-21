@@ -64,7 +64,7 @@ const getDataFromStore = (): { role: UserRole, userData: UserData, selectedDomai
 
     return {
         userData,
-        selectedDomain: store.selectedDomain,
+        selectedDomain: store.selectedDomainObject?._id || null,
         startDate: store.timeRange.startDate,
         endDate: store.timeRange.endDate,
         selectedTimeName: store.timeRange.name,

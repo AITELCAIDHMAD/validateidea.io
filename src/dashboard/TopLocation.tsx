@@ -417,7 +417,7 @@ export default function TopLocation({ visitors }: { visitors: VisitorType[] }) {
 
 
   return (
-    <div className="bg-white dark:bg-main-dark2 p-1  rounded-[8px] shadow-md h-full">
+    <div className="bg-white dark:bg-gray-800 p-1 rounded-[8px] shadow-md dark:shadow-gray-900/50 h-full border border-gray-200 dark:border-gray-700">
       {/* Header and Tabs */}
       <div className="flex flex-col sm:flex-row sm:justify-end p-[12px] sm:p-[15px] mb-[12px] sm:mb-[15px] space-y-[8px] sm:space-y-0 sm:space-x-[10px]">
 
@@ -428,8 +428,8 @@ export default function TopLocation({ visitors }: { visitors: VisitorType[] }) {
               <span
                 key={tab.value}
                 className={`px-[8px] sm:px-[12px] py-[4px] sm:py-[6px] text-[12px] sm:text-[14px] cursor-pointer rounded-[4px] sm:rounded-none transition-colors ${activeTab === tab.value
-                  ? "text-blue-500 bg-blue-50 dark:bg-blue-900/20 sm:bg-transparent sm:border-b-2 sm:border-blue-500"
-                  : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 sm:hover:bg-transparent"
+                  ? "text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 sm:bg-transparent dark:sm:bg-transparent sm:border-b-2 sm:border-blue-600 dark:sm:border-blue-400"
+                  : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 sm:hover:bg-transparent dark:sm:hover:bg-transparent"
                   }`}
                 onClick={() => handleTabClick(tab.value)}
               >

@@ -43,7 +43,7 @@ export default function RenderResolution({ resolution }: { resolution: string | 
 
     return (
         <div className="flex items-center gap-[4px]" data-tooltip-id="global" data-tooltip-content={resolution}>
-            <RenderSVG name={svgName} context="device" format="svg" className="w-[200px] h-[200px] mr-[8px] " />
+            <RenderSVG name={svgName} context="device" format="svg" className="mr-[8px] " />
             <span className="text-[14px] whitespace-nowrap">{resolution}</span>
         </div>
     )
