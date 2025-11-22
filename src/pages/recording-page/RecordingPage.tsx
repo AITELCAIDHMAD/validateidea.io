@@ -252,18 +252,20 @@ export default function RecordingPage() {
 
 
 
-            <div className='flex flex-col w-full min-h-[600px] overflow-hidden'>
+            <div className='flex flex-col w-full min-h-[500px] overflow-hidden'>
                 <div className=''>
                     <UserDetails data={selectedRecording} isLoading={isLoading} />
 
                 </div>
-                <PlayRecording
-                    events={events as any}
-                    onShowNext={handleShowNextVideo}
-                    enableShowNextRecording={true}
-                    isLoading={isLoading}
-                    setIsCurrentRecordingPlaying={setIsCurrentRecordingPlaying}
-                />
+                <div className='flex justify-center'>
+                    <PlayRecording
+                        events={events as any}
+                        onShowNext={handleShowNextVideo}
+                        enableShowNextRecording={true}
+                        isLoading={isLoading}
+                        setIsCurrentRecordingPlaying={setIsCurrentRecordingPlaying}
+                    />
+                </div>
             </div>
 
 

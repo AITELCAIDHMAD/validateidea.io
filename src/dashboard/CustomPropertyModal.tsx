@@ -24,8 +24,7 @@ export default function CustomPropertyModal({ onClose }: CustomPropertyModalProp
                             How to Add Custom Properties
                         </h3>
                         <p className="text-gray-700 dark:text-gray-300 text-[14px] mb-[12px]">
-                            use global variable <code className="text-blue-600 dark:text-blue-400 font-mono"> <span className='text-red-500'>bugRecorder</span></code> to add custom properties to your website.
-                            <span className='text-red-500 dark:text-red-500 text-[12px]'> (camelCase with capital “R”)</span>
+                            use global variable <code className="text-blue-600 dark:text-blue-400 font-mono"> <span className='text-red-500'>vi</span></code> to add custom properties to your website.
                         </p>
 
                         <div className="space-y-[12px]">
@@ -34,7 +33,7 @@ export default function CustomPropertyModal({ onClose }: CustomPropertyModalProp
                                     Method 1: Add Property
                                 </p>
                                 <code className="text-[14px] text-green-700 dark:text-green-300 font-mono">
-                                    bugRecorder.add("key", "value")
+                                    vi.add(&quot;key&quot;, &quot;value&quot;)
                                 </code>
                             </div>
 
@@ -43,7 +42,7 @@ export default function CustomPropertyModal({ onClose }: CustomPropertyModalProp
                                     Method 2: Set Property
                                 </p>
                                 <code className="text-[14px] text-green-700 dark:text-green-300 font-mono">
-                                    bugRecorder.set("key", "value")
+                                    vi.set(&quot;key&quot;, &quot;value&quot;)
                                 </code>
                             </div>
                         </div>
@@ -57,7 +56,7 @@ export default function CustomPropertyModal({ onClose }: CustomPropertyModalProp
 
                         <div className="mt-[12px]">
                             <p className="text-[12px] text-gray-600 dark:text-gray-400">
-                                Example: <code className="text-blue-600 dark:text-blue-400 font-mono">bugRecorder.add("user_role", "admin")</code>
+                                Example: <code className="text-blue-600 dark:text-blue-400 font-mono">vi.add(&quot;user_role&quot;, &quot;admin&quot;)</code>
                             </p>
                         </div>
                     </div>

@@ -2,14 +2,14 @@ import { PlusOutlined } from "@ant-design/icons";
 import { Button } from "antd";
 import { isDemo } from "../../config/config-front-end";
 
-export default function AddButton({ text, onClick, loading, id, icon, disabled }: { text: string, onClick: () => void, loading?: boolean, id?: string, icon?: React.ReactNode, disabled?: boolean }) {
+export default function AddButton({ text, onClick, loading, id, icon, disabled, tooltip }: { text: string, onClick: () => void, loading?: boolean, id?: string, icon?: React.ReactNode, disabled?: boolean, tooltip?: string }) {
   return (
     <Button
 
       variant="solid"
       color="blue"
       data-tooltip-id="global"
-      data-tooltip-content={text}
+      data-tooltip-content={tooltip || text}
       type="primary"
       icon={icon || <PlusOutlined />}
       onClick={onClick}

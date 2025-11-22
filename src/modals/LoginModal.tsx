@@ -43,6 +43,9 @@ export interface UserData {
   status?: string;
 
   userId?: string;
+
+  limit?: number;
+  hasReachedLimit?: boolean;
 }
 
 export default function LoginModal() {

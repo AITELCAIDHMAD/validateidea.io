@@ -201,7 +201,7 @@ export default function PlayRecording({ events, onShowNext, isLoading, enableSho
 
   return (
     <div className="w-full h-full rounded-[16px] ">
-      <div className="w-full h-full">
+      <div className="w-full h-full flex items-center justify-center">
         <div className="relative rounded-[16px] h-full">
           {isLoading && (
             <div className="absolute inset-0 z-[200] bg-white dark:bg-main-dark2">

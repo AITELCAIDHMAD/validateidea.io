@@ -120,7 +120,7 @@ export default function GoalPageSettingModal({ onClose, record, onSave }: GoalPa
 
                   <h4 className="font-semibold mb-[8px]">1. Track Click Events</h4>
                   <p className="mb-[8px]">Add the <code className="bg-gray-100 dark:bg-main-dark px-[4px] py-[2px] rounded">track-click=&quot;goal-name&quot;</code> attribute to any clickable element:</p>
-                  <pre className="bg-gray-100 dark:bg-main-dark p-[16px] rounded-[8px] font-mono mb-[16px]">
+                  <pre className="bg-gray-100 dark:bg-main-dark p-[16px] rounded-[8px] font-mono overflow-x-auto mb-[16px]">
                     <code className="text-blue-500">
                       &lt;button track-click=&quot;signup-click&quot;&gt;Sign Up Now&lt;/button&gt;
                       &lt;a track-click=&quot;learn-more&quot;&gt;Learn More&lt;/a&gt;
@@ -129,7 +129,7 @@ export default function GoalPageSettingModal({ onClose, record, onSave }: GoalPa
 
                   <h4 className="font-semibold mb-[8px]">2. Track Form Submissions</h4>
                   <p className="mb-[8px]">Add the <code className="bg-gray-100 dark:bg-main-dark px-[4px] py-[2px] rounded">track-form-submit=&quot;goal-name&quot;</code> attribute to your form:</p>
-                  <pre className="bg-gray-100 dark:bg-main-dark p-[16px] rounded-[8px] font-mono">
+                  <pre className="bg-gray-100 dark:bg-main-dark p-[16px] rounded-[8px] font-mono overflow-x-auto">
                     <code className="text-blue-500">
                       &lt;form track-form-submit=&quot;contact-form&quot;&gt;
                       &lt;input type=&quot;email&quot; name=&quot;email&quot; /&gt;

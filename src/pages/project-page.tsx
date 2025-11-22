@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import GenericTable from '../components/GenericTable';
 import { isDevelopment } from '../config/config-front-end';
+import { useAuth } from '../context/AuthContext';
 import { useGlobal } from '../context/globalContext';
 import { fetchServer2 } from '../fetchServer';
 import { Template } from '../modals/project-steps/SelectTemplateStep';
@@ -20,7 +21,7 @@ export default function ProjectPage() {
     const [shouldRefetch, setShouldRefetch] = useState<number>(0);
 
     const setTemplateData = useGlobal((state) => state.setTemplateData);
-
+    const { userData } = useAuth();
     const [data, setData] = useState<Template[]>([]);
 
 
@@ -174,13 +175,15 @@ export default function ProjectPage() {
 
                 <div className="flex justify-between items-center mb-8">
                     <div>
-                        <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2">Projects</h1>
-                        <p className="text-gray-600 dark:text-gray-400">Manage and organize your project ideas</p>
+
                     </div>
                     <AddButton
+                        disabled={userData?.hasReachedLimit || false}
+                        tooltip={userData?.hasReachedLimit ? 'You have reached the limit of projects. Please get a new plan to add more projects.' : undefined}
                         onClick={() => {
                             setCollapsed(true);
                             navigate('/project/create')
+
                         }}
                         text="New Project Idea"
                     />
