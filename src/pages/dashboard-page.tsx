@@ -11,7 +11,8 @@ export default function DashboardPage() {
     const [stats, setStats] = useState<any>({
         countProject: 0,
         countSubmission: 0,
-        countCustomDomain: 0
+        countCustomDomain: 0,
+        limitProject: 20,
     });
     const [chartData, setChartData] = useState<Array<{ period: string; count: number, domain: string }>>([]);
     const [loading, setLoading] = useState(true);
@@ -31,6 +32,7 @@ export default function DashboardPage() {
                         countProject: statsResponse.countProject || 0,
                         countSubmission: statsResponse.countSubmission || 0,
                         countCustomDomain: statsResponse.countCustomDomain || 0,
+                        limitProject: statsResponse.limitProject || 20,
                     });
                 }
 
@@ -77,9 +79,14 @@ export default function DashboardPage() {
                                 <Skeleton active paragraph={{ rows: 1 }} />
                             ) : (
                                 <Statistic
-                                    title={<span className={`text-sm font-medium ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>Total Projects</span>}
+                                    title={
+                                        <div className="flex items-center gap-2">
+                                            <FolderOutlined className="text-[#1677ff] text-lg" />
+                                            <span className={`text-sm font-medium ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>Total Projects</span>
+                                        </div>
+                                    }
                                     value={stats.countProject}
-                                    prefix={<FolderOutlined className="text-[#1677ff] text-xl" />}
+                                    suffix={<span className="text-sm text-gray-500">/{stats.limitProject}</span>}
                                     valueStyle={{ color: '#1677ff', fontSize: '28px', fontWeight: 'bold' }}
                                 />
                             )}
@@ -99,9 +106,14 @@ export default function DashboardPage() {
                                 <Skeleton active paragraph={{ rows: 1 }} />
                             ) : (
                                 <Statistic
-                                    title={<span className={`text-sm font-medium ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>Total Submissions</span>}
+                                    title={
+                                        <div className="flex items-center gap-2">
+                                            <ProjectOutlined className="text-[#52c41a] text-lg" />
+                                            <span className={`text-sm font-medium ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>Total Submissions</span>
+                                        </div>
+                                    }
                                     value={stats.countSubmission}
-                                    prefix={<ProjectOutlined className="text-[#52c41a] text-xl" />}
+                                    suffix={<span data-tooltip-id="global" data-tooltip-content="Unlimited" data-microtip-position="top" role="tooltip" data-microtip-delay="0" className="text-sm text-gray-500"> /∞</span>}
                                     valueStyle={{ color: '#52c41a', fontSize: '28px', fontWeight: 'bold' }}
                                 />
                             )}
@@ -121,9 +133,14 @@ export default function DashboardPage() {
                                 <Skeleton active paragraph={{ rows: 1 }} />
                             ) : (
                                 <Statistic
-                                    title={<span className={`text-sm font-medium ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>Total Domains</span>}
+                                    title={
+                                        <div className="flex items-center gap-2">
+                                            <GlobalOutlined className="text-[#fa8c16] text-lg" />
+                                            <span className={`text-sm font-medium ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>Total Domains</span>
+                                        </div>
+                                    }
                                     value={stats.countCustomDomain}
-                                    prefix={<GlobalOutlined className="text-[#fa8c16] text-xl" />}
+                                    suffix={<span data-tooltip-id="global" data-tooltip-content="Unlimited" data-microtip-position="top" role="tooltip" data-microtip-delay="0" className="text-sm text-gray-500"> /∞</span>}
                                     valueStyle={{ color: '#fa8c16', fontSize: '28px', fontWeight: 'bold' }}
                                 />
                             )}

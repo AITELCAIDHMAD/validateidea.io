@@ -158,7 +158,7 @@ export default function SelectTemplateStep({ templateData, onSelect }: SelectTem
 
     const filteredTemplates = templates.filter((template) => {
         const matchesSearch = template.name.toLowerCase().includes(searchText.toLowerCase());
-        const matchesTags = selectedTags.length === 0 || selectedTags.every(tag => template.tags.includes(tag));
+        const matchesTags = selectedTags.length === 0 || selectedTags.some(tag => template.tags.includes(tag));
         return matchesSearch && matchesTags;
     });
 
