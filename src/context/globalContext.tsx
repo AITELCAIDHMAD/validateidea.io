@@ -29,7 +29,28 @@ export type TimeName =
     | 'lastmonth'
     | 'lastyear';
 
+
+
+export type AIProvider = 'openai' | 'gemini' | 'anthropic' | 'builtin';
+
+export interface AIModel {
+    value: string;
+    label: string;
+}
+
 interface GlobalStore {
+
+
+    apiKey: string;
+    setApiKey: (apiKey: string) => void;
+
+
+    aiProvider: AIProvider;
+    setAiProvider: (aiProvider: AIProvider) => void;
+
+
+    selectedModel: AIModel;
+    setSelectedModel: (model: AIModel) => void;
 
 
     fetchAgainUserData: number;
@@ -202,6 +223,24 @@ export const useGlobal = create<GlobalStore>()(
                 set({ collapsed: collapsed });
             },
 
+
+            apiKey: localStorage.getItem('apiKey') || '',
+            setApiKey: (apiKey) => {
+                set({ apiKey: apiKey });
+                localStorage.setItem('apiKey', apiKey);
+            },
+
+            aiProvider: !isEmpty(localStorage.getItem('aiProvider')) ? localStorage.getItem('aiProvider') as AIProvider : 'builtin',
+            setAiProvider: (aiProvider) => {
+                set({ aiProvider: aiProvider });
+                localStorage.setItem('aiProvider', JSON.stringify(aiProvider));
+            },
+
+            selectedModel: !isEmpty(localStorage.getItem('selectedModel')) ? JSON.parse(localStorage.getItem('selectedModel') || '{}') : { value: 'default', label: 'Default Model (Limited)' },
+            setSelectedModel: (model) => {
+                set({ selectedModel: model });
+                localStorage.setItem('selectedModel', JSON.stringify(model));
+            },
 
             templateData: null,
             setTemplateData: (template) => {
