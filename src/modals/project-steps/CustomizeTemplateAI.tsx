@@ -1,6 +1,7 @@
 import { ReloadOutlined, SendOutlined } from '@ant-design/icons';
 import { Button, Card, Input, Spin } from 'antd';
 import { useState } from 'react';
+import { fetchServer2 } from '../../fetchServer';
 import { Template } from './SelectTemplateStep';
 
 const { TextArea } = Input;
@@ -33,20 +34,16 @@ export default function CustomizeTemplateAI({
         setError('');
 
         try {
-            // TODO: Replace with actual AI API call
-            // Example: const response = await fetch('/api/customize-template', {
-            //     method: 'POST',
-            //     headers: { 'Content-Type': 'application/json' },
-            //     body: JSON.stringify({ html: templateHtml, prompt })
-            // });
-            // const result = await response.json();
+            const response: any = await fetchServer2('/api/ai/generateLandingPage', {
+                prompt: `${prompt}, without any code block markers, and keep the same structure for this html landing page: ${templateData?.html}`
+            });
 
-            // Simulated delay for demo purposes
-            await new Promise(resolve => setTimeout(resolve, 2000));
+            if (response.error) {
+                setError('Failed to customize template. Please try again.');
+                return;
+            }
 
-            // For now, just return the original HTML
-            // Replace this with actual AI-customized HTML
-            const customizedHtml = templateData?.html || '';
+            const customizedHtml = response.html || templateData?.html || '';
 
             setPreviewHtml(customizedHtml);
 
@@ -96,6 +93,14 @@ export default function CustomizeTemplateAI({
 
                     <div className="flex gap-3">
                         <Button
+                            icon={<ReloadOutlined />}
+                            onClick={handleReset}
+                            disabled={isLoading}
+                            size="large"
+                        >
+                            Reset
+                        </Button>
+                        <Button
                             type="primary"
                             icon={<SendOutlined />}
                             onClick={handleCustomize}
@@ -105,14 +110,7 @@ export default function CustomizeTemplateAI({
                         >
                             {isLoading ? 'Customizing...' : 'Customize Template'}
                         </Button>
-                        <Button
-                            icon={<ReloadOutlined />}
-                            onClick={handleReset}
-                            disabled={isLoading}
-                            size="large"
-                        >
-                            Reset
-                        </Button>
+
                     </div>
                 </div>
             </Card>

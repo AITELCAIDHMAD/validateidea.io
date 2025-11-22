@@ -3,9 +3,10 @@ import { Button, Input, Spin, Tag } from 'antd';
 import { useEffect, useRef, useState } from 'react';
 import { z } from 'zod';
 import { FRONT_END_URL } from '../../config/config-front-end';
+import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import GenericModal from '../../ui-components/GenericModal';
-import IframeViewer from '../../ui-components/IframeViewer';
+import PreviewTemplateModal from '../PreviwTemplateModal';
 import { STATIC_TEMPLATES } from './staticTemplate';
 
 
@@ -27,6 +28,9 @@ export interface Template {
 
     createdAt?: string;
     updatedAt?: string;
+
+
+    isSubdomainAvailableMessage?: string;
 }
 
 const templateSchema = z.object({
@@ -44,6 +48,7 @@ const templateSchema = z.object({
     seoKeywords: z.string().max(200, 'SEO keywords must be less than 200 characters').optional(),
     favicon: z.string().optional(),
     formConfirmationMessage: z.string().max(1000, 'Form confirmation message must be less than 1000 characters').optional(),
+    isSubdomainAvailableMessage: z.string().min(1, 'Subdomain availability message is required'),
 });
 
 export type TemplateFormData = z.infer<typeof templateSchema>;
@@ -70,6 +75,8 @@ export default function SelectTemplateStep({ templateData, onSelect }: SelectTem
     const [previewTemplate, setPreviewTemplate] = useState<Template | null>(templateData || null);
     const [isPreviewOpen, setIsPreviewOpen] = useState(false);
 
+
+    const { userData } = useAuth();
     const allTags = ['Mobile App', 'SaaS', 'Agency', 'Portfolio', 'E-commerce', 'Business', 'Restaurant', 'Fitness', 'Real Estate', 'Education', 'Photography', 'Events', 'Travel', 'Modern', 'Minimalist', 'Creative', 'Professional'];
 
     const [templates, setTemplates] = useState<Template[]>([]);
@@ -166,6 +173,7 @@ export default function SelectTemplateStep({ templateData, onSelect }: SelectTem
         setSelectedTemplate(template.id);
 
         template.formConfirmationMessage = 'Thank you for your submission! you have been added to the waitlist.';
+        template.subdomain = template.subdomain + '-' + userData?.count?.toString();
         onSelect(template);
     };
 
@@ -232,14 +240,14 @@ export default function SelectTemplateStep({ templateData, onSelect }: SelectTem
                                 Filter by Category
                             </h3>
                         </div>
-                        <div className="flex flex-wrap gap-2.5">
+                        <div className="flex flex-wrap gap-2">
                             {allTags.map((tag) => (
                                 <Tag
                                     key={tag}
                                     onClick={() => handleTagClick(tag)}
-                                    className={`cursor-pointer transition-all duration-300 px-5 py-2 rounded-xl text-sm font-medium border-2 ${selectedTags.includes(tag)
-                                        ? 'bg-gradient-to-r from-blue-500 to-purple-500 text-white border-transparent shadow-lg shadow-blue-500/30 scale-105 hover:shadow-xl hover:shadow-purple-500/40'
-                                        : 'bg-white/80 text-gray-700 border-gray-200 hover:border-blue-400 hover:shadow-md hover:scale-105 dark:bg-gray-700/80 dark:text-gray-300 dark:border-gray-600 dark:hover:border-blue-500'
+                                    className={`cursor-pointer transition-all duration-300 px-3 py-1 rounded-lg text-xs font-medium border ${selectedTags.includes(tag)
+                                        ? 'bg-gradient-to-r from-blue-500 to-purple-500 text-white border-transparent shadow-md shadow-blue-500/20 hover:shadow-lg hover:shadow-purple-500/30'
+                                        : 'bg-white/80 text-gray-700 border-gray-200 hover:border-blue-400 hover:shadow-sm hover:scale-105 dark:bg-gray-700/80 dark:text-gray-300 dark:border-gray-600 dark:hover:border-blue-500'
                                         }`}
                                 >
                                     {tag}
@@ -263,11 +271,11 @@ export default function SelectTemplateStep({ templateData, onSelect }: SelectTem
                 </div>
 
                 {/* Templates Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
                     {filteredTemplates.map((template, index) => (
                         <div
                             key={template.id}
-                            className={`group cursor-pointer rounded-3xl overflow-hidden transition-all duration-500 transform hover:scale-[1.02] hover:-translate-y-1 ${selectedTemplate === template.id
+                            className={`group rounded-xl cursor-pointer overflow-hidden transition-all duration-500 transform hover:scale-[1.02] hover:-translate-y-1 ${selectedTemplate === template.id
                                 ? 'ring-4 ring-blue-500 shadow-2xl shadow-blue-500/40 dark:ring-blue-400 dark:shadow-blue-400/30'
                                 : 'ring-1 ring-gray-200/50 hover:ring-blue-400/50 hover:shadow-2xl dark:ring-gray-700/50 dark:hover:ring-blue-500/50'
                                 } bg-white dark:bg-gray-800 backdrop-blur-sm`}
@@ -315,7 +323,7 @@ export default function SelectTemplateStep({ templateData, onSelect }: SelectTem
                                 {/* Template Preview */}
                                 <div className="overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-900 dark:to-gray-950 relative">
                                     <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5 pointer-events-none"></div>
-                                    <IframeViewer html={template.html} viewport="mobile" maxHight={400} />
+                                    <img src={`${FRONT_END_URL}/templates/${template.id}/screenshot.png`} className="w-full h-[600px] " />
                                 </div>
                             </div>
 
@@ -402,7 +410,7 @@ export default function SelectTemplateStep({ templateData, onSelect }: SelectTem
             >
                 {previewTemplate && (
                     <div className="w-full rounded-2xl overflow-hidden shadow-2xl ring-1 ring-gray-200 dark:ring-gray-700">
-                        <IframeViewer html={previewTemplate.html} viewport="desktop" />
+                        <PreviewTemplateModal onClose={() => setIsPreviewOpen(false)} template={previewTemplate} />
                     </div>
                 )}
             </GenericModal>}

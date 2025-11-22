@@ -1,10 +1,11 @@
 import { UploadOutlined } from '@ant-design/icons';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Collapse, Input, Upload } from 'antd';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { useTheme } from '../../context/ThemeContext';
+import { fetchServer2 } from '../../fetchServer';
 import { Template } from './SelectTemplateStep';
 
 const projectDetailsSchema = z.object({
@@ -32,6 +33,9 @@ interface ProjectDetailsStepProps {
 export default function ProjectDetailsStep({ onDataChange, projectData }: ProjectDetailsStepProps) {
     const { darkMode } = useTheme();
     const isInitialMount = useRef(true);
+    const [subdomainError, setSubdomainError] = useState<string | null>(null);
+    const [isCheckingSubdomain, setIsCheckingSubdomain] = useState(false);
+    const subdomainCheckTimeout = useRef<NodeJS.Timeout | null>(null);
 
     const {
         control,
@@ -52,6 +56,66 @@ export default function ProjectDetailsStep({ onDataChange, projectData }: Projec
         mode: 'onChange',
     });
 
+    const checkSubdomainExists = async (subdomain: string) => {
+        if (!subdomain || subdomain === projectData?.subdomain) {
+            setSubdomainError(null);
+            return;
+        }
+
+        setIsCheckingSubdomain(true);
+
+        onDataChange({
+            isSubdomainAvailableMessage: undefined,
+        });
+
+        try {
+            const response: any = await fetchServer2('/api/validateideaProject/checkProjectSubDomainExists', {
+                subdomain: subdomain,
+            });
+
+            if (response.error) {
+                setSubdomainError('Failed to check subdomain availability. Please try again.');
+                return;
+            }
+
+            if (response.exists) {
+                setSubdomainError('This subdomain is already taken. Please choose another one.');
+                onDataChange({
+                    isSubdomainAvailableMessage: undefined,
+                });
+            } else {
+                setSubdomainError(null);
+                onDataChange({
+                    isSubdomainAvailableMessage: "✓ Subdomain is available",
+                });
+            }
+        } catch (error) {
+            console.error('Error checking subdomain:', error);
+            setSubdomainError('Failed to check subdomain availability. Please try again.');
+        } finally {
+            setIsCheckingSubdomain(false);
+        }
+    };
+
+    // Watch subdomain changes and debounce the check
+    const subdomain = watch('subdomain');
+    useEffect(() => {
+        if (subdomainCheckTimeout.current) {
+            clearTimeout(subdomainCheckTimeout.current);
+        }
+
+        if (subdomain) {
+            subdomainCheckTimeout.current = setTimeout(() => {
+                checkSubdomainExists(subdomain);
+            }, 500);
+        }
+
+        return () => {
+            if (subdomainCheckTimeout.current) {
+                clearTimeout(subdomainCheckTimeout.current);
+            }
+        };
+    }, [subdomain]);
 
     // Watch form changes and notify parent
     const formData = watch();
@@ -101,13 +165,20 @@ export default function ProjectDetailsStep({ onDataChange, projectData }: Projec
                                                 placeholder="your-subdomain"
                                                 size="large"
                                                 addonAfter=".validateidea.io"
-                                                status={errors.subdomain ? 'error' : ''}
+                                                status={errors.subdomain || subdomainError ? 'error' : ''}
                                                 className={darkMode ? '[&_.ant-input]:bg-gray-700 [&_.ant-input]:text-gray-100 [&_.ant-input]:border-gray-600 [&_.ant-input-group-addon]:bg-gray-700 [&_.ant-input-group-addon]:text-gray-100 [&_.ant-input-group-addon]:border-gray-600' : ''}
+                                                suffix={isCheckingSubdomain ? <span className="text-xs text-gray-400">Checking...</span> : null}
                                             />
                                         )}
                                     />
                                     {errors.subdomain && (
                                         <p className="text-red-500 text-sm mt-1">{errors.subdomain.message}</p>
+                                    )}
+                                    {subdomainError && !errors.subdomain && (
+                                        <p className="text-red-500 text-sm mt-1">{subdomainError}</p>
+                                    )}
+                                    {!errors.subdomain && !subdomainError && !isCheckingSubdomain && subdomain && subdomain !== projectData?.subdomain && (
+                                        <p className="text-green-500 text-sm mt-1">✓ Subdomain is available</p>
                                     )}
                                     <p className={`text-xs mt-1 ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>
                                         Your project will be available at: https://{watch('subdomain') || 'your-subdomain'}.validateidea.io

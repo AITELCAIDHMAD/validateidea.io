@@ -3,9 +3,9 @@ import { useEffect, useRef, useState } from "react";
 
 type ViewportType = 'mobile' | 'tablet' | 'desktop';
 
-export default function IframeViewer({ html, viewport, maxHight }: { html: string, viewport: ViewportType, maxHight?: number }) {
-    const iframeRef = useRef(null);
-    const [height, setHeight] = useState(maxHight ? `${maxHight}px` : "100px");
+export default function IframeViewer({ html, viewport, maxHeight }: { html: string, viewport: ViewportType, maxHeight?: number }) {
+    const iframeRef = useRef<HTMLIFrameElement>(null);
+    const [height, setHeight] = useState(maxHeight ? `${maxHeight}px` : "100px");
 
     // Get viewport width based on device type
     const getViewportWidth = () => {
@@ -22,13 +22,12 @@ export default function IframeViewer({ html, viewport, maxHight }: { html: strin
     };
 
     useEffect(() => {
-        const iframe: any = iframeRef.current;
+        const iframe = iframeRef.current;
         if (!iframe) return;
 
         const updateHeight = () => {
-
-            if (maxHight) {
-                setHeight(`${maxHight}px`);
+            if (maxHeight) {
+                setHeight(`${maxHeight}px`);
                 return;
             }
             try {
@@ -57,16 +56,10 @@ export default function IframeViewer({ html, viewport, maxHight }: { html: strin
             }
         };
 
-        // write HTML and recalc height
-        const doc = iframe.contentDocument;
-        doc.open();
-        doc.write(html);
-        doc.close();
-
         // Mute all audio and video elements in the iframe
         const muteMedia = () => {
             try {
-                const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                const iframeDoc = iframe.contentDocument || iframe.contentWindow?.document;
                 if (iframeDoc) {
                     // Mute all video elements
                     const videos = iframeDoc.querySelectorAll('video');
@@ -87,20 +80,48 @@ export default function IframeViewer({ html, viewport, maxHight }: { html: strin
             }
         };
 
-        // update height after content loads
-        iframe.onload = () => {
-            updateHeight();
-            muteMedia();
+        // Write HTML to iframe
+        const writeContent = () => {
+            try {
+                const doc = iframe.contentDocument || iframe.contentWindow?.document;
+                if (!doc) {
+                    console.warn('Could not access iframe contentDocument');
+                    return;
+                }
+
+                // Write the HTML content
+                doc.open();
+                doc.write(html);
+                doc.close();
+
+                // Update height and mute media after content loads
+                const handleLoad = () => {
+                    updateHeight();
+                    muteMedia();
+                };
+
+                // Use both onload and a timeout as fallback
+                iframe.onload = handleLoad;
+
+                // Fallback to update height after a short delay
+                setTimeout(() => {
+                    updateHeight();
+                    muteMedia();
+                }, 100);
+            } catch (err) {
+                console.error("Error writing to iframe:", err);
+            }
         };
+
+        // Small delay to ensure iframe is ready
         setTimeout(() => {
-            updateHeight();
-            muteMedia();
-        }, 100); // fallback in case onload misses
+            writeContent();
+        }, 0);
 
         // optional: recalc if window resizes
         window.addEventListener("resize", updateHeight);
         return () => window.removeEventListener("resize", updateHeight);
-    }, [html, viewport]); // Added viewport dependency to re-render when it changes
+    }, [html, viewport, maxHeight]); // Added maxHeight to dependencies
 
     return (
         <div id="iframe-viewer-container" data-viewport={viewport} style={{ width: getViewportWidth(), height: height, margin: "0 auto" }}>
