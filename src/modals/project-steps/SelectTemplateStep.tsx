@@ -174,6 +174,7 @@ export default function SelectTemplateStep({ templateData, onSelect }: SelectTem
 
         template.formConfirmationMessage = 'Thank you for your submission! you have been added to the waitlist.';
         template.subdomain = template.subdomain + '-' + userData?.count?.toString();
+        template.isSubdomainAvailableMessage = '✓ Subdomain is available';
         onSelect(template);
     };
 

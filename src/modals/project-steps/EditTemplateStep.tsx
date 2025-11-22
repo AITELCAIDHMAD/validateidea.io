@@ -1,5 +1,6 @@
 import { Tabs } from 'antd';
 import { useState } from 'react';
+import CustomizeTemplateAI from './CustomizeTemplateAI';
 import { Template } from './SelectTemplateStep';
 import CodeEditorTab from './tabs/CodeEditorTab';
 import EditorTab from './tabs/EditorTab';
@@ -23,7 +24,7 @@ export default function EditTemplateStep2({ templateData }: EditTemplateStepProp
                 className="edit-template-tabs"
                 centered
             >
-                <TabPane tab="Drag and Drop Editor" key="ui-editor">
+                <TabPane tab="UI Editor" key="ui-editor">
                     <EditorTab templateData={templateData} />
                 </TabPane>
                 <TabPane tab="Code Editor" key="code-editor">
@@ -31,6 +32,11 @@ export default function EditTemplateStep2({ templateData }: EditTemplateStepProp
                         <CodeEditorTab templateData={templateData} onDataChange={(data) => {
                             console.log(data);
                         }} />
+                    </div>
+                </TabPane>
+                <TabPane tab="AI Editor" key="ai-editor">
+                    <div style={{ padding: '20px' }}>
+                        <CustomizeTemplateAI templateData={templateData} />
                     </div>
                 </TabPane>
                 <TabPane tab="Preview" key="preview">
