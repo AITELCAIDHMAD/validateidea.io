@@ -1,7 +1,7 @@
 import { ReloadOutlined, SendOutlined } from '@ant-design/icons';
 import { Button, Card, Input, Select, Spin } from 'antd';
 import { useState } from 'react';
-import { AIModel, AIProvider, useGlobal } from '../../context/globalContext';
+import { AIModel, AIProvider } from '../../context/globalContext';
 import { fetchServer2 } from '../../fetchServer';
 import { Template } from './SelectTemplateStep';
 
@@ -34,16 +34,16 @@ const AI_MODELS = {
     ],
 
     anthropic: [
-        { value: 'claude-4.5-sonnet', label: 'Claude 4.5 Sonnet' },
-        { value: 'claude-4.5-haiku', label: 'Claude 4.5 Haiku' },
-        { value: 'claude-4.5-opus', label: 'Claude 4.5 Opus' },
+        { value: 'claude-sonnet-4-5', label: 'Claude 4.5 Sonnet' },
+        { value: 'claude-haiku-4-5', label: 'Claude 4.5 Haiku' },
+        { value: 'claude-opus-4-1', label: 'Claude 4.5 Opus' },
 
-        { value: 'claude-3.7-sonnet', label: 'Claude 3.7 Sonnet' },
-        { value: 'claude-3.7-haiku', label: 'Claude 3.7 Haiku' },
-        { value: 'claude-3-opus', label: 'Claude 3 Opus' },
+        { value: 'claude-sonnet-3-7', label: 'Claude 3.7 Sonnet' },
+        { value: 'claude-haiku-3-7', label: 'Claude 3.7 Haiku' },
+        { value: 'claude-opus-3-7', label: 'Claude 3 Opus' },
 
         // Coding-specialized
-        { value: 'claude-3.7-sonnet-coder', label: 'Claude 3.7 Sonnet Coder' },
+        { value: 'claude-sonnet-3-7-coder', label: 'Claude 3.7 Sonnet Coder' },
     ],
 
     builtin: [
@@ -76,18 +76,52 @@ export default function CustomizeTemplateAI({
     const [previewHtml, setPreviewHtml] = useState(templateData?.html || '');
     const [error, setError] = useState('');
 
-    const aiProvider = useGlobal((state) => state.aiProvider);
-    const setAiProvider = useGlobal((state) => state.setAiProvider);
-    const selectedModel = useGlobal((state) => state.selectedModel);
-    const setSelectedModel = useGlobal((state) => state.setSelectedModel);
+    // Load saved provider from localStorage or default to 'builtin'
+    const [aiProvider, setAiProvider] = useState<AIProvider>(() => {
+        const saved = localStorage.getItem('ai_provider');
+        return (saved as AIProvider) || 'builtin';
+    });
 
-    const apiKey = useGlobal((state) => state.apiKey);
-    const setApiKey = useGlobal((state) => state.setApiKey);
+    // Load saved model from localStorage or default to first model of provider
+    const [selectedModel, setSelectedModel] = useState<AIModel>(() => {
+        const savedProvider = localStorage.getItem('ai_provider') as AIProvider || 'builtin';
+        const savedModel = localStorage.getItem('ai_model');
+
+        if (savedModel) {
+            const model = AI_MODELS[savedProvider].find(m => m.value === savedModel);
+            if (model) return model as AIModel;
+        }
+
+        return AI_MODELS[savedProvider][0] as AIModel;
+    });
+
+    const [apiKeys, setApiKeys] = useState<Record<AIProvider, string>>({
+        openai: localStorage.getItem('apiKey_openai') || '',
+        gemini: localStorage.getItem('apiKey_gemini') || '',
+        anthropic: localStorage.getItem('apiKey_anthropic') || '',
+        builtin: '',
+    });
+
+    const currentApiKey = apiKeys[aiProvider];
+
+    const handleApiKeyChange = (value: string) => {
+        const newApiKeys = { ...apiKeys, [aiProvider]: value };
+        setApiKeys(newApiKeys);
+        localStorage.setItem(`apiKey_${aiProvider}`, value);
+    };
 
     const handleProviderChange = (value: AIProvider) => {
         setAiProvider(value);
-        setSelectedModel(AI_MODELS[value][0] as AIModel);
-        setApiKey('');
+        localStorage.setItem('ai_provider', value);
+
+        const firstModel = AI_MODELS[value][0] as AIModel;
+        setSelectedModel(firstModel);
+        localStorage.setItem('ai_model', firstModel.value);
+    };
+
+    const handleModelChange = (value: AIModel) => {
+        setSelectedModel(value);
+        localStorage.setItem('ai_model', value.value);
     };
 
     const handleCustomize = async () => {
@@ -96,7 +130,7 @@ export default function CustomizeTemplateAI({
             return;
         }
 
-        if (aiProvider !== 'builtin' && !apiKey.trim()) {
+        if (aiProvider !== 'builtin' && !currentApiKey.trim()) {
             setError('Please provide an API key for the selected provider');
             return;
         }
@@ -108,8 +142,8 @@ export default function CustomizeTemplateAI({
             const response: any = await fetchServer2('/api/ai/generateLandingPage', {
                 prompt: `${prompt}, without any code block markers, and keep the same structure for this html landing page: ${templateData?.html}`,
                 provider: aiProvider,
-                model: selectedModel,
-                apiKey: aiProvider !== 'builtin' ? apiKey : undefined,
+                model: selectedModel.value,
+                apiKey: aiProvider !== 'builtin' ? currentApiKey : undefined,
             });
 
             if (response.error) {
@@ -203,8 +237,11 @@ export default function CustomizeTemplateAI({
                                     Model
                                 </label>
                                 <Select
-                                    value={selectedModel}
-                                    onChange={setSelectedModel}
+                                    value={selectedModel.value}
+                                    onChange={(value) => {
+                                        const model = AI_MODELS[aiProvider].find(m => m.value === value);
+                                        if (model) handleModelChange(model as AIModel);
+                                    }}
                                     disabled={isLoading}
                                     className="w-full"
                                     size="large"
@@ -220,8 +257,8 @@ export default function CustomizeTemplateAI({
                                     API Key
                                 </label>
                                 <Input.Password
-                                    value={apiKey}
-                                    onChange={(e) => setApiKey(e.target.value)}
+                                    value={currentApiKey}
+                                    onChange={(e) => handleApiKeyChange(e.target.value)}
                                     placeholder={`Enter your ${aiProvider.toUpperCase()} API key`}
                                     disabled={isLoading}
                                     size="large"

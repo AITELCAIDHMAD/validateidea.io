@@ -321,10 +321,7 @@ function AppLayout() {
         overflow: 'auto',
       }}>
         <Content>
-          <div className={` min-h-[360px] rounded-xl ${darkMode
-            ? 'bg-[#111111] shadow-[0_4px_12px_rgba(0,0,0,0.5)] border border-[#1f1f1f]'
-            : 'bg-white shadow-[0_1px_3px_rgba(0,0,0,0.1)]'
-            }`}>
+          <div className="min-h-[360px] rounded-xl bg-gradient-to-br from-slate-50 via-blue-50/30 to-purple-50/30 dark:from-gray-950 dark:via-blue-950/20 dark:to-purple-950/20">
             <Suspense fallback={<div className={darkMode ? 'text-[#e0e0e0]' : 'text-black'}>Loading...</div>}>
               <Routes>
                 <Route path="/" element={<Navigate to="/dashboard" replace />} />

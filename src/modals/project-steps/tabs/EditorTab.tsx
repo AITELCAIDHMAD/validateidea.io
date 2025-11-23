@@ -9,7 +9,6 @@ import gjsTooltip from 'grapesjs-tooltip';
 import gjsTyped from 'grapesjs-typed';
 import 'grapesjs/dist/css/grapes.min.css';
 import { useEffect, useRef } from 'react';
-import CustomizeTemplateAI from '../CustomizeTemplateAI';
 import { Template } from '../SelectTemplateStep';
 
 import gjsTailwind from 'grapesjs-tailwind';
@@ -326,10 +325,6 @@ export default function EditorTab({ templateData }: { templateData: Template | n
                     </div>
                 </div>
             </div>
-
-            <CustomizeTemplateAI templateData={templateData || null} showPreview={false} />
-
-
         </>
     );
 }

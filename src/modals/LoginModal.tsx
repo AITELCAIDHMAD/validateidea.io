@@ -148,13 +148,13 @@ export default function LoginModal() {
 
             <div className="relative z-10 flex justify-center mb-[20px]">
               <div className="w-[72px] h-[72px] bg-white dark:bg-gray-800 rounded-2xl flex items-center justify-center shadow-xl transform hover:scale-105 transition-transform duration-300">
-                <svg className="w-[36px] h-[36px] text-blue-500 dark:text-blue-400" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                <svg className="w-[36px] h-[36px] text-green-500 dark:text-green-400" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
                 </svg>
               </div>
             </div>
             <h2 className="relative z-10 text-[32px] font-bold text-white mb-[12px] tracking-tight">Welcome to Validate Idea.io</h2>
-            <p className="relative z-10 text-blue-50 text-[16px] font-medium">Sign in to continue to your account</p>
+            <p className="relative z-10 text-blue-50 text-[16px] font-medium">Sign in or sign up to continue</p>
           </div>
 
           {/* Body Section */}
@@ -203,12 +203,12 @@ export default function LoginModal() {
             )}
 
             {/* Footer Text */}
-            <div className="mt-[28px] pt-[28px] border-t border-gray-100 dark:border-gray-700/50 text-center">
-              <p className="text-[13px] text-gray-500 dark:text-gray-400 leading-relaxed">
+            <div className="mt-[20px] pt-[20px] border-t border-gray-100 dark:border-gray-700/50 text-center">
+              <p className="text-[11px] text-gray-500 dark:text-gray-400 leading-relaxed">
                 By continuing, you agree to our{' '}
-                <span className="text-blue-600 dark:text-blue-400 hover:underline cursor-pointer font-medium">Terms of Service</span>
+                <span onClick={() => window.open('https://validateidea.io/legal/terms.html', '_blank')} className="text-blue-600 dark:text-blue-400 hover:underline cursor-pointer font-medium">Terms of Service</span>
                 {' '}and{' '}
-                <span className="text-blue-600 dark:text-blue-400 hover:underline cursor-pointer font-medium">Privacy Policy</span>
+                <span onClick={() => window.open('https://validateidea.io/legal/privacy.html', '_blank')} className="text-blue-600 dark:text-blue-400 hover:underline cursor-pointer font-medium">Privacy Policy</span>
               </p>
             </div>
           </div>
