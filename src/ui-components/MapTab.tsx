@@ -1,10 +1,11 @@
 import type { TabsProps } from 'antd';
 import { Tabs } from 'antd';
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { GenericData } from '../pages/analytic-page/AnalyticPage';
 import RenderSVG from './Button/RenderSVG';
-import GlobeGlMap from './GlobeGl';
-import MapLibreMap from './maplibre';
+
+const GlobeGlMap = lazy(() => import('./GlobeGl'));
+const MapLibreMap = lazy(() => import('./maplibre'));
 
 export interface VisitorType {
   country: string;
@@ -39,7 +40,13 @@ const MapTab: React.FC<{ visitors: VisitorType[], referers: GenericData[] }> = (
           <span className="ml-[8px] font-medium text-[12px]">2D Map</span>
         </span>
       ),
-      children: <div className="w-full"><MapLibreMap visitors={visitors} referers={referers} /></div>,
+      children: (
+        <div className="w-full">
+          <Suspense fallback={<div className="flex items-center justify-center h-[400px]">Loading map...</div>}>
+            <MapLibreMap visitors={visitors} referers={referers} />
+          </Suspense>
+        </div>
+      ),
     },
     {
       key: '3d',
@@ -52,7 +59,13 @@ const MapTab: React.FC<{ visitors: VisitorType[], referers: GenericData[] }> = (
           <span className="ml-[8px] font-medium text-[12px]">3D Globe</span>
         </span>
       ),
-      children: <div className="w-full"><GlobeGlMap visitors={visitors} referers={referers} /></div>,
+      children: (
+        <div className="w-full">
+          <Suspense fallback={<div className="flex items-center justify-center h-[400px]">Loading globe...</div>}>
+            <GlobeGlMap visitors={visitors} referers={referers} />
+          </Suspense>
+        </div>
+      ),
     },
 
   ], [activeTab, visitors, referers]);
