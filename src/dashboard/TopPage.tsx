@@ -297,7 +297,7 @@ export default function TopPage() {
   }, [selectedFilters, selectedDomain, topPageDeep, topEntryDeep, topExitDeep, topMiddleDeep]);
 
   return (
-    <div className="bg-white dark:bg-gray-800 p-1 rounded-[8px] shadow-md dark:shadow-gray-900/50 h-full border border-gray-200 dark:border-gray-700">
+    <div className="bg-white dark:bg-main-dark2 p-1 rounded-[8px] shadow-md h-full">
       <div className="flex flex-col sm:flex-row sm:justify-end p-[12px] sm:p-[15px] mb-[12px] sm:mb-[15px] space-y-[8px] sm:space-y-0 sm:space-x-[10px]">
 
         {/* Tabs - responsive design */}
