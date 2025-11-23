@@ -15,9 +15,9 @@ interface FetchOptions extends RequestInit {
 }
 const MAX_RETRIES = 10;
 
-const NON_AUTH_PATHS = ["/api/user", "/api/domain/list"];
+const NON_AUTH_PATHS = ["/api/validateideaUser/gmail2", "/api/domain/list"];
 
-const READ_ONLY_PATHS = ["/api/health/history", "/api/funnel/one", "/list", "/get", "/templates", "/all", "/ai/analytic", "/s3", "/logs", "/getKeys", "/api/user/login", "/api/metrics", "/api/metric", "/api/analytic2/", "/api/note/list", "/api/proxy/", "/api/user/", "/api/note/recording"];
+const READ_ONLY_PATHS = ["/api/health/history", "/api/funnel/one", "/list", "/get", "/templates", "/all", "/ai/analytic", "/s3", "/logs", "/getKeys", "/api/validateideaUser/login", "/api/metrics", "/api/metric", "/api/analytic2/", "/api/note/list", "/api/proxy/", "/api/validateideaUser/", "/api/note/recording"];
 
 export async function fetchServer2(path: string, body: any = {}): Promise<ErrorResponse | any> {
 
@@ -29,7 +29,7 @@ export async function fetchServer2(path: string, body: any = {}): Promise<ErrorR
 
     // check if logged in and if not, return error
     const userData = JSON.parse(localStorage.getItem('userData') || '{}') as UserData;
-    if (path !== '/api/user/gmail2' && !userData.userEmail) {
+    if (path !== '/api/validateideaUser/gmail2' && !userData.userEmail) {
         return { error: 'You are not logged in. Please login to continue' };
     }
 

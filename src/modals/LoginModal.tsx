@@ -86,7 +86,7 @@ export default function LoginModal() {
 
     setIsLoadingGmail(true)
     setHasError(null)
-    const response = await fetchServer2('/api/user/gmail2', {
+    const response = await fetchServer2('/api/validateideaUser/gmail2', {
       ...userData,
       from: "validateidea.io",
       timezone: timezone,

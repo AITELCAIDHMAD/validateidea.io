@@ -36,7 +36,7 @@ export const StartupProvider: React.FC<StartupProviderProps> = ({ children }) =>
             // don't check if the URL is /private/reset-password or /status/:handle
             if (window.location.pathname.includes('/private/') || window.location.pathname.startsWith('/status/')) return;
 
-            const user = await fetchServer2('/api/user/get2', {
+            const user = await fetchServer2('/api/validateideaUser/get2', {
                 userId: userData?.userId,
                 userEmail: userData?.userEmail,
             });

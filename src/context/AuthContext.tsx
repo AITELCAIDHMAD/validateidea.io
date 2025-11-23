@@ -46,7 +46,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const login = async (email: string, password: string) => {
     // Make API call to login endpoint
-    const response: any = await fetchServer2('/api/user/login', {
+    const response: any = await fetchServer2('/api/validateideaUser/login', {
       email, password
     });
 
