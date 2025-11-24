@@ -164,7 +164,7 @@ export default function FunnelPage() {
     <div className="flex flex-col h-full w-full">
       <div className="flex justify-between items-center mb-[16px] px-[16px] pt-[16px]">
         <Title level={4} className="dark:text-white m-0"></Title>
-        <div>
+        <div className="hidden md:block">
           <AddButton text="Add new Funnel" onClick={() => handleCreate()} />
         </div>
       </div>

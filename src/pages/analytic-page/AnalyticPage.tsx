@@ -11,6 +11,7 @@ import TopPage from '../../dashboard/TopPage'
 import TopSource from '../../dashboard/TopSource'
 import { fetchServer2 } from '../../fetchServer'
 import { countryFlags } from '../../helper/flags-front-end'
+import { useDeviceDetection } from '../../hooks/useDeviceDetection'
 import MapTab, { VisitorType } from '../../ui-components/MapTab'
 import SelectedFilter from '../../ui-components/selectedFilter'
 import TopHeader from '../../ui-components/topHeader'
@@ -37,6 +38,8 @@ export default function AnalyticPage() {
 
   const [visitors, setVisitors] = useState<VisitorType[]>([]);
   const [referers, setReferers] = useState<GenericData[]>([]);
+
+  const { isDesktop } = useDeviceDetection();
 
   const fetchMapData = useCallback(async () => {
     if (!selectedDomain) return;
@@ -106,9 +109,9 @@ export default function AnalyticPage() {
           <KPIs />
         </div>
 
-        <div className='w-full mb-[10px]'>
+        {isDesktop && <div className='w-full mb-[10px] '>
           <MapTab visitors={visitors} referers={referers} />
-        </div>
+        </div>}
 
 
 

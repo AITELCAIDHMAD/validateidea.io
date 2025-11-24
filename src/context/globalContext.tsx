@@ -8,12 +8,23 @@ import { Template } from '../modals/project-steps/SelectTemplateStep';
 import { Filter, Visitor } from './models';
 
 
+export interface CustomDomain {
+    domain: string;
+    projectId: string;
+    recordType: string;
+    recordValue: string;
+    isSubdomain: boolean;
+    _id?: string;
+    createdAt?: string;
+    updatedAt?: string;
+}
 
 
 export interface Domain {
     _id?: string;
     domain: string;
     subdomain: string;
+    customDomains?: CustomDomain[];
 }
 
 export type TimeName =

@@ -8,11 +8,13 @@ import { isDevelopment } from '../config/config-front-end';
 import { useAuth } from '../context/AuthContext';
 import { useGlobal } from '../context/globalContext';
 import { fetchServer2 } from '../fetchServer';
+import { useDeviceDetection } from '../hooks/useDeviceDetection';
 import { Template } from '../modals/project-steps/SelectTemplateStep';
 import { showSuccess } from '../notification/notification';
 import AddButton from '../ui-components/Button/AddButton';
 import RenderTimeAgo from '../ui-components/Button/RenderTimeAgo';
 import { showConfirmation } from '../ui-components/confirmation';
+import GenericListView from '../ui-components/generic-list-view';
 
 
 export default function ProjectPage() {
@@ -23,6 +25,8 @@ export default function ProjectPage() {
     const setTemplateData = useGlobal((state) => state.setTemplateData);
     const { userData } = useAuth();
     const [data, setData] = useState<Template[]>([]);
+    const { isDesktop } = useDeviceDetection();
+    const [isLoading, setIsLoading] = useState(false);
 
 
 
@@ -134,9 +138,11 @@ export default function ProjectPage() {
     }) => {
         console.log(params);
 
-
+        setIsLoading(true);
 
         const response: any = await fetchServer2('/api/validateideaProject/listProjects');
+
+        setIsLoading(false);
 
         if (response.error) {
             return {
@@ -169,6 +175,24 @@ export default function ProjectPage() {
     }, []);
 
 
+    const renderItem = (item: Template, index: number) => {
+        return (
+            <div className="w-full dark:border-gray-700 p-[12px]">
+                <ul className="w-full m-0 p-0 mb-[8px]">
+                    {columns.map((column: any, index: number) => (
+                        <li key={index} className="w-full mb-[8px] flex justify-between">
+                            <span className="text-[14px] text-gray-700 dark:text-gray-200 font-bold">{column.title}: </span>
+                            <span className="text-[14px] text-gray-900 dark:text-gray-50">
+                                {column.render ? column.render(item[column.dataIndex as keyof Template], item) : item[column.dataIndex as keyof Template]}
+                            </span>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        );
+    };
+
+
     return (
         <div className="min-h-screen  p-6">
             <div className="max-w-7xl mx-auto">
@@ -190,7 +214,11 @@ export default function ProjectPage() {
                     />
                 </div>
 
-                <GenericTable emptyText="No projects found. Add a new project to get started." columns={columns as ColumnsType<any>} data={data} tableKey="projects" fetchData={fetchData} shouldRefetch={shouldRefetch} setData={setData} />
+                {isDesktop ? (
+                    <GenericTable emptyText="No projects found. Add a new project to get started." columns={columns as ColumnsType<any>} data={data} tableKey="projects" fetchData={fetchData} shouldRefetch={shouldRefetch} setData={setData} />
+                ) : (
+                    <GenericListView<Template> shouldRefetch={shouldRefetch} listKey="projects" renderItem={(item: Template, index: number) => renderItem(item, index)} emptyText="No projects found" showPagination={true} fetchData={fetchData} rowKey={(item: Template) => item._id || ''} />
+                )}
             </div>
         </div>
     );

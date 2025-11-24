@@ -1,6 +1,6 @@
 
 import { PlayCircleOutlined } from "@ant-design/icons";
-import { Button } from "antd";
+import { Button, Tag, Typography } from "antd";
 import { ColumnsType } from "antd/es/table";
 import { isEmpty } from "lodash";
 import { useCallback, useEffect, useState } from "react";
@@ -12,11 +12,16 @@ import { getEmptyPaginationResponse, getTimeAgo, parseCustomData } from "../../h
 import { formatLanguage } from "../../helper/LanguageFormat";
 import { tableBrowserFilter, tableCountryFilter, tableDeviceFilter, tableOsFilter } from "../../helper/table-filter";
 import { capitalize } from "../../helper/utils";
+import { useDeviceDetection } from "../../hooks/useDeviceDetection";
 import Favicon from "../../ui-components/Button/Favicon";
 import RenderSVG from "../../ui-components/Button/RenderSVG";
 import RenderTheme from "../../ui-components/Button/RenderTheme";
+import GenericListView from "../../ui-components/generic-list-view";
 import RenderResolution from "../../ui-components/RenderResoltion";
 import RenderJsonAsTable from "./RenderJsonAsTable";
+
+const { Text } = Typography;
+
 
 
 export interface RecordingResult {
@@ -60,6 +65,10 @@ export default function RecordingTable({ selectedRecordingId, handleRowClick, se
     const timeRange = useGlobal(state => state.timeRange);
     const [shouldRefetch, setShouldRefetch] = useState(0);
     const [params, setParams] = useState({});
+
+
+    const { isDesktop } = useDeviceDetection();
+
 
     const [data, setData] = useState<RecordingResult[]>([]);
     const columns: ColumnsType<RecordingResult> = [
@@ -338,9 +347,104 @@ export default function RecordingTable({ selectedRecordingId, handleRowClick, se
 
 
 
+
+    const renderRecordingItem = (record: any, selectedRecordingId: string | null) => {
+        const isOpened = openedRecords[record.timestamp] || record.alreadyViewed;
+
+        return (
+            <div className="w-full px-[10px] mb-[8px] transition-all" onClick={() => handleRowClick(record, "click")}>
+                <div className="w-full">
+                    {/* Header with Play Button and Time */}
+                    <div className="flex justify-between items-center mb-[16px]">
+                        <Button
+                            data-tooltip-id="global"
+                            data-tooltip-content={isOpened ? 'Replay' : 'Play'}
+
+                            type="primary"
+                            className={`
+                    ${!isOpened ? 'bg-green-500 hover:bg-green-600 border-green-500 hover:border-green-600' : ''}
+                    ${isOpened ? 'bg-gray-500 hover:bg-gray-600 border-gray-500 hover:border-gray-600' : ''}
+                    ${selectedRecordingId === record.timestamp ? 'bg-green-500 hover:bg-green-600 border-green-500 hover:border-green-600' : ''}
+                  `}
+                        >
+                            {selectedRecordingId === record.timestamp ? (
+                                <PlayCircleOutlined
+                                    className="text-[16px] text-white dark:text-white animate-pulse"
+                                />
+                            ) : (
+                                <svg width="16" height="16" viewBox="0 0 24 24" className="mr-[4px] text-white" fill="currentColor">
+                                    <path d="M8 5v14l11-7z" />
+                                </svg>
+                            )}
+                        </Button>
+
+                        <Tag color="blue" className="text-[11px] font-medium px-[10px] py-[4px] rounded-[4px]">
+                            {getTimeAgo(record?.max_date)}
+                        </Tag>
+                    </div>
+
+                    {/* Page Title */}
+                    <div className="mb-[16px]">
+                        <Text className="text-[14px] font-semibold text-inherit">
+                            {record.page}
+                        </Text>
+                    </div>
+
+                    {/* Location */}
+                    <div className="mb-[16px]">
+                        <div className="text-[12px] text-inherit">
+                            {record?.flag} {`${record.city !== "unknown" ? capitalize(record.city) + ", " : ""}${getCountry(record?.country)?.countryName}`}
+                        </div>
+                    </div>
+
+
+                    {/* Referrer */}
+                    <div className="mb-[16px]">
+                        <Text className="text-[14px] font-semibold text-inherit flex items-center gap-[4px]">
+                            <Favicon domain={record.referrer} /> {record.referrer}
+                        </Text>
+                    </div>
+
+
+                    {/* Device Info */}
+                    <div className="flex flex-row gap-[16px]">
+                        <div>
+                            <div className="flex items-center gap-[6px]">
+                                <RenderSVG name={record.browser} context="browser" className="w-[16px] h-[16px]" />
+                                <span className="text-[11px] text-inherit">{capitalize(record.browser)}</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div className="flex items-center gap-[6px]">
+                                <RenderSVG name={record.os} context="os" className="w-[16px] h-[16px]" />
+                                <span className="text-[11px] text-inherit">{capitalize(record.os)}</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div className="flex items-center gap-[6px]">
+                                <RenderSVG name={record.device} context="device" className="w-[16px] h-[16px]" />
+                                <span className="text-[11px] text-inherit">{capitalize(record.device)}</span>
+                            </div>
+                        </div>
+
+
+                        <div>
+                            <div className="flex items-center gap-[6px]">
+                                <RenderSVG name={record.viewport} context="viewport" className="w-[16px] h-[16px]" />
+                                <span className="text-[11px] text-inherit">{capitalize(record.viewport)}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        );
+    };
+
     return (
         <div className="min-h-screen bg-gray-50 dark:bg-main-dark w-full">
-            <GenericTable
+            {isDesktop ? (<GenericTable
                 emptyText="No Recordings found"
                 columns={columns}
                 fetchData={fetchData}
@@ -350,7 +454,17 @@ export default function RecordingTable({ selectedRecordingId, handleRowClick, se
                 setData={setData}
                 selectedRowKey={selectedRecordingId}
                 rowKey={(record: RecordingResult) => record.timestamp}
-            />
+            />) :
+                (<GenericListView<RecordingResult>
+                    shouldRefetch={shouldRefetch}
+                    listKey="recordings"
+                    rowKey={(record: RecordingResult) => record.timestamp}
+                    renderItem={(record) => renderRecordingItem(record, selectedRecordingId)}
+                    emptyText="No recordings found"
+                    showPagination={true}
+                    fetchData={fetchData}
+                />)
+            }
         </div>
     )
 }

@@ -2,7 +2,8 @@ import { PlusOutlined, SearchOutlined, SettingOutlined } from '@ant-design/icons
 import { Button, Input } from 'antd';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Domain, useGlobal } from '../context/globalContext';
+import { useGlobal } from '../context/globalContext';
+import { findParentDomainForCustomDomain } from '../context/startupContext';
 import Favicon from './Button/Favicon';
 
 export default function SelectedDomain({ size = 'medium' }: { size?: 'medium' | 'small' | 'large' }) {
@@ -46,7 +47,7 @@ export default function SelectedDomain({ size = 'medium' }: { size?: 'medium' | 
         setIsOpen(false);
         setSearchTerm('');
 
-        setSelectedDomainObject(listDomainObject?.find((d: Domain) => d.domain === domain) || null);
+        setSelectedDomainObject(findParentDomainForCustomDomain(domain, listDomainObject) || null);
     };
 
     const handleAddDomain = () => {

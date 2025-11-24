@@ -1,7 +1,7 @@
 import React, { createContext, ReactNode, useContext, useEffect } from 'react';
 import { fetchServer2 } from '../fetchServer';
 import { useAuth } from './AuthContext';
-import { Domain, useGlobal } from './globalContext';
+import { CustomDomain, Domain, useGlobal } from './globalContext';
 
 
 
@@ -18,6 +18,30 @@ export const useStartup = () => {
 interface StartupProviderProps {
     children: ReactNode;
 }
+
+
+// Helper function to find parent domain object for a custom domain
+export const findParentDomainForCustomDomain = (domainName: string, domains: Domain[]): Domain | null => {
+    if (!domains) return null;
+
+    for (const domain of domains) {
+        // Check if it's the main domain
+        if (domain.domain === domainName) {
+            return domain;
+        }
+
+        // Check if it's a custom domain
+        if (domain?.customDomains?.length) {
+            const hasCustomDomain = domain.customDomains.some(
+                (customDomain: CustomDomain) => customDomain.domain === domainName
+            );
+            if (hasCustomDomain) {
+                return domain;
+            }
+        }
+    }
+    return null;
+};
 
 export const StartupProvider: React.FC<StartupProviderProps> = ({ children }) => {
 
@@ -48,20 +72,29 @@ export const StartupProvider: React.FC<StartupProviderProps> = ({ children }) =>
                 localStorage.setItem('userId', user?.userId)
             }
 
-            const listDomains = user?.domains?.map((domain: Domain) => domain?.domain)?.filter(Boolean) || [];
+
+
+            // check if it has custom domain
+
+            const listDomains: string[] = user?.domains?.flatMap((domain: Domain) => {
+                if (domain?.customDomains?.length) {
+                    return domain?.customDomains?.map((customDomain: CustomDomain) => customDomain?.domain);
+                }
+                return domain?.domain;
+            }).filter(Boolean) || [];
+
+
+
+
 
             setListDomain(listDomains);
             setListDomainObject(user?.domains || []);
 
 
-            if (listDomains.length === 0 || !selectedDomain) {
-                setSelectedDomain(listDomains?.[0]);
-            }
 
+            setSelectedDomain(listDomains?.[0]);
+            setSelectedDomainObject(findParentDomainForCustomDomain(selectedDomain || '', user?.domains) || null);
 
-            if (listDomains.length === 0 || !selectedDomainObject) {
-                setSelectedDomainObject(user?.domains?.find((domain: Domain) => domain?.domain === listDomains?.[0]) || null);
-            }
 
 
 

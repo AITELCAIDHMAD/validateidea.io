@@ -1,14 +1,16 @@
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
-import { Button, Space, Tag } from 'antd';
+import { Button, Space, Tag, Typography } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { useCallback, useEffect, useState } from 'react';
 import GenericTable from '../components/GenericTable';
 import { fetchServer2 } from '../fetchServer';
+import { useDeviceDetection } from '../hooks/useDeviceDetection';
 import AddDomainModal from '../modals/AddDomain';
 import { showSuccess } from '../notification/notification';
 import AddButton from '../ui-components/Button/AddButton';
 import RenderTimeAgo from '../ui-components/Button/RenderTimeAgo';
 import { showConfirmation } from '../ui-components/confirmation';
+import GenericListView from '../ui-components/generic-list-view';
 
 interface DomainType {
     _id: string;
@@ -25,6 +27,8 @@ export default function DomainPage() {
     const [domainData, setDomainData] = useState<DomainType | null>(null);
     const [data, setData] = useState<DomainType[]>([]);
     const [shouldRefetch, setShouldRefetch] = useState<number>(new Date().getTime());
+
+    const { isDesktop } = useDeviceDetection();
     const columns: ColumnsType<DomainType> = [
         {
             title: 'Domain',
@@ -156,9 +160,54 @@ export default function DomainPage() {
     useEffect(() => {
         fetchData({ page: 1, pageSize: 10000 });
     }, []);
+
+
+
+    const renderDomainItem = (record: DomainType) => {
+        return (
+            <div className="w-full px-[10px] mb-[8px] transition-all">
+                <div className="w-full">
+                    {/* Domain Name */}
+                    <div className="mb-[16px]">
+                        <Typography.Text className="text-[14px] font-semibold text-inherit">
+                            {record.domain}
+                        </Typography.Text>
+                    </div>
+
+                    {/* Status */}
+                    <div className="mb-[16px]">
+                        <Tag color="green">
+                            Active
+                        </Tag>
+                    </div>
+
+                    {/* Project ID */}
+                    <div className="mb-[16px]">
+                        <Typography.Text className="text-[12px] text-inherit">
+                            Project: {record.projectId}
+                        </Typography.Text>
+                    </div>
+
+                    {/* Actions */}
+                    <div className="flex gap-[8px]">
+                        <Button size="small" onClick={() => handleEdit(record)}>
+                            Edit
+                        </Button>
+                        <Button size="small" danger onClick={() => handleDelete(record)}>
+                            Delete
+                        </Button>
+                    </div>
+                </div>
+            </div>
+        );
+    };
+
+
+
     return (
         <div className="min-h-screen p-6">
             <div className="max-w-7xl mx-auto">
+
 
 
                 <div className="flex justify-between items-center mb-8">
@@ -172,7 +221,7 @@ export default function DomainPage() {
                     />
                 </div>
 
-                <GenericTable columns={columns as ColumnsType<any>} data={data} tableKey="domains" fetchData={fetchData as any} shouldRefetch={shouldRefetch} setData={setData} />
+                {isDesktop ? <GenericTable columns={columns as ColumnsType<any>} data={data} tableKey="domains" fetchData={fetchData as any} shouldRefetch={shouldRefetch} setData={setData} /> : <GenericListView<DomainType> shouldRefetch={shouldRefetch} listKey="domains" renderItem={(item) => renderDomainItem(item)} emptyText="No domains found" showPagination={true} fetchData={fetchData as any} rowKey={(record: DomainType) => record._id} />}
             </div>
 
             {openAddDomainModal && <AddDomainModal data={domainData} onClose={() => setOpenAddDomainModal(false)} onComplete={() => { setShouldRefetch(new Date().getTime()); }} />}

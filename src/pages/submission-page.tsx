@@ -2,7 +2,6 @@ import { Tag, Typography } from 'antd'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import GenericTable from '../components/GenericTable'
 import { useGlobal } from '../context/globalContext'
-import SimpleListView from '../dashboard/SimpleListView'
 import { downloadFile, fetchServer2 } from '../fetchServer'
 import { countryFlags } from '../helper/flags-front-end'
 import { getEmptyPaginationResponse, isEmpty } from '../helper/helper-front-end'
@@ -15,6 +14,7 @@ import Favicon from '../ui-components/Button/Favicon'
 import RenderSVG from '../ui-components/Button/RenderSVG'
 import RenderTheme from '../ui-components/Button/RenderTheme'
 import RenderTimeAgo from '../ui-components/Button/RenderTimeAgo'
+import GenericListView from '../ui-components/generic-list-view'
 import RenderResolution from '../ui-components/RenderResoltion'
 import TopHeader from '../ui-components/topHeader'
 
@@ -371,8 +371,8 @@ export default function FeedbackDataModal({ onClose, form_id }: { onClose: () =>
             <br />
             <div className="bg-gray-50 dark:bg-main-dark min-h-[400px] w-full mt-[20px]">
                 <div className="dark:text-gray-200">
-                    {isMobile || isTablet ? (
-                        <SimpleListView dataSource={data} renderItem={renderItem} isLoading={isLoading} />
+                    {isMobile ? (
+                        <GenericListView<FeedbackResult> shouldRefetch={shouldRefetch} listKey="feedback" renderItem={(item) => renderItem(item)} emptyText="No Feedback Data found" showPagination={true} fetchData={fetchFeedbackData} rowKey={(record: FeedbackResult) => record.date} />
                     ) : (
                         <GenericTable
                             emptyText="No Feedback Data found"
