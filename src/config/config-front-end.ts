@@ -6,7 +6,7 @@ export const BASE_URL = isDevelopment ? "http://localhost:4000" : "https://api.v
 export const TURNSTILE_SITE_KEY = (import.meta as unknown as { env: { VITE_TURNSTILE_SITE_KEY: string } })?.env?.VITE_TURNSTILE_SITE_KEY;
 export const ENVIRONMENT_NAME = isProduction ? "Production" : isDemo ? "Demo" : "Development";
 
-export const FRONT_END_URL = isProduction ? "https://app.validateidea.io" : isDemo ? "https://demo.validateidea.io" : "http://localhost:5000";
+export const FRONT_END_URL = isProduction ? "https://app.validateidea.io" : isDemo ? "https://demo.validateidea.io" : "http://localhost:5001";
 
 
 

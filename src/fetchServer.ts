@@ -48,7 +48,7 @@ export async function fetchServer2(path: string, body: any = {}): Promise<ErrorR
     return response;
 }
 
-const getDataFromStore = (): { role: UserRole, userData: UserData, selectedDomain: string | null, startDate: string | null, endDate: string | null, selectedTimeName: string | null, selectedFilters: string | null, organizationId: string | null } => {
+export const getDataFromStore = (): { role: UserRole, userData: UserData, selectedDomain: string | null, startDate: string | null, endDate: string | null, selectedTimeName: string | null, selectedFilters: string | null, organizationId: string | null } => {
     const store = useGlobal.getState();
 
     const userData = JSON.parse(localStorage.getItem('userData') || '{}') as UserData;

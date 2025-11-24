@@ -6,7 +6,6 @@ import { useAuth } from "../context/AuthContext";
 import { useGlobal } from "../context/globalContext";
 import { fetchServer2 } from "../fetchServer";
 import PricingModal from "../modals/PricingModal";
-import CustomizeTemplateAI from "../modals/project-steps/CustomizeTemplateAI";
 import EditTemplateStep2 from "../modals/project-steps/EditTemplateStep";
 import ProjectDetailsStep from "../modals/project-steps/ProjectDetailsStep";
 import { isValidTemplate, Template, TemplateFormData } from "../modals/project-steps/SelectTemplateStep";
@@ -31,10 +30,6 @@ export default function EditProjectPage() {
             content: <ProjectDetailsStep onDataChange={(data) => setTemplateData({ ...templateData, ...data } as Template)} projectData={templateData as unknown as Template} />,
         },
 
-        {
-            title: 'Customize Template',
-            content: <CustomizeTemplateAI templateData={templateData} />,
-        },
         {
             title: 'Edit Template',
             content: <EditTemplateStep2 templateData={templateData} />,

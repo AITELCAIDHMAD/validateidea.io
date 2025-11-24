@@ -124,7 +124,69 @@ export default function IframeViewer({ html, viewport, maxHeight }: { html: stri
     }, [html, viewport, maxHeight]); // Added maxHeight to dependencies
 
     return (
-        <div id="iframe-viewer-container" data-viewport={viewport} style={{ width: getViewportWidth(), height: height, margin: "0 auto" }}>
+        <div
+            id="iframe-viewer-container"
+            data-viewport={viewport}
+            style={{
+                width: getViewportWidth(),
+                height: height,
+                margin: "0 auto",
+                position: "relative",
+                paddingTop: "40px"
+            }}
+        >
+            {/* Window control buttons */}
+            <div
+                style={{
+                    position: "absolute",
+                    top: "48px",
+                    left: "50%",
+                    transform: "translateX(-50%)",
+                    width: getViewportWidth(),
+                    height: "32px",
+                    backgroundColor: "#f5f5f5",
+                    borderTopLeftRadius: "12px",
+                    borderTopRightRadius: "12px",
+                    display: "flex",
+                    alignItems: "center",
+                    paddingLeft: "12px",
+                    gap: "8px",
+                    borderBottom: "1px solid #e0e0e0",
+                    zIndex: 1
+                }}
+            >
+                <div
+                    style={{
+                        width: "12px",
+                        height: "12px",
+                        borderRadius: "50%",
+                        backgroundColor: "#ff5f56",
+                        cursor: "pointer"
+                    }}
+                    title="Close"
+                />
+                <div
+                    style={{
+                        width: "12px",
+                        height: "12px",
+                        borderRadius: "50%",
+                        backgroundColor: "#ffbd2e",
+                        cursor: "pointer"
+                    }}
+                    title="Minimize"
+                />
+                <div
+                    style={{
+                        width: "12px",
+                        height: "12px",
+                        borderRadius: "50%",
+                        backgroundColor: "#27c93f",
+                        cursor: "pointer"
+                    }}
+                    title="Maximize"
+                />
+            </div>
+
             <iframe
                 id="iframe-viewer"
                 ref={iframeRef}
@@ -132,13 +194,15 @@ export default function IframeViewer({ html, viewport, maxHeight }: { html: stri
                 style={{
                     width: getViewportWidth(),
                     height,
-                    border: "1px solid #ccc",
-                    borderRadius: "8px",
+                    border: "1px solid #e0e0e0",
+                    borderRadius: "12px",
                     overflow: "hidden",
                     backgroundColor: "white",
-                    transition: "height 0.2s ease",
+                    transition: "height 0.3s ease, box-shadow 0.3s ease",
                     margin: "0 auto",
-                    display: "block"
+                    display: "block",
+                    boxShadow: "0 4px 16px rgba(0, 0, 0, 0.1)",
+                    marginTop: "32px"
                 }}
                 sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals allow-downloads allow-presentation allow-top-navigation allow-pointer-lock"
             />

@@ -1,9 +1,12 @@
 import { ReloadOutlined, SendOutlined } from '@ant-design/icons';
 import { Button, Card, Input, Select, Spin } from 'antd';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { BASE_URL } from '../../config/config-front-end';
+import { useAuth } from '../../context/AuthContext';
 import { AIModel, AIProvider } from '../../context/globalContext';
-import { fetchServer2 } from '../../fetchServer';
+import { getDataFromStore } from '../../fetchServer';
 import { Template } from './SelectTemplateStep';
+import PreviewIframe2 from './previewIframe2';
 
 const { TextArea } = Input;
 
@@ -76,6 +79,11 @@ export default function CustomizeTemplateAI({
     const [previewHtml, setPreviewHtml] = useState(templateData?.html || '');
     const [error, setError] = useState('');
 
+    const accumulatedHtmlRef = useRef('');
+    const updateIntervalRef = useRef<NodeJS.Timeout | null>(null);
+
+    const { userData } = useAuth();
+    const [isFirstTime, setIsFirstTime] = useState(true);
     // Load saved provider from localStorage or default to 'builtin'
     const [aiProvider, setAiProvider] = useState<AIProvider>(() => {
         const saved = localStorage.getItem('ai_provider');
@@ -99,7 +107,7 @@ export default function CustomizeTemplateAI({
         openai: localStorage.getItem('apiKey_openai') || '',
         gemini: localStorage.getItem('apiKey_gemini') || '',
         anthropic: localStorage.getItem('apiKey_anthropic') || '',
-        builtin: '',
+        builtin: 'my-api-key',
     });
 
     const currentApiKey = apiKeys[aiProvider];
@@ -124,6 +132,15 @@ export default function CustomizeTemplateAI({
         localStorage.setItem('ai_model', value.value);
     };
 
+    // Cleanup interval on unmount
+    useEffect(() => {
+        return () => {
+            if (updateIntervalRef.current) {
+                clearInterval(updateIntervalRef.current);
+            }
+        };
+    }, []);
+
     const handleCustomize = async () => {
         if (!prompt.trim()) {
             setError('Please enter a customization prompt');
@@ -137,32 +154,103 @@ export default function CustomizeTemplateAI({
 
         setIsLoading(true);
         setError('');
+        accumulatedHtmlRef.current = '';
+
+        // Clear any existing interval
+        if (updateIntervalRef.current) {
+            clearInterval(updateIntervalRef.current);
+        }
+
+        // Set up interval to update preview every 5 seconds
+        updateIntervalRef.current = setInterval(() => {
+            if (accumulatedHtmlRef.current) {
+                setPreviewHtml(accumulatedHtmlRef.current);
+            }
+        }, 100);
 
         try {
-            const response: any = await fetchServer2('/api/ai/generateLandingPage', {
-                prompt: `${prompt}, without any code block markers, and keep the same structure for this html landing page: ${templateData?.html}`,
-                provider: aiProvider,
-                model: selectedModel.value,
-                apiKey: aiProvider !== 'builtin' ? currentApiKey : undefined,
+
+            const { userData, selectedDomain, startDate, endDate, selectedTimeName, selectedFilters, organizationId, role } = getDataFromStore();
+
+            // Use streaming response
+            const response = await fetch(`${BASE_URL}/api/ai/generateLandingPage`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-User-Id': encodeURIComponent(userData?.userId || ""),
+                    'X-Domain': encodeURIComponent(selectedDomain as string),
+                    'X-StartDate': encodeURIComponent(startDate as string),
+                    'X-EndDate': encodeURIComponent(endDate as string),
+                    'X-SelectedTimeName': encodeURIComponent(selectedTimeName as string),
+                    'X-SelectedFilters': encodeURIComponent(selectedFilters as string),
+                    'X-Organization-Id': encodeURIComponent(organizationId as string)
+                },
+                body: JSON.stringify({
+                    prompt: `improve this landing page with user prompt: ${prompt}, return full html as text, do not include any code block markers: ${templateData?.html}`,
+                    provider: aiProvider,
+                    model: selectedModel.value,
+                    apiKey: currentApiKey,
+                    organizationId: userData?.organizationId,
+                }),
             });
 
-            if (response.error) {
+            if (!response.ok || !response.body) {
                 setError('Failed to customize template. Please try again.');
                 return;
             }
 
-            const customizedHtml = response.html || templateData?.html || '';
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder();
 
-            setPreviewHtml(customizedHtml);
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+
+                const chunk = decoder.decode(value, { stream: true });
+                const lines = chunk.split('\n');
+
+
+                setIsFirstTime(false);
+
+                for (const line of lines) {
+                    if (line.startsWith('data: ')) {
+                        const data = line.slice(6).trim();
+                        if (data === '[DONE]') break;
+
+                        try {
+                            const parsed = JSON.parse(data);
+                            if (parsed.content) {
+                                accumulatedHtmlRef.current += parsed.content;
+                            }
+                        } catch (e) {
+                            // Skip invalid JSON
+                        }
+                    }
+                }
+            }
+
+            // Clear interval and do final update
+            if (updateIntervalRef.current) {
+                clearInterval(updateIntervalRef.current);
+                updateIntervalRef.current = null;
+            }
+
+            // Final update with complete HTML
+            setPreviewHtml(accumulatedHtmlRef.current);
 
             if (onCustomize) {
-                onCustomize(customizedHtml);
+                onCustomize(accumulatedHtmlRef.current);
             }
         } catch (err) {
             setError('Failed to customize template. Please try again.');
             console.error('Customization error:', err);
         } finally {
             setIsLoading(false);
+            // Clear interval on error or completion
+            if (updateIntervalRef.current) {
+                clearInterval(updateIntervalRef.current);
+                updateIntervalRef.current = null;
+            }
         }
     };
 
@@ -170,11 +258,16 @@ export default function CustomizeTemplateAI({
         setPreviewHtml(templateData?.html || '');
         setPrompt('');
         setError('');
+        accumulatedHtmlRef.current = '';
+        if (updateIntervalRef.current) {
+            clearInterval(updateIntervalRef.current);
+            updateIntervalRef.current = null;
+        }
     };
 
     return (
         <div className="w-full h-full px-6 py-8 bg-gradient-to-br from-slate-50 via-blue-50/30 to-purple-50/30 dark:from-gray-950 dark:via-blue-950/20 dark:to-purple-950/20 overflow-auto">
-            <div className="max-w-5xl mx-auto space-y-6">
+            <div className="max-w-7xl mx-auto">
                 {/* Header */}
                 <div className="text-center mb-8">
                     <h2 className="text-3xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-2">
@@ -185,155 +278,156 @@ export default function CustomizeTemplateAI({
                     </p>
                 </div>
 
-                {/* Main Card */}
-                <Card
-                    className="shadow-lg border-0 rounded-xl overflow-hidden"
-                    bodyStyle={{ padding: '2rem' }}
-                >
-                    <div className="space-y-6">
-                        {/* Customization Prompt */}
-                        <div>
-                            <label className="block text-sm font-semibold mb-3 text-gray-700 dark:text-gray-200">
-                                What would you like to change?
-                            </label>
-                            <TextArea
-                                value={prompt}
-                                onChange={(e) => setPrompt(e.target.value)}
-                                placeholder="e.g., Change the color scheme to dark blue, add a contact form, make the hero section more modern..."
-                                rows={5}
-                                disabled={isLoading}
-                                className="rounded-lg text-base"
-                                style={{ resize: 'none' }}
-                            />
-                            {error && (
-                                <p className="text-red-500 text-sm mt-2 flex items-center gap-2">
-                                    <span>⚠️</span>
-                                    {error}
-                                </p>
-                            )}
-                            <p className="text-xs mt-2 text-gray-500 dark:text-gray-400">
-                                💡 Be specific about colors, layout, content, or features you want
-                            </p>
-                        </div>
-
-                        {/* AI Provider and Model Selection */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-gray-200 dark:border-gray-700">
-                            <div>
-                                <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">
-                                    AI Provider
-                                </label>
-                                <Select
-                                    value={aiProvider}
-                                    onChange={handleProviderChange}
-                                    disabled={isLoading}
-                                    className="w-full"
-                                    size="large"
-                                    options={AI_PROVIDERS}
-                                />
-                            </div>
-
-                            <div>
-                                <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">
-                                    Model
-                                </label>
-                                <Select
-                                    value={selectedModel.value}
-                                    onChange={(value) => {
-                                        const model = AI_MODELS[aiProvider].find(m => m.value === value);
-                                        if (model) handleModelChange(model as AIModel);
-                                    }}
-                                    disabled={isLoading}
-                                    className="w-full"
-                                    size="large"
-                                    options={AI_MODELS[aiProvider]}
-                                />
-                            </div>
-                        </div>
-
-                        {/* API Key Input (only for external providers) */}
-                        {aiProvider !== 'builtin' && (
-                            <div className="pt-2">
-                                <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">
-                                    API Key
-                                </label>
-                                <Input.Password
-                                    value={currentApiKey}
-                                    onChange={(e) => handleApiKeyChange(e.target.value)}
-                                    placeholder={`Enter your ${aiProvider.toUpperCase()} API key`}
-                                    disabled={isLoading}
-                                    size="large"
-                                    className="rounded-lg"
-                                />
-
-                            </div>
-                        )}
-
-                        {/* Action Buttons */}
-                        <div className="flex gap-3 pt-4">
-                            <Button
-                                icon={<ReloadOutlined />}
-                                onClick={handleReset}
-                                disabled={isLoading}
-                                size="large"
-                                className="rounded-lg"
-                            >
-                                Reset
-                            </Button>
-                            <Button
-                                type="primary"
-                                icon={<SendOutlined />}
-                                onClick={handleCustomize}
-                                loading={isLoading}
-                                disabled={!prompt.trim()}
-                                size="large"
-                                className="rounded-lg flex-1 bg-gradient-to-r from-blue-600 to-purple-600 border-0 hover:from-blue-700 hover:to-purple-700"
-                            >
-                                {isLoading ? 'Customizing...' : 'Generate Customization'}
-                            </Button>
-                        </div>
-                    </div>
-                </Card>
-
-                {/* Preview Section */}
-                {showPreview && (
-                    <Card
-                        title={
-                            <div className="flex items-center gap-2">
-                                <span className="text-lg font-semibold">Live Preview</span>
-                                {isLoading && <Spin size="small" />}
-                            </div>
-                        }
-                        className="shadow-lg border-0 rounded-xl overflow-hidden"
-                    >
-                        <div className="relative">
-                            {isLoading && (
-                                <div className="absolute inset-0 bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm flex items-center justify-center z-10 rounded-lg">
-                                    <div className="text-center">
-                                        <Spin size="large" />
-                                        <p className="mt-4 text-gray-600 dark:text-gray-400 font-medium">
-                                            Customizing your template...
+                {/* Side by Side Layout */}
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    {/* Left Side - AI Editor (1/3) */}
+                    <div className="lg:col-span-1">
+                        <Card
+                            className="shadow-lg border-0 rounded-xl overflow-hidden h-full"
+                            bodyStyle={{ padding: '2rem' }}
+                        >
+                            <div className="space-y-6">
+                                {/* Customization Prompt */}
+                                <div>
+                                    <label className="block text-sm font-semibold mb-3 text-gray-700 dark:text-gray-200">
+                                        What would you like to change?
+                                    </label>
+                                    <TextArea
+                                        value={prompt}
+                                        onChange={(e) => setPrompt(e.target.value)}
+                                        placeholder="e.g., Change the color scheme to dark blue, add a contact form, make the hero section more modern..."
+                                        rows={5}
+                                        disabled={isLoading}
+                                        className="rounded-lg text-base"
+                                        style={{ resize: 'none' }}
+                                    />
+                                    {error && (
+                                        <p className="text-red-500 text-sm mt-2 flex items-center gap-2">
+                                            <span>⚠️</span>
+                                            {error}
                                         </p>
+                                    )}
+                                    <p className="text-xs mt-2 text-gray-500 dark:text-gray-400">
+                                        💡 Be specific about colors, layout, content, or features you want
+                                    </p>
+                                </div>
+
+                                {/* AI Provider and Model Selection */}
+                                <div className="grid grid-cols-1 gap-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+                                    <div>
+                                        <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">
+                                            AI Provider
+                                        </label>
+                                        <Select
+                                            value={aiProvider}
+                                            onChange={handleProviderChange}
+                                            disabled={isLoading}
+                                            className="w-full"
+                                            size="large"
+                                            options={AI_PROVIDERS}
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">
+                                            Model
+                                        </label>
+                                        <Select
+                                            value={selectedModel.value}
+                                            onChange={(value) => {
+                                                const model = AI_MODELS[aiProvider].find(m => m.value === value);
+                                                if (model) handleModelChange(model as AIModel);
+                                            }}
+                                            disabled={isLoading}
+                                            className="w-full"
+                                            size="large"
+                                            options={AI_MODELS[aiProvider]}
+                                        />
                                     </div>
                                 </div>
-                            )}
-                            <div
-                                className="border rounded-lg overflow-hidden bg-white"
-                                style={{ minHeight: '500px', maxHeight: '700px', overflow: 'auto' }}
-                            >
-                                <iframe
-                                    srcDoc={previewHtml}
-                                    title="Template Preview"
-                                    style={{
-                                        width: '100%',
-                                        height: '700px',
-                                        border: 'none',
-                                        backgroundColor: 'white'
-                                    }}
-                                />
+
+                                {/* API Key Input (only for external providers) */}
+                                {aiProvider !== 'builtin' && (
+                                    <div className="pt-2">
+                                        <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">
+                                            API Key
+                                        </label>
+                                        <Input.Password
+                                            value={currentApiKey}
+                                            onChange={(e) => handleApiKeyChange(e.target.value)}
+                                            placeholder={`Enter your ${aiProvider.toUpperCase()} API key`}
+                                            disabled={isLoading}
+                                            size="large"
+                                            className="rounded-lg"
+                                        />
+
+                                    </div>
+                                )}
+
+                                {/* Action Buttons */}
+                                <div className="flex gap-3 pt-4">
+                                    <Button
+                                        icon={<ReloadOutlined />}
+                                        onClick={handleReset}
+                                        disabled={isLoading}
+                                        size="large"
+                                        className="rounded-lg"
+                                    >
+                                        Reset
+                                    </Button>
+                                    <Button
+                                        type="primary"
+                                        icon={<SendOutlined />}
+                                        onClick={handleCustomize}
+                                        loading={isLoading}
+                                        disabled={!prompt.trim()}
+                                        size="large"
+                                        className="rounded-lg flex-1 bg-gradient-to-r from-blue-600 to-purple-600 border-0 hover:from-blue-700 hover:to-purple-700"
+                                    >
+                                        {isLoading ? 'Customizing...' : 'Generate Customization'}
+                                    </Button>
+                                </div>
                             </div>
+                        </Card>
+                    </div>
+
+                    {/* Right Side - Preview Section (2/3) */}
+                    {showPreview && (
+                        <div className="lg:col-span-2">
+                            <Card
+
+                                className="shadow-lg border-0 rounded-xl overflow-hidden h-full"
+                            >
+                                <div className="relative">
+
+                                    {isLoading && (
+                                        <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-20 rounded-lg z-10">
+                                            <Spin size="large" />
+                                        </div>
+                                    )}
+
+                                    <div className="flex flex-col border rounded-xl overflow-hidden bg-white dark:bg-gray-900 shadow-2xl">
+                                        {/* Mac-style window controls */}
+                                        <div className="flex items-center gap-2 px-4 py-3 bg-gray-100 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+                                            <div className="flex gap-2">
+                                                <div className="w-3 h-3 rounded-full bg-red-500"></div>
+                                                <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                                <div className="w-3 h-3 rounded-full bg-green-500"></div>
+                                            </div>
+                                            <div className="flex-1 text-center text-sm text-gray-600 dark:text-gray-400 font-medium">
+                                                Preview
+                                            </div>
+                                        </div>
+                                        {/* Content area */}
+                                        <div style={{ minHeight: '500px', maxHeight: '700px', overflow: 'auto' }}>
+                                            <PreviewIframe2 html={previewHtml} isFirstTime={isFirstTime} />
+                                        </div>
+                                    </div>
+                                </div>
+                            </Card>
                         </div>
-                    </Card>
-                )}
+                    )}
+                </div>
             </div>
         </div>
     );

@@ -6,7 +6,6 @@ import { useAuth } from "../context/AuthContext";
 import { useGlobal } from "../context/globalContext";
 import { fetchServer2 } from "../fetchServer";
 import PricingModal from "../modals/PricingModal";
-import CustomizeTemplateAI from "../modals/project-steps/CustomizeTemplateAI";
 import EditTemplateStep2 from "../modals/project-steps/EditTemplateStep";
 import ProjectDetailsStep from "../modals/project-steps/ProjectDetailsStep";
 import SelectTemplateStep, { isValidTemplate, Template, TemplateFormData } from "../modals/project-steps/SelectTemplateStep";
@@ -39,11 +38,6 @@ export default function CreateProjectPage() {
         {
             title: 'Project Details',
             content: <ProjectDetailsStep onDataChange={(data) => setTemplateData({ ...templateData, ...data } as Template)} projectData={templateData as unknown as Template} />,
-        },
-
-        {
-            title: 'Customize Template',
-            content: <CustomizeTemplateAI templateData={templateData} />,
         },
         {
             title: 'Edit Template',
@@ -78,12 +72,14 @@ export default function CreateProjectPage() {
                 userEmail: userData?.userEmail,
             });
 
+            setIsLoading(false);
             if (user.error) return;
 
 
 
             if (!user?.isPaid) {
                 setOpenPricingModal(true);
+                setIsLoading(false);
                 return;
             }
         }
