@@ -52,7 +52,7 @@ const CodeEditor = forwardRef<HTMLDivElement, CodeEditorProps>(
         };
 
         return (
-            <div ref={ref} className="w-full flex gap-4" style={{ height }}>
+            <div ref={ref} className="w-full flex gap-4 flex-col sm:flex-row" style={{ height }}>
                 {/* Code Editor Section */}
                 <div
                     className="relative"

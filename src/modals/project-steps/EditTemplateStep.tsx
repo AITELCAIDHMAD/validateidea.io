@@ -1,5 +1,7 @@
 import { Tabs } from 'antd';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useDeviceDetection } from '../../hooks/useDeviceDetection';
+import { MobileNoteModal } from '../MobileNoteModal';
 import CustomizeTemplateAI from './CustomizeTemplateAI';
 import { Template } from './SelectTemplateStep';
 import CodeEditorTab from './tabs/CodeEditorTab';
@@ -14,6 +16,15 @@ interface EditTemplateStepProps {
 
 export default function EditTemplateStep2({ templateData }: EditTemplateStepProps) {
     const [activeTab, setActiveTab] = useState('ui-editor');
+
+    const { isMobile } = useDeviceDetection();
+    const [showMobileNoteModal, setShowMobileNoteModal] = useState(false);
+
+    useEffect(() => {
+        if (isMobile) {
+            setShowMobileNoteModal(true);
+        }
+    }, [isMobile]);
 
     return (
         <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
@@ -45,6 +56,9 @@ export default function EditTemplateStep2({ templateData }: EditTemplateStepProp
                     </div>
                 </TabPane>
             </Tabs>
+
+            {isMobile && showMobileNoteModal && <MobileNoteModal isOpen={showMobileNoteModal} onClose={() => { setShowMobileNoteModal(false) }} />}
+
         </div>
     );
 }
