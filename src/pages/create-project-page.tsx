@@ -68,8 +68,20 @@ export default function CreateProjectPage() {
 
     const handleFinish = async () => {
         if (!userData?.isPaid) {
-            setOpenPricingModal(true);
-            return;
+
+            const user = await fetchServer2('/api/validateideaUser/get2', {
+                userId: userData?.userId,
+                userEmail: userData?.userEmail,
+            });
+
+            if (user.error) return;
+
+
+
+            if (!user?.isPaid) {
+                setOpenPricingModal(true);
+                return;
+            }
         }
 
         const response: any = await fetchServer2('/api/validateideaProject/createProject', templateData as any);
@@ -96,7 +108,7 @@ export default function CreateProjectPage() {
             <div >
 
 
-                <div className="flex justify-between items-center p-[50px]">
+                <div className="flex justify-between items-center py-[10px]">
                     <div>
                         {currentStep > 0 && <Button
                             onClick={handlePrevious}

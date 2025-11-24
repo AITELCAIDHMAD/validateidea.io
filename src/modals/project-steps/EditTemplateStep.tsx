@@ -28,34 +28,108 @@ export default function EditTemplateStep2({ templateData }: EditTemplateStepProp
 
     return (
         <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-            <Tabs
-                activeKey={activeTab}
-                onChange={setActiveTab}
-                style={{ flex: 1, display: 'flex', flexDirection: 'column' }}
-                className="edit-template-tabs"
-                centered
-            >
-                <TabPane tab="UI Editor" key="ui-editor">
-                    <EditorTab templateData={templateData} />
-                </TabPane>
-                <TabPane tab="Code Editor" key="code-editor">
-                    <div style={{ padding: '20px' }}>
-                        <CodeEditorTab templateData={templateData} onDataChange={(data) => {
-                            console.log(data);
-                        }} />
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+                <div style={{
+                    display: 'flex',
+                    justifyContent: 'center',
+                    padding: '20px 20px 0 20px',
+                    marginBottom: '20px'
+                }}>
+                    <div style={{
+                        display: 'inline-flex',
+                        backgroundColor: '#f0f0f0',
+                        borderRadius: '8px',
+                        padding: '4px',
+                        gap: '4px'
+                    }}>
+                        <button
+                            onClick={() => setActiveTab('ui-editor')}
+                            style={{
+                                padding: '8px 20px',
+                                border: 'none',
+                                borderRadius: '6px',
+                                backgroundColor: activeTab === 'ui-editor' ? '#1890ff' : 'transparent',
+                                color: activeTab === 'ui-editor' ? '#fff' : '#000',
+                                cursor: 'pointer',
+                                fontWeight: activeTab === 'ui-editor' ? '600' : '400',
+                                transition: 'all 0.3s ease',
+                                fontSize: '14px'
+                            }}
+                        >
+                            UI Editor
+                        </button>
+                        <button
+                            onClick={() => setActiveTab('code-editor')}
+                            style={{
+                                padding: '8px 20px',
+                                border: 'none',
+                                borderRadius: '6px',
+                                backgroundColor: activeTab === 'code-editor' ? '#1890ff' : 'transparent',
+                                color: activeTab === 'code-editor' ? '#fff' : '#000',
+                                cursor: 'pointer',
+                                fontWeight: activeTab === 'code-editor' ? '600' : '400',
+                                transition: 'all 0.3s ease',
+                                fontSize: '14px'
+                            }}
+                        >
+                            Code Editor
+                        </button>
+                        <button
+                            onClick={() => setActiveTab('ai-editor')}
+                            style={{
+                                padding: '8px 20px',
+                                border: 'none',
+                                borderRadius: '6px',
+                                backgroundColor: activeTab === 'ai-editor' ? '#1890ff' : 'transparent',
+                                color: activeTab === 'ai-editor' ? '#fff' : '#000',
+                                cursor: 'pointer',
+                                fontWeight: activeTab === 'ai-editor' ? '600' : '400',
+                                transition: 'all 0.3s ease',
+                                fontSize: '14px'
+                            }}
+                        >
+                            AI Editor
+                        </button>
+                        <button
+                            onClick={() => setActiveTab('preview')}
+                            style={{
+                                padding: '8px 20px',
+                                border: 'none',
+                                borderRadius: '6px',
+                                backgroundColor: activeTab === 'preview' ? '#1890ff' : 'transparent',
+                                color: activeTab === 'preview' ? '#fff' : '#000',
+                                cursor: 'pointer',
+                                fontWeight: activeTab === 'preview' ? '600' : '400',
+                                transition: 'all 0.3s ease',
+                                fontSize: '14px'
+                            }}
+                        >
+                            Preview
+                        </button>
                     </div>
-                </TabPane>
-                <TabPane tab="AI Editor" key="ai-editor">
-                    <div style={{ padding: '20px' }}>
-                        <CustomizeTemplateAI templateData={templateData} />
-                    </div>
-                </TabPane>
-                <TabPane tab="Preview" key="preview">
-                    <div style={{ padding: '20px' }}>
-                        <PreviewTab templateData={templateData} />
-                    </div>
-                </TabPane>
-            </Tabs>
+                </div>
+
+                <div style={{ flex: 1, overflow: 'auto' }}>
+                    {activeTab === 'ui-editor' && <EditorTab templateData={templateData} />}
+                    {activeTab === 'code-editor' && (
+                        <div style={{ padding: '20px' }}>
+                            <CodeEditorTab templateData={templateData} onDataChange={(data) => {
+                                console.log(data);
+                            }} />
+                        </div>
+                    )}
+                    {activeTab === 'ai-editor' && (
+                        <div style={{ padding: '20px' }}>
+                            <CustomizeTemplateAI templateData={templateData} />
+                        </div>
+                    )}
+                    {activeTab === 'preview' && (
+                        <div style={{ padding: '20px' }}>
+                            <PreviewTab templateData={templateData} />
+                        </div>
+                    )}
+                </div>
+            </div>
 
             {isMobile && showMobileNoteModal && <MobileNoteModal isOpen={showMobileNoteModal} onClose={() => { setShowMobileNoteModal(false) }} />}
 

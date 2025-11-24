@@ -77,7 +77,7 @@ export default function SelectTemplateStep({ templateData, onSelect }: SelectTem
 
 
     const { userData } = useAuth();
-    const allTags = ['Mobile App', 'SaaS', 'Agency', 'Portfolio', 'E-commerce', 'Business', 'Restaurant', 'Fitness', 'Real Estate', 'Education', 'Photography', 'Events', 'Travel', 'Modern', 'Minimalist', 'Creative', 'Professional'];
+    const allTags = ['Mobile App', 'SaaS', 'Agency', 'Portfolio', 'E-commerce', 'Business', 'Restaurant', 'Fitness', 'Real Estate', 'Education', 'Photography', 'Events', 'Travel', 'Modern', 'Minimalist', 'Creative', 'Professional', 'Healthcare', 'Finance', 'Technology', 'Consulting', 'Entertainment'];
 
     const [templates, setTemplates] = useState<Template[]>([]);
     const [displayCount, setDisplayCount] = useState(10);
@@ -241,7 +241,7 @@ export default function SelectTemplateStep({ templateData, onSelect }: SelectTem
                                 Filter by Category
                             </h3>
                         </div>
-                        <div className="flex flex-wrap gap-2">
+                        <div className="flex flex-wrap gap-2 justify-center">
                             {allTags.map((tag) => (
                                 <Tag
                                     key={tag}
@@ -324,7 +324,7 @@ export default function SelectTemplateStep({ templateData, onSelect }: SelectTem
                                 {/* Template Preview */}
                                 <div className="overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-900 dark:to-gray-950 relative">
                                     <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5 pointer-events-none"></div>
-                                    <img src={`${FRONT_END_URL}/templates/${template.id}/screenshot.png`} className="w-full h-[600px] " />
+                                    <img src={`${FRONT_END_URL}/templates/${template.id}/screenshot.png`} className="w-fit h-[600px] mx-auto " />
                                 </div>
                             </div>
 

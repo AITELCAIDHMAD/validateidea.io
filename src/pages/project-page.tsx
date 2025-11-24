@@ -19,7 +19,7 @@ export default function ProjectPage() {
     const navigate = useNavigate();
     const setCollapsed = useGlobal((state) => state.setCollapsed);
     const [shouldRefetch, setShouldRefetch] = useState<number>(0);
-
+    const setFetchAgainUserData = useGlobal((state) => state.setFetchAgainUserData);
     const setTemplateData = useGlobal((state) => state.setTemplateData);
     const { userData } = useAuth();
     const [data, setData] = useState<Template[]>([]);
@@ -47,6 +47,7 @@ export default function ProjectPage() {
             }
             showSuccess('Project deleted successfully');
             setShouldRefetch(shouldRefetch + 1);
+            await setFetchAgainUserData(new Date().getTime());
         }
     };
 
