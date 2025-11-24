@@ -68,7 +68,7 @@ export default function PlayRecording({ events, onShowNext, isLoading, enableSho
         showController: true,
         inactiveColor: darkMode ? '#facc15' : '#fef08a',
         autoPlay: true,
-        width: window.innerWidth < 768 ? window.innerWidth - 32 : 1000,
+        width: window.innerWidth < 768 ? window.innerWidth - 32 : 730,
         // Adjust height calculation to leave room for controls
         height: window.innerWidth < 768 ? Math.min((window.innerWidth - 32) * 0.5625, window.innerHeight - 120) : 400,
         speedOption: window.innerWidth < 768 ? [1, 2] : [1, 2, 4],
@@ -141,7 +141,17 @@ export default function PlayRecording({ events, onShowNext, isLoading, enableSho
 
   }, [events, clearPlayer, setIsCurrentRecordingPlaying, enableShowNextRecording]);
 
-
+  const renderTemplate = useCallback((isLoading: boolean) => {
+    return (
+      <div className="m-2 rounded-[16px] flex flex-col items-center justify-center h-fit min-h-[300px] md:min-h-[400px] bg-white dark:bg-main-dark2 border-2 border-gray-300 dark:border-gray-600">
+        <div className="flex flex-col items-center justify-center space-y-4 p-8">
+          {isLoading ? (
+            <Spin size="large" />
+          ) : (<><Empty description="No Recording to Play"></Empty></>)}
+        </div>
+      </div>
+    );
+  }, []);
 
   useEffect(() => {
     // Always clear the player when loading state changes
@@ -189,21 +199,9 @@ export default function PlayRecording({ events, onShowNext, isLoading, enableSho
 
   }, [onShowNext, setShowEndControls, clearPlayer]);
 
-
-  const renderTemplate = useCallback((isLoading: boolean) => {
-    return (
-      <div className="m-2 rounded-[16px] flex flex-col items-center justify-center w-[800px] h-fit min-h-[300px] md:min-h-[400px] bg-white dark:bg-main-dark2 border-2 border-gray-300 dark:border-gray-600">
-        <div className="flex flex-col items-center justify-center space-y-4 p-8 ">
-          {isLoading ? (
-            <Spin size="large" />
-          ) : (<><Empty description="No Recording to Play"></Empty></>)}
-        </div>
-      </div>
-    );
-  }, []);
   return (
     <div className="w-full h-full rounded-[16px] ">
-      <div className="w-full h-full flex items-center justify-center">
+      <div className="w-full h-full">
         <div className="relative rounded-[16px] h-full">
           {isLoading && (
             <div className="absolute inset-0 z-[200] bg-white dark:bg-main-dark2">
@@ -216,7 +214,7 @@ export default function PlayRecording({ events, onShowNext, isLoading, enableSho
               {events.length > 2 ? (
                 <div
                   ref={playerRef}
-                  className="rounded-[16px] w-full h-full z-[100] bg-white dark:bg-main-dark2 flex flex-col justify-center relative"
+                  className="rounded-[16px] w-full h-full z-[100] bg-white dark:bg-main-dark2 flex flex-col justify-center items-center relative"
                   style={{
                     maxHeight: '100vh',
                     '--rr-player-margin-bottom': '80px'
@@ -243,7 +241,7 @@ export default function PlayRecording({ events, onShowNext, isLoading, enableSho
               data-tooltip-content="Replay Current"
               disabled={(events || [])?.length < 2}
               key="replay"
-              className="w-full" // Full width
+              className="w-full sm:w-auto" // Ensure consistent width
               onClick={() => { setShowEndControls(false); initPlayer(); }}
             >
               <ReloadOutlined className="mr-2" /> Replay Current
@@ -253,7 +251,7 @@ export default function PlayRecording({ events, onShowNext, isLoading, enableSho
               data-tooltip-content="Play Next Session"
               key="next"
               type="primary"
-              className="w-full" // Full width
+              className="w-full" // Ensure consistent width
               style={{ backgroundColor: '#4CAF50' }}
               onClick={() => { handleShowNext(); }}
             >
@@ -272,4 +270,4 @@ export default function PlayRecording({ events, onShowNext, isLoading, enableSho
       </Modal>
     </div>
   );
-}
+};
