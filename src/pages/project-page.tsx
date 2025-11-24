@@ -50,7 +50,7 @@ export default function ProjectPage() {
                 return;
             }
             showSuccess('Project deleted successfully');
-            setShouldRefetch(shouldRefetch + 1);
+            setShouldRefetch(new Date().getTime());
             await setFetchAgainUserData(new Date().getTime());
         }
     };
@@ -212,7 +212,7 @@ export default function ProjectPage() {
                 </div>
 
                 {isDesktop ? (
-                    <GenericTable emptyText="No projects found. Add a new project to get started." columns={columns as ColumnsType<any>} data={data} tableKey="projects2" fetchData={fetchData} shouldRefetch={12} setData={setData} />
+                    <GenericTable emptyText="No projects found. Add a new project to get started." columns={columns as ColumnsType<any>} data={data} tableKey="projects2" fetchData={fetchData} shouldRefetch={shouldRefetch} setData={setData} />
                 ) : (
                     <GenericListView<Template> shouldRefetch={shouldRefetch} listKey="projects" renderItem={(item: Template, index: number) => renderItem(item, index)} emptyText="No projects found" showPagination={true} fetchData={fetchData} rowKey={(item: Template) => item._id || ''} />
                 )}
