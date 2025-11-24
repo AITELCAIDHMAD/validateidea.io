@@ -1,7 +1,7 @@
 import { DeleteOutlined, EditOutlined, EyeOutlined } from '@ant-design/icons';
 import { Button } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import GenericTable from '../components/GenericTable';
 import { isDevelopment } from '../config/config-front-end';
@@ -20,7 +20,7 @@ import GenericListView from '../ui-components/generic-list-view';
 export default function ProjectPage() {
     const navigate = useNavigate();
     const setCollapsed = useGlobal((state) => state.setCollapsed);
-    const [shouldRefetch, setShouldRefetch] = useState<number>(0);
+    const [shouldRefetch, setShouldRefetch] = useState<number>(new Date().getTime());
     const setFetchAgainUserData = useGlobal((state) => state.setFetchAgainUserData);
     const setTemplateData = useGlobal((state) => state.setTemplateData);
     const { userData } = useAuth();
@@ -170,11 +170,6 @@ export default function ProjectPage() {
     }, []);
 
 
-    useEffect(() => {
-        fetchData({ page: 1, pageSize: 10000 });
-    }, []);
-
-
     const renderItem = (item: Template, index: number) => {
         return (
             <div className="w-full bg-white dark:bg-gray-800 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200 p-4 mb-3 border border-gray-200 dark:border-gray-700">
@@ -217,7 +212,7 @@ export default function ProjectPage() {
                 </div>
 
                 {isDesktop ? (
-                    <GenericTable emptyText="No projects found. Add a new project to get started." columns={columns as ColumnsType<any>} data={data} tableKey="projects" fetchData={fetchData} shouldRefetch={shouldRefetch} setData={setData} />
+                    <GenericTable emptyText="No projects found. Add a new project to get started." columns={columns as ColumnsType<any>} data={data} tableKey="projects2" fetchData={fetchData} shouldRefetch={12} setData={setData} />
                 ) : (
                     <GenericListView<Template> shouldRefetch={shouldRefetch} listKey="projects" renderItem={(item: Template, index: number) => renderItem(item, index)} emptyText="No projects found" showPagination={true} fetchData={fetchData} rowKey={(item: Template) => item._id || ''} />
                 )}

@@ -63,7 +63,7 @@ export default function RecordingTable({ selectedRecordingId, handleRowClick, se
     //start refetch when any filter has changed
     const selectedDomain = useGlobal(state => state.selectedDomain);
     const timeRange = useGlobal(state => state.timeRange);
-    const [shouldRefetch, setShouldRefetch] = useState(0);
+    const [shouldRefetch, setShouldRefetch] = useState(new Date().getTime());
     const [params, setParams] = useState({});
 
 

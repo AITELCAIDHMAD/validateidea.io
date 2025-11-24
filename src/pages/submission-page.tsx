@@ -48,7 +48,7 @@ export default function FeedbackDataModal({ onClose, form_id }: { onClose: () =>
     // Listen to filter changes
     const selectedDomain = useGlobal(state => state.selectedDomain);
     const timeRange = useGlobal(state => state.timeRange);
-    const [shouldRefetch, setShouldRefetch] = useState(0)
+    const [shouldRefetch, setShouldRefetch] = useState(new Date().getTime())
     const { isMobile, isTablet } = useDeviceDetection();
     const [isExportLoading, setIsExportLoading] = useState(false)
     const [params, setParams] = useState({
@@ -60,15 +60,6 @@ export default function FeedbackDataModal({ onClose, form_id }: { onClose: () =>
 
     const [isLoading, setIsLoading] = useState(true)
 
-    // Trigger initial load when modal opens
-    useEffect(() => {
-        const fetchData = async () => {
-            const response = await fetchFeedbackData(params);
-            setData(response.data);
-            setIsLoading(false);
-        }
-        fetchData();
-    }, []);
 
 
     const firstRender = useRef(true);

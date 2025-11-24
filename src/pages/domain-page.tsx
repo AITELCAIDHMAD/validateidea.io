@@ -1,7 +1,7 @@
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Button, Space, Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import GenericTable from '../components/GenericTable';
 import { fetchServer2 } from '../fetchServer';
 import { useDeviceDetection } from '../hooks/useDeviceDetection';
@@ -157,9 +157,7 @@ export default function DomainPage() {
         };
     }, []);
 
-    useEffect(() => {
-        fetchData({ page: 1, pageSize: 10000 });
-    }, []);
+
 
 
     const renderDomainItem = (record: DomainType) => {

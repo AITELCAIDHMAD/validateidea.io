@@ -30,7 +30,7 @@ export default function FunnelPage() {
   //start refetch when any filter has changed
   const selectedDomain = useGlobal(state => state.selectedDomain);
   const timeRange = useGlobal(state => state.timeRange);
-  const [shouldRefetch, setShouldRefetch] = useState(0);
+  const [shouldRefetch, setShouldRefetch] = useState(new Date().getTime());
 
   const [data, setData] = useState<any[] | null>(null);
 
