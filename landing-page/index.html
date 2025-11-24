@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <title>Validate Idea - Test Your Startup Idea in Days, Not Months</title>
     <meta name="description"
         content="Create beautiful landing pages, collect user feedback, and analyze demand before building. Validate your startup idea fast with real data.">
@@ -49,9 +49,61 @@
     </script>
 
 
+    <style>
+        /* Prevent horizontal scroll */
+        * {
+            max-width: 100%;
+        }
+
+        html,
+        body {
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* Ensure containers don't overflow */
+        .container {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* Fix text wrapping */
+        h1,
+        h2,
+        h3,
+        h4,
+        p,
+        span {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        /* Ensure images are responsive */
+        img,
+        video {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Fix button and flex containers */
+        button,
+        .flex {
+            max-width: 100%;
+        }
+
+        /* Add proper box-sizing */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+    </style>
+
+
 </head>
 
-<body class="bg-gradient-to-br from-slate-50 via-orange-50 to-amber-50 text-gray-900 font-sans antialiased">
+<body
+    class="bg-gradient-to-br from-slate-50 via-orange-50 to-amber-50 text-gray-900 font-sans antialiased overflow-x-hidden">
 
 
     <!-- Header -->
