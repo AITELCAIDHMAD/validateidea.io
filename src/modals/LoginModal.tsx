@@ -162,7 +162,7 @@ export default function LoginModal() {
             <div style={isLoadingGmail || isDemo ? disabledStyle : {}} className="flex justify-center mb-[28px]">
               <GoogleOAuthProvider clientId="902432622838-5gmkjpcdii8od1loncnkjamphjjcm1iq.apps.googleusercontent.com">
                 {isLoadingGmail ? (
-                  <div className="flex flex-col items-center gap-[20px] py-[32px]">
+                  <div className="flex flex-col items-center gap-[20px] py-[32px] min-w-[300px]">
                     <div className="relative">
                       <div className="absolute inset-0 bg-blue-500/20 rounded-full blur-xl animate-pulse"></div>
                       <Spin indicator={<LoadingOutlined style={{ fontSize: 40 }} spin />} className="relative z-10" />
@@ -173,7 +173,7 @@ export default function LoginModal() {
                     </div>
                   </div>
                 ) : (
-                  <div className="w-full">
+                  <div className="w-full min-w-[300px]">
                     <div className="transform hover:scale-[1.02] transition-transform duration-200">
                       <GoogleLogin
                         onSuccess={handleGoogleSuccess}

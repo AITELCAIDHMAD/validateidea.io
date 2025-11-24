@@ -54,12 +54,12 @@ export const StartupProvider: React.FC<StartupProviderProps> = ({ children }) =>
             setListDomainObject(user?.domains || []);
 
 
-            if (listDomains.length > 0 && !selectedDomain) {
+            if (listDomains.length === 0 || !selectedDomain) {
                 setSelectedDomain(listDomains?.[0]);
             }
 
 
-            if (listDomains.length > 0 && !selectedDomainObject) {
+            if (listDomains.length === 0 || !selectedDomainObject) {
                 setSelectedDomainObject(user?.domains?.find((domain: Domain) => domain?.domain === listDomains?.[0]) || null);
             }
 
