@@ -90,13 +90,15 @@ export default function AnalyticPage() {
 
 
       <div className="min-h-screen w-full  py-[24px] mt-[5px] flex flex-col rounded-[8px]">
-        <div className="flex justify-between items-center px-[20px] mb-[16px] shadow-md p-[10px] rounded-md bg-white dark:bg-main-dark2">
-          <h2 className="text-[20px] font-bold text-gray-800 dark:text-gray-100 flex items-center gap-[8px] min-w-[300px]">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center px-[20px] mb-[16px] shadow-md p-[10px] rounded-md bg-white dark:bg-main-dark2 gap-[12px]">
+          <h2 className="text-[20px] font-bold text-gray-800 dark:text-gray-100 flex items-center gap-[8px] w-full sm:min-w-[300px] sm:w-auto">
             <ActiveVisitor />
             Online
 
           </h2>
-          <SelectedFilter />
+          <div className="w-full sm:w-auto">
+            <SelectedFilter />
+          </div>
         </div>
 
 

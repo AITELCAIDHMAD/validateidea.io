@@ -90,52 +90,52 @@ export default function PricingModal({ onClose }: { onClose: () => void }) {
 
 
 
-            <section className="py-20 px-4" style={{ zIndex: '9999999999999999' }}>
-                <div className="container mx-auto max-w-6xl">
-                    <div className="text-center mb-16">
-                        <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-4">
+            <section className="py-6 sm:py-10 px-1 sm:px-4" style={{ zIndex: '9999999999999999' }}>
+                <div className="container mx-auto lg:max-w-6xl w-full">
+                    <div className="text-center mb-8 sm:mb-16">
+                        <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-2 sm:mb-4 px-2">
                             Simple,  <span
                                 className="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-amber-600">One-Time </span>Payment
                         </h2>
-                        <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                        <p className="text-base sm:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto px-4">
                             No subscription, only one time payment. We are all bored by subscriptions.
                         </p>
                     </div>
 
-                    <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 lg:max-w-5xl mx-auto px-2 sm:px-0">
                         {pricingPlans.map((plan, index) => (
                             <div
                                 key={index}
-                                className={`bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8 hover:shadow-2xl transition-all duration-300 ${plan.isPopular ? 'border-2 border-orange-600 dark:border-orange-500 relative shadow-2xl' : ''
-                                    } ${plan.scale ? 'transform md:scale-105 hover:shadow-3xl' : ''}`}
+                                className={`bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-4 sm:p-6 lg:p-8 hover:shadow-2xl transition-all duration-300 ${plan.isPopular ? 'border-2 border-orange-600 dark:border-orange-500 relative shadow-2xl' : ''
+                                    } ${plan.scale ? 'transform lg:scale-105 hover:shadow-3xl' : ''}`}
                             >
                                 {plan.isPopular && (
-                                    <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                                    <div className="absolute -top-3 sm:-top-4 left-1/2 transform -translate-x-1/2">
                                         <span
-                                            className="bg-gradient-to-r from-orange-600 to-amber-600 text-white px-4 py-1 rounded-full text-sm font-semibold">
+                                            className="bg-gradient-to-r from-orange-600 to-amber-600 text-white px-3 sm:px-4 py-1 rounded-full text-xs sm:text-sm font-semibold">
                                             Most Popular
                                         </span>
                                     </div>
                                 )}
 
-                                <div className="text-center mb-6">
-                                    <h3 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">{plan.name}</h3>
-                                    <div className="flex items-baseline justify-center mb-4">
-                                        <span className="text-5xl font-bold text-gray-900 dark:text-gray-100">{plan.price}</span>
+                                <div className="text-center mb-4 sm:mb-6">
+                                    <h3 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">{plan.name}</h3>
+                                    <div className="flex items-baseline justify-center mb-2 sm:mb-4">
+                                        <span className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-gray-100">{plan.price}</span>
                                     </div>
-                                    <p className="text-orange-600 dark:text-orange-400">One time payment</p>
+                                    <p className="text-sm sm:text-base text-orange-600 dark:text-orange-400">One time payment</p>
                                 </div>
 
-                                <div className="mb-8">
-                                    <div className={`text-center py-3 ${plan.bgClass} rounded-lg mb-6`}>
-                                        <span className={`text-2xl font-bold ${plan.textClass}`}>{plan.ideas}</span>
+                                <div className="mb-4 sm:mb-8">
+                                    <div className={`text-center py-2 sm:py-3 ${plan.bgClass} rounded-lg mb-4 sm:mb-6`}>
+                                        <span className={`text-xl sm:text-2xl font-bold ${plan.textClass}`}>{plan.ideas}</span>
                                     </div>
 
-                                    <ul className="space-y-4">
+                                    <ul className="space-y-2 sm:space-y-4">
                                         {plan.features.map((feature, featureIndex) => (
                                             <li key={featureIndex} className="flex items-start" title={featuresHintInfo[featureIndex]}>
-                                                <i className="fas fa-check text-orange-600 dark:text-orange-400 mt-1 mr-3"></i>
-                                                <span className={`text-gray-600 dark:text-gray-400 ${feature === 'Unlimited session recording' || feature === 'Priority support' ? 'font-bold underline' : ''}`}>{feature}</span>
+                                                <i className="fas fa-check text-orange-600 dark:text-orange-400 mt-1 mr-2 sm:mr-3 text-sm sm:text-base flex-shrink-0"></i>
+                                                <span className={`text-sm sm:text-base text-gray-600 dark:text-gray-400 ${feature === 'Unlimited session recording' || feature === 'Priority support' ? 'font-bold underline' : ''}`}>{feature}</span>
 
                                             </li>
                                         ))}
@@ -144,7 +144,7 @@ export default function PricingModal({ onClose }: { onClose: () => void }) {
 
                                 <button
                                     onClick={() => window.open(plan.stripeLink, '_blank')}
-                                    className={`w-full py-3 px-6 font-semibold rounded-lg transition-all duration-300 ${plan.buttonClass} cursor-pointer`}
+                                    className={`w-full py-2 sm:py-3 px-4 sm:px-6 text-sm sm:text-base font-semibold rounded-lg transition-all duration-300 ${plan.buttonClass} cursor-pointer`}
                                 >
                                     {plan.buttonText}
                                 </button>
@@ -152,12 +152,12 @@ export default function PricingModal({ onClose }: { onClose: () => void }) {
                         ))}
                     </div>
 
-                    <div className="text-center mt-12 space-y-2">
-                        <p className="text-gray-600 dark:text-gray-400">
+                    <div className="text-center mt-8 sm:mt-12 space-y-2 px-4">
+                        <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400">
                             <i className="fas fa-shield-alt text-green-600 dark:text-green-400 mr-2"></i>
                             All plans include 30-day money-back guarantee
                         </p>
-                        <p className="text-gray-600 dark:text-gray-400">
+                        <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400">
                             <i className="fas fa-lock text-green-600 dark:text-green-400 mr-2"></i>
                             Payment is secured by Stripe
                         </p>

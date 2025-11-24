@@ -13,7 +13,7 @@ import {
   VideoCameraOutlined
 } from '@ant-design/icons'
 import type { MenuProps } from 'antd'
-import { App as AntApp, Button, Dropdown, Layout, Menu, Tooltip } from 'antd'
+import { App as AntApp, Button, Drawer, Dropdown, Layout, Menu, Tooltip } from 'antd'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext'
@@ -127,13 +127,25 @@ function AppLayout() {
   const collapsed = useGlobal((state) => state.collapsed)
   const setCollapsed = useGlobal((state) => state.setCollapsed)
   const [selectedKey, setSelectedKey] = useState('')
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false)
+  const [isMobile, setIsMobile] = useState(false)
   const navigate = useNavigate()
   const location = useLocation()
   const { darkMode } = useTheme()
   const { logout } = useAuth()
   const [showPricingModal, setShowPricingModal] = useState(false)
 
+  // Detect mobile screen size
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768)
+    }
 
+    checkMobile()
+    window.addEventListener('resize', checkMobile)
+
+    return () => window.removeEventListener('resize', checkMobile)
+  }, [])
 
   useEffect(() => {
     // Generate path to key map from routes config
@@ -154,6 +166,10 @@ function AppLayout() {
     const route = routesConfig.find(r => r.key === e.key)
     if (route) {
       navigate(route.path)
+      // Close mobile drawer after navigation
+      if (isMobile) {
+        setMobileDrawerOpen(false)
+      }
     } else {
       throw new Error(`Invalid menu key: ${e.key}`)
     }
@@ -183,141 +199,218 @@ function AppLayout() {
     }
   }
 
-  return (
-    <Layout style={{ minHeight: '100vh', height: '100vh', background: darkMode ? '#0a0a0a' : '#f5f5f5' }}>
-      <Sider
-        collapsible
-        collapsed={collapsed}
-        onCollapse={setCollapsed}
-        trigger={null}
-        width={280}
-        collapsedWidth={80}
-        style={{
-          background: darkMode ? '#111111' : '#ffffff',
-          borderRight: darkMode ? '1px solid #1f1f1f' : '1px solid rgba(0, 0, 0, 0.06)',
-          height: '100vh',
-          position: 'fixed',
-          left: 0,
-          top: 0,
-          bottom: 0,
-          overflow: 'auto',
-        }}
-      >
-        <div style={{
-          display: 'flex',
-          justifyContent: collapsed ? 'center' : 'space-between',
-          alignItems: 'center',
-          padding: collapsed ? '24px 16px' : '24px',
-          borderBottom: darkMode ? '1px solid #1f1f1f' : '1px solid rgba(0, 0, 0, 0.06)',
-          height: '80px',
-        }}>
-          {!collapsed && (
-            <div className='cursor-pointer' onClick={() => navigate('/dashboard')} style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M20 6L9 17l-5-5" stroke={darkMode ? '#f5f5f5' : '#1a1a1a'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              <div style={{
-                fontSize: '18px',
-                fontWeight: 600,
-                color: darkMode ? '#f5f5f5' : '#1a1a1a',
-                letterSpacing: '-0.02em',
-              }}>
-                Validate Idea.io
-              </div>
-            </div>
-          )}
-
-          {collapsed && (
-            <svg onClick={() => navigate('/dashboard')} className='cursor-pointer' width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  const renderSidebarContent = (isDrawer = false) => (
+    <>
+      <div style={{
+        display: 'flex',
+        justifyContent: (isDrawer || !collapsed) ? 'space-between' : 'center',
+        alignItems: 'center',
+        padding: (isDrawer || !collapsed) ? '24px' : '24px 16px',
+        borderBottom: darkMode ? '1px solid #1f1f1f' : '1px solid rgba(0, 0, 0, 0.06)',
+        height: '80px',
+      }}>
+        {(isDrawer || !collapsed) && (
+          <div className='cursor-pointer' onClick={() => {
+            navigate('/dashboard')
+            if (isDrawer) setMobileDrawerOpen(false)
+          }} style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M20 6L9 17l-5-5" stroke={darkMode ? '#f5f5f5' : '#1a1a1a'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-          )}
-
-          {!collapsed && (
-            <Button
-              type="text"
-              icon={<MenuFoldOutlined />}
-              onClick={() => setCollapsed(!collapsed)}
-              style={{
-                fontSize: '18px',
-                width: 40,
-                height: 40,
-                color: darkMode ? '#a0a0a0' : 'rgba(0, 0, 0, 0.65)',
-              }}
-            />
-          )}
-        </div>
-        {collapsed && (
-          <div style={{
-            display: 'flex',
-            justifyContent: 'center',
-            padding: '16px 0',
-            borderBottom: darkMode ? '1px solid #1f1f1f' : '1px solid rgba(0, 0, 0, 0.06)',
-          }}>
-            <Button
-              type="text"
-              icon={<MenuUnfoldOutlined />}
-              onClick={() => setCollapsed(!collapsed)}
-              style={{
-                fontSize: '18px',
-                width: 40,
-                height: 40,
-                color: darkMode ? '#a0a0a0' : 'rgba(0, 0, 0, 0.65)',
-              }}
-            />
+            <div style={{
+              fontSize: '18px',
+              fontWeight: 600,
+              color: darkMode ? '#f5f5f5' : '#1a1a1a',
+              letterSpacing: '-0.02em',
+            }}>
+              Validate Idea.io
+            </div>
           </div>
         )}
-        <Menu
-          theme={darkMode ? 'dark' : 'light'}
-          selectedKeys={[selectedKey]}
-          mode="inline"
-          items={items}
-          onClick={handleMenuClick}
-          style={{
-            border: 'none',
-            fontSize: '15px',
-            padding: '16px 8px',
-            background: darkMode ? '#111111' : '#ffffff',
-          }}
-          className="[&_.ant-menu-item]:h-[48px] [&_.ant-menu-item]:leading-[48px] [&_.ant-menu-item]:rounded-lg [&_.ant-menu-item]:my-1 [&_.ant-menu-item-icon]:text-[18px]"
-        />
-        <div style={{ position: 'absolute', bottom: 0, width: '100%' }}>
-          <Dropdown
-            menu={{ items: profileMenuItems, onClick: (e: any) => handleProfileMenuClick(e) }}
-            placement="topLeft"
-            trigger={['click']}
-          >
-            <div
-              style={{
-                padding: collapsed ? '20px 0' : '20px 24px',
-                cursor: 'pointer',
-                borderTop: darkMode ? '1px solid #1f1f1f' : '1px solid rgba(0, 0, 0, 0.06)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: collapsed ? 'center' : 'flex-start',
-                gap: '12px',
-                color: darkMode ? '#e0e0e0' : 'rgba(0, 0, 0, 0.85)',
-                transition: 'all 0.2s',
-                height: '72px',
-                background: darkMode ? '#111111' : '#ffffff',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = darkMode ? '#1a1a1a' : 'rgba(0, 0, 0, 0.02)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = darkMode ? '#111111' : '#ffffff';
-              }}
-            >
-              <ProfileComponent collapsed={collapsed} />
-            </div>
-          </Dropdown>
+
+        {collapsed && !isDrawer && (
+          <svg onClick={() => navigate('/dashboard')} className='cursor-pointer' width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 6L9 17l-5-5" stroke={darkMode ? '#f5f5f5' : '#1a1a1a'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        )}
+
+        {!collapsed && !isDrawer && (
+          <Button
+            type="text"
+            icon={<MenuFoldOutlined />}
+            onClick={() => setCollapsed(!collapsed)}
+            style={{
+              fontSize: '18px',
+              width: 40,
+              height: 40,
+              color: darkMode ? '#a0a0a0' : 'rgba(0, 0, 0, 0.65)',
+            }}
+          />
+        )}
+      </div>
+      {collapsed && !isDrawer && (
+        <div style={{
+          display: 'flex',
+          justifyContent: 'center',
+          padding: '16px 0',
+          borderBottom: darkMode ? '1px solid #1f1f1f' : '1px solid rgba(0, 0, 0, 0.06)',
+        }}>
+          <Button
+            type="text"
+            icon={<MenuUnfoldOutlined />}
+            onClick={() => setCollapsed(!collapsed)}
+            style={{
+              fontSize: '18px',
+              width: 40,
+              height: 40,
+              color: darkMode ? '#a0a0a0' : 'rgba(0, 0, 0, 0.65)',
+            }}
+          />
         </div>
-      </Sider>
+      )}
+      <Menu
+        theme={darkMode ? 'dark' : 'light'}
+        selectedKeys={[selectedKey]}
+        mode="inline"
+        items={items}
+        onClick={handleMenuClick}
+        style={{
+          border: 'none',
+          fontSize: '15px',
+          padding: '16px 8px',
+          background: darkMode ? '#111111' : '#ffffff',
+        }}
+        className="[&_.ant-menu-item]:h-[48px] [&_.ant-menu-item]:leading-[48px] [&_.ant-menu-item]:rounded-lg [&_.ant-menu-item]:my-1 [&_.ant-menu-item-icon]:text-[18px]"
+      />
+      <div style={{ position: 'absolute', bottom: 0, width: '100%' }}>
+        <Dropdown
+          menu={{ items: profileMenuItems, onClick: (e: any) => handleProfileMenuClick(e) }}
+          placement="topLeft"
+          trigger={['click']}
+        >
+          <div
+            style={{
+              padding: (collapsed && !isDrawer) ? '20px 0' : '20px 24px',
+              cursor: 'pointer',
+              borderTop: darkMode ? '1px solid #1f1f1f' : '1px solid rgba(0, 0, 0, 0.06)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: (collapsed && !isDrawer) ? 'center' : 'flex-start',
+              gap: '12px',
+              color: darkMode ? '#e0e0e0' : 'rgba(0, 0, 0, 0.85)',
+              transition: 'all 0.2s',
+              height: '72px',
+              background: darkMode ? '#111111' : '#ffffff',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = darkMode ? '#1a1a1a' : 'rgba(0, 0, 0, 0.02)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = darkMode ? '#111111' : '#ffffff';
+            }}
+          >
+            <ProfileComponent collapsed={collapsed && !isDrawer} />
+          </div>
+        </Dropdown>
+      </div>
+    </>
+  )
+
+  return (
+    <Layout style={{ minHeight: '100vh', height: '100vh', background: darkMode ? '#0a0a0a' : '#f5f5f5' }}>
+      {/* Mobile Header */}
+      {isMobile && (
+        <div style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          height: '64px',
+          background: darkMode ? '#111111' : '#ffffff',
+          borderBottom: darkMode ? '1px solid #1f1f1f' : '1px solid rgba(0, 0, 0, 0.06)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: '0 16px',
+          zIndex: 1000,
+        }}>
+          <Button
+            type="text"
+            icon={<MenuUnfoldOutlined />}
+            onClick={() => setMobileDrawerOpen(true)}
+            style={{
+              fontSize: '20px',
+              width: 40,
+              height: 40,
+              color: darkMode ? '#a0a0a0' : 'rgba(0, 0, 0, 0.65)',
+            }}
+          />
+          <div className='cursor-pointer' onClick={() => navigate('/dashboard')} style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 6L9 17l-5-5" stroke={darkMode ? '#f5f5f5' : '#1a1a1a'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <div style={{
+              fontSize: '16px',
+              fontWeight: 600,
+              color: darkMode ? '#f5f5f5' : '#1a1a1a',
+              letterSpacing: '-0.02em',
+            }}>
+              Validate Idea.io
+            </div>
+          </div>
+          <div style={{ width: 40 }} />
+        </div>
+      )}
+
+      {/* Mobile Drawer */}
+      {isMobile && (
+        <Drawer
+          placement="left"
+          onClose={() => setMobileDrawerOpen(false)}
+          open={mobileDrawerOpen}
+          closable={false}
+          width={280}
+          styles={{
+            body: { padding: 0, background: darkMode ? '#111111' : '#ffffff' },
+            header: { display: 'none' }
+          }}
+        >
+          <div style={{ height: '100%', position: 'relative', background: darkMode ? '#111111' : '#ffffff' }}>
+            {renderSidebarContent(true)}
+          </div>
+        </Drawer>
+      )}
+
+      {/* Desktop Sidebar */}
+      {!isMobile && (
+        <Sider
+          collapsible
+          collapsed={collapsed}
+          onCollapse={setCollapsed}
+          trigger={null}
+          width={280}
+          collapsedWidth={80}
+          style={{
+            background: darkMode ? '#111111' : '#ffffff',
+            borderRight: darkMode ? '1px solid #1f1f1f' : '1px solid rgba(0, 0, 0, 0.06)',
+            height: '100vh',
+            position: 'fixed',
+            left: 0,
+            top: 0,
+            bottom: 0,
+            overflow: 'auto',
+          }}
+        >
+          {renderSidebarContent(false)}
+        </Sider>
+      )}
+
       <Layout style={{
         background: darkMode ? '#0a0a0a' : '#f5f5f5',
-        marginLeft: collapsed ? 80 : 280,
+        marginLeft: isMobile ? 0 : (collapsed ? 80 : 280),
+        marginTop: isMobile ? '64px' : 0,
         transition: 'margin-left 0.2s',
-        height: '100vh',
+        height: isMobile ? 'calc(100vh - 64px)' : '100vh',
         overflow: 'auto',
       }}>
         <Content>
