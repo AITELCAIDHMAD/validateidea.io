@@ -17,6 +17,8 @@ import { showSuccess } from "../notification/notification";
 export default function CreateProjectPage() {
     const [openPricingModal, setOpenPricingModal] = useState(false);
 
+    const [isLoading, setIsLoading] = useState(false);
+
     const { userData } = useAuth();
     const [currentStep, setCurrentStep] = useState(0);
     const templateData = useGlobal((state) => state.templateData);
@@ -67,6 +69,8 @@ export default function CreateProjectPage() {
     };
 
     const handleFinish = async () => {
+
+        setIsLoading(true);
         if (!userData?.isPaid) {
 
             const user = await fetchServer2('/api/validateideaUser/get2', {
@@ -85,6 +89,8 @@ export default function CreateProjectPage() {
         }
 
         const response: any = await fetchServer2('/api/validateideaProject/createProject', templateData as any);
+
+        setIsLoading(false);
 
         if (response.error) {
             return;
@@ -132,7 +138,8 @@ export default function CreateProjectPage() {
                                 type="primary"
                                 onClick={handleFinish}
                                 icon={<SaveOutlined />}
-                                disabled={templateData === null}
+                                disabled={templateData === null || isLoading}
+                                loading={isLoading}
                             >
                                 Finish
                             </Button>

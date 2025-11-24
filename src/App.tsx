@@ -33,6 +33,7 @@ const DomainPage = lazy(() => import('./pages/domain-page'))
 const AnalyticPage = lazy(() => import('./pages/analytic-page/AnalyticPage'))
 const RecordingPage = lazy(() => import('./pages/recording-page/RecordingPage'))
 const CreateProjectPage = lazy(() => import('./pages/create-project-page'))
+const EditProjectPage = lazy(() => import('./pages/edit-project-page'))
 type MenuItem = Required<MenuProps>['items'][number]
 
 // Define routes configuration in one place
@@ -85,6 +86,15 @@ const routesConfig = [
     icon: <GlobalOutlined />,
     label: 'Create Project',
     component: CreateProjectPage,
+    hideInMenu: true,
+    parentKey: 'project',
+  },
+  {
+    key: 'edit-project',
+    path: '/project/edit',
+    icon: <GlobalOutlined />,
+    label: 'Edit Project',
+    component: EditProjectPage,
     hideInMenu: true,
     parentKey: 'project',
   },

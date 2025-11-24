@@ -34,7 +34,7 @@ export default function ProjectPage() {
 
     const handleEdit = (record: Template) => {
         setTemplateData(record as unknown as Template);
-        navigate(`/project/create`);
+        navigate(`/project/edit`);
     };
 
     const handleDelete = async (record: Template) => {
@@ -177,17 +177,19 @@ export default function ProjectPage() {
 
     const renderItem = (item: Template, index: number) => {
         return (
-            <div className="w-full dark:border-gray-700 p-[12px]">
-                <ul className="w-full m-0 p-0 mb-[8px]">
+            <div className="w-full bg-white dark:bg-gray-800 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200 p-4 mb-3 border border-gray-200 dark:border-gray-700">
+                <div className="space-y-3">
                     {columns.map((column: any, index: number) => (
-                        <li key={index} className="w-full mb-[8px] flex justify-between">
-                            <span className="text-[14px] text-gray-700 dark:text-gray-200 font-bold">{column.title}: </span>
-                            <span className="text-[14px] text-gray-900 dark:text-gray-50">
+                        <div key={index} className="flex justify-between items-start gap-4">
+                            <span className="text-sm font-semibold text-gray-600 dark:text-gray-400 min-w-[100px]">
+                                {column.title}
+                            </span>
+                            <span className="text-sm text-gray-900 dark:text-gray-100 text-right flex-1">
                                 {column.render ? column.render(item[column.dataIndex as keyof Template], item) : item[column.dataIndex as keyof Template]}
                             </span>
-                        </li>
+                        </div>
                     ))}
-                </ul>
+                </div>
             </div>
         );
     };

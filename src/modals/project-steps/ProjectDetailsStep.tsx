@@ -1,6 +1,5 @@
-import { UploadOutlined } from '@ant-design/icons';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Collapse, Input, Upload } from 'antd';
+import { Collapse, Input } from 'antd';
 import { useEffect, useRef, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -56,6 +55,23 @@ export default function ProjectDetailsStep({ onDataChange, projectData }: Projec
         mode: 'onChange',
     });
 
+    // Set subdomain error when there's a validation error
+    useEffect(() => {
+        if (errors.subdomain) {
+            onDataChange({
+                isSubdomainAvailableMessage: undefined,
+            });
+        } else if (!isCheckingSubdomain) {
+            // Only clear the error if we're not currently checking subdomain availability
+            // This prevents clearing the "subdomain taken" error
+            if (subdomainError && subdomainError.includes('validation')) {
+                onDataChange({
+                    isSubdomainAvailableMessage: "✓ Subdomain is available",
+                });
+            }
+        }
+    }, [errors.subdomain, isCheckingSubdomain]);
+
     const checkSubdomainExists = async (subdomain: string) => {
         if (!subdomain || subdomain === projectData?.subdomain) {
             setSubdomainError(null);
@@ -87,6 +103,7 @@ export default function ProjectDetailsStep({ onDataChange, projectData }: Projec
                 setSubdomainError(null);
                 onDataChange({
                     isSubdomainAvailableMessage: "✓ Subdomain is available",
+                    subdomain: subdomain,
                 });
             }
         } catch (error) {
@@ -136,7 +153,7 @@ export default function ProjectDetailsStep({ onDataChange, projectData }: Projec
                 formConfirmationMessage: formData.formConfirmationMessage,
             });
         }
-    }, [formData.subdomain, formData.visibility, formData.seoTitle, formData.seoDescription, formData.seoKeywords]);
+    }, [formData.subdomain, formData.visibility, formData.seoTitle, formData.seoDescription, formData.seoKeywords, formData.formConfirmationMessage]);
 
 
     return (
@@ -306,39 +323,6 @@ export default function ProjectDetailsStep({ onDataChange, projectData }: Projec
                                     )}
                                     <p className={`text-xs mt-1 ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>
                                         Keywords related to your project, separated by commas (e.g., &quot;web design, portfolio, creative&quot;)
-                                    </p>
-                                </div>
-                            </div>
-                        ),
-                    },
-                ]}
-            />
-
-            <Collapse
-                className={darkMode ? '[&_.ant-collapse-header]:bg-gray-800 [&_.ant-collapse-header]:text-gray-100 [&_.ant-collapse-content]:bg-gray-800 [&_.ant-collapse-content]:border-gray-700' : ''}
-                items={[
-                    {
-                        key: '3',
-                        label: 'Branding',
-                        children: (
-                            <div className="space-y-6">
-                                <div>
-                                    <label className={`block text-sm font-medium mb-2 ${darkMode ? 'text-gray-200' : 'text-gray-700'}`}>
-                                        Favicon
-                                    </label>
-                                    <Upload
-                                        listType="picture-card"
-                                        maxCount={1}
-                                        accept="image/*"
-                                        className={darkMode ? '[&_.ant-upload]:bg-gray-700 [&_.ant-upload]:border-gray-600' : ''}
-                                    >
-                                        <div>
-                                            <UploadOutlined className={darkMode ? 'text-gray-300' : ''} />
-                                            <div className={`mt-2 ${darkMode ? 'text-gray-300' : ''}`}>Upload Favicon</div>
-                                        </div>
-                                    </Upload>
-                                    <p className={`text-xs mt-1 ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>
-                                        Recommended size: 32x32px or 16x16px
                                     </p>
                                 </div>
                             </div>

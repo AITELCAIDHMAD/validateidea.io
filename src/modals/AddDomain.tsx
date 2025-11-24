@@ -193,7 +193,15 @@ export default function AddDomainModal({ data, onClose, onComplete }: AddDomainM
                             </div>
                         </div>
                         <p className="text-xs text-gray-600 dark:text-gray-400 mt-3">
-                            Note: DNS changes may take up to 48 hours to propagate.
+                            Note: DNS changes may take few hours to propagate. You can check the status at{' '}
+                            <a
+                                href="https://dnschecker.org/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-blue-600 dark:text-blue-400 hover:underline"
+                            >
+                                dnschecker.org
+                            </a>
                         </p>
                     </div>
 

@@ -1,5 +1,5 @@
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
-import { Button, Space, Tag, Typography } from 'antd';
+import { Button, Space, Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { useCallback, useEffect, useState } from 'react';
 import GenericTable from '../components/GenericTable';
@@ -162,34 +162,44 @@ export default function DomainPage() {
     }, []);
 
 
-
     const renderDomainItem = (record: DomainType) => {
         return (
-            <div className="w-full px-[10px] mb-[8px] transition-all">
-                <div className="w-full">
+            <div className="w-full bg-white dark:bg-gray-800 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200 p-4 mb-3 border border-gray-200 dark:border-gray-700">
+                <div className="space-y-3">
                     {/* Domain Name */}
-                    <div className="mb-[16px]">
-                        <Typography.Text className="text-[14px] font-semibold text-inherit">
+                    <div className="flex justify-between items-start gap-4">
+                        <span className="text-sm font-semibold text-gray-600 dark:text-gray-400 min-w-[100px]">
+                            Domain
+                        </span>
+                        <span className="text-sm text-gray-900 dark:text-gray-100 text-right flex-1 font-medium">
                             {record.domain}
-                        </Typography.Text>
+                        </span>
                     </div>
 
                     {/* Status */}
-                    <div className="mb-[16px]">
-                        <Tag color="green">
-                            Active
-                        </Tag>
+                    <div className="flex justify-between items-start gap-4">
+                        <span className="text-sm font-semibold text-gray-600 dark:text-gray-400 min-w-[100px]">
+                            Status
+                        </span>
+                        <span className="text-sm text-gray-900 dark:text-gray-100 text-right flex-1">
+                            <Tag color="green">
+                                Active
+                            </Tag>
+                        </span>
                     </div>
 
                     {/* Project ID */}
-                    <div className="mb-[16px]">
-                        <Typography.Text className="text-[12px] text-inherit">
-                            Project: {record.projectId}
-                        </Typography.Text>
+                    <div className="flex justify-between items-start gap-4">
+                        <span className="text-sm font-semibold text-gray-600 dark:text-gray-400 min-w-[100px]">
+                            Project
+                        </span>
+                        <span className="text-sm text-gray-900 dark:text-gray-100 text-right flex-1">
+                            {record.projectId}
+                        </span>
                     </div>
 
                     {/* Actions */}
-                    <div className="flex gap-[8px]">
+                    <div className="flex justify-end gap-[8px] pt-2 border-t border-gray-200 dark:border-gray-700">
                         <Button size="small" onClick={() => handleEdit(record)}>
                             Edit
                         </Button>

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { z } from 'zod';
 import { FRONT_END_URL } from '../../config/config-front-end';
 import { useAuth } from '../../context/AuthContext';
+import { useGlobal } from '../../context/globalContext';
 import { useTheme } from '../../context/ThemeContext';
 import GenericModal from '../../ui-components/GenericModal';
 import PreviewTemplateModal from '../PreviwTemplateModal';
@@ -74,6 +75,8 @@ export default function SelectTemplateStep({ templateData, onSelect }: SelectTem
     const [selectedTags, setSelectedTags] = useState<string[]>([]);
     const [previewTemplate, setPreviewTemplate] = useState<Template | null>(templateData || null);
     const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+
+    const listDomainObject = useGlobal(state => state.listDomainObject);
 
 
     const { userData } = useAuth();
@@ -173,7 +176,7 @@ export default function SelectTemplateStep({ templateData, onSelect }: SelectTem
         setSelectedTemplate(template.id);
 
         template.formConfirmationMessage = 'Thank you for your submission! you have been added to the waitlist.';
-        template.subdomain = template.subdomain + '-' + userData?.count?.toString();
+        template.subdomain = template.subdomain + '-' + userData?.count?.toString() + '' + listDomainObject.length;
         template.isSubdomainAvailableMessage = '✓ Subdomain is available';
         onSelect(template);
     };
