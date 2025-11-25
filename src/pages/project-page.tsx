@@ -1,4 +1,4 @@
-import { DeleteOutlined, EditOutlined, EyeOutlined } from '@ant-design/icons';
+import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Button, Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { useCallback, useState } from 'react';
@@ -12,6 +12,7 @@ import { useDeviceDetection } from '../hooks/useDeviceDetection';
 import { Template } from '../modals/project-steps/SelectTemplateStep';
 import { showSuccess } from '../notification/notification';
 import AddButton from '../ui-components/Button/AddButton';
+import Arrow from '../ui-components/Button/Arrow';
 import RenderTimeAgo from '../ui-components/Button/RenderTimeAgo';
 import { showConfirmation } from '../ui-components/confirmation';
 import GenericListView from '../ui-components/generic-list-view';
@@ -70,8 +71,10 @@ export default function ProjectPage() {
                     className="text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-2"
                 >
 
-                    <EyeOutlined className="text-gray-600 dark:text-gray-400" />
-                    {text || '-'}
+                    <div className="group-hover:scale-105 transition-all duration-200 flex items-center gap-2">
+                        <span>{text + ".validateidea.io"}</span>
+                        <Arrow />
+                    </div>
                 </a>
             ),
         },

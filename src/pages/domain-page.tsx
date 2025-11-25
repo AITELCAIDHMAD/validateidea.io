@@ -1,4 +1,4 @@
-import { DeleteOutlined, EditOutlined, LinkOutlined } from '@ant-design/icons';
+import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Button, Space, Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { useCallback, useState } from 'react';
@@ -9,6 +9,7 @@ import { useDeviceDetection } from '../hooks/useDeviceDetection';
 import AddDomainModal from '../modals/AddDomain';
 import { showSuccess } from '../notification/notification';
 import AddButton from '../ui-components/Button/AddButton';
+import Arrow from '../ui-components/Button/Arrow';
 import RenderTimeAgo from '../ui-components/Button/RenderTimeAgo';
 import { showConfirmation } from '../ui-components/confirmation';
 import GenericListView from '../ui-components/generic-list-view';
@@ -37,7 +38,17 @@ export default function DomainPage() {
             dataIndex: 'domain',
             key: 'domain',
             sorter: (a, b) => a.domain.localeCompare(b.domain),
-            render: (text) => <span className="font-semibold text-gray-900 dark:text-gray-100">{text}</span>,
+            render: (text, record) => (
+                <a
+                    href={`https://${text}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 inline-flex items-center group"
+                >
+                    {text}
+                    <Arrow />
+                </a>
+            ),
         },
 
         {
@@ -50,9 +61,12 @@ export default function DomainPage() {
                     href={isDevelopment ? `http://localhost:4000/router/${text}` : `https://${text}.validateidea.io`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-600 dark:text-blue-400 hover:underline"
+                    className="text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center group"
                 >
-                    <Tag color="blue" icon={<LinkOutlined />}>{text + ".validateidea.io"}</Tag>
+                    <Tag color="blue" className="group-hover:scale-105 transition-all duration-200 flex items-center gap-2">
+                        <span>{text + ".validateidea.io"}</span>
+                        <Arrow />
+                    </Tag>
                 </a>
             ),
         },

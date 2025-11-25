@@ -8,17 +8,6 @@ export default function PreviewIframe2({ html, isFirstTime = false, shouldScroll
         const iframe = iframeRef.current;
         if (!iframe) return;
 
-        // Add x-cloak CSS to HTML if not present
-        let processedHtml = html;
-        if (!html.includes('[x-cloak]') && html.includes('x-cloak')) {
-            // Find the closing </head> tag and inject the style before it
-            const headCloseIndex = html.indexOf('</head>');
-            if (headCloseIndex !== -1) {
-                const xCloakStyle = '<style>[x-cloak] { display: none !important; }</style>';
-                processedHtml = html.slice(0, headCloseIndex) + xCloakStyle + html.slice(headCloseIndex);
-            }
-        }
-
         // Get iframe document
         const doc = iframe.contentDocument || iframe.contentWindow?.document;
         if (!doc) return;
@@ -29,14 +18,14 @@ export default function PreviewIframe2({ html, isFirstTime = false, shouldScroll
         if (isEmpty) {
             // First load - write directly
             doc.open();
-            doc.write(processedHtml);
+            doc.write(html);
             doc.close();
         } else {
             // Subsequent updates - update body content only to avoid blink
             if (doc.body) {
                 // Parse the new HTML to extract body content
                 const parser = new DOMParser();
-                const newDoc = parser.parseFromString(processedHtml, 'text/html');
+                const newDoc = parser.parseFromString(html, 'text/html');
 
                 // Update head if needed (styles, scripts)
                 if (newDoc.head && doc.head) {

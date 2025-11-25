@@ -186,6 +186,7 @@ export default function DashboardPage() {
                                     <YAxis
                                         stroke={darkMode ? '#888' : '#666'}
                                         style={{ fontSize: '12px' }}
+                                        allowDecimals={false}
                                     />
                                     <Tooltip
                                         contentStyle={{

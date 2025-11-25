@@ -402,7 +402,7 @@ export default function CustomizeTemplateAI({
                                 <div className="relative">
 
                                     {isLoading && (
-                                        <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-20 rounded-lg z-10">
+                                        <div className="absolute inset-0 flex items-center justify-center  bg-white/50 dark:bg-gray-900/50">
                                             <Spin size="large" />
                                         </div>
                                     )}
@@ -421,6 +421,7 @@ export default function CustomizeTemplateAI({
                                         </div>
                                         {/* Content area */}
                                         <div style={{ minHeight: '500px', maxHeight: '700px', overflow: 'auto' }}>
+
                                             <PreviewIframe2 html={previewHtml} isFirstTime={isFirstTime} />
                                         </div>
                                     </div>
