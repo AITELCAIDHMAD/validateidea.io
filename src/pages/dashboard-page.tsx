@@ -58,7 +58,7 @@ export default function DashboardPage() {
     }, []);
 
     return (
-        <div className={`min-h-screen p-6`}>
+        <div className={`w-full h-full px-6 py-12 bg-gradient-to-br from-slate-50 via-blue-50/30 to-purple-50/30 dark:from-gray-950 dark:via-blue-950/20 dark:to-purple-950/20 overflow-auto`}>
             <div className="max-w-7xl mx-auto">
                 <h1 className={`text-3xl font-bold mb-8 ${darkMode ? 'text-white' : 'text-gray-900'}`}>
                     Dashboard Overview

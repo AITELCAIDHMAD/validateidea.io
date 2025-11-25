@@ -73,12 +73,13 @@ export default function NavigationBar({ setCurrentStep, currentStep, steps, isLo
 
 
     return (
-        <div className="flex justify-between items-center py-[10px]">
+        <div className="flex justify-between items-center ">
             <div>
                 {currentStep > 0 && <Button
                     onClick={handlePrevious}
                     disabled={currentStep === 0}
                     icon={<ArrowLeftOutlined />}
+                    className="font-bold"
                 >
                     Previous
                 </Button>
@@ -90,6 +91,7 @@ export default function NavigationBar({ setCurrentStep, currentStep, steps, isLo
                     onClick={handleNext}
                     icon={<ArrowRightOutlined />}
                     disabled={!isValidTemplate(templateData as TemplateFormData)}
+                    className="font-bold"
                 >
                     Next
                 </Button>
@@ -99,6 +101,7 @@ export default function NavigationBar({ setCurrentStep, currentStep, steps, isLo
                         icon={<SaveOutlined />}
                         disabled={templateData === null || isLoading}
                         loading={isLoading}
+                        className="font-bold"
                     >
                         Finish
                     </Button>
