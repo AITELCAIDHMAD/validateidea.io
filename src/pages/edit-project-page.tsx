@@ -38,21 +38,18 @@ export default function EditProjectPage() {
 
 
     return (
-        <div className="w-full h-full px-6 py-12 bg-gradient-to-br from-slate-50 via-blue-50/30 to-purple-50/30 dark:from-gray-950 dark:via-blue-950/20 dark:to-purple-950/20 overflow-auto">
+        <div className="w-full h-full  bg-gradient-to-br from-slate-50 via-blue-50/30 to-purple-50/30 dark:from-gray-950 dark:via-blue-950/20 dark:to-purple-950/20 overflow-auto">
 
-            <div >
-
-
+            <div className="px-2 py-2">
                 <NavigationBar setCurrentStep={setCurrentStep} currentStep={currentStep} steps={steps} isLoading={isLoading} userData={userData} setOpenPricingModal={setOpenPricingModal} setIsLoading={setIsLoading} />
+            </div>
 
 
-
-                <div className="bg-white dark:bg-gray-800  rounded-lg shadow-md">
-                    <div className="w-full h-full">
-                        {steps[currentStep].content}
-                    </div>
-
+            <div className=" rounded-lg shadow-md">
+                <div className="w-full h-full">
+                    {steps[currentStep].content}
                 </div>
+
             </div>
             {openPricingModal && <PricingModal onClose={() => setOpenPricingModal(false)} />}
         </div >

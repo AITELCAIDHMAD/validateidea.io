@@ -4,8 +4,7 @@ import type { ColumnsType } from 'antd/es/table';
 import type { SortOrder } from 'antd/es/table/interface';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { debounce } from 'lodash';
-
+import debounce from 'lodash/debounce';
 
 import './AntdTable.css';
 import ExportButton from './exportButton';

@@ -94,6 +94,11 @@ export default function IframeViewer({ html, viewport, maxHeight }: { html: stri
                 doc.write(html);
                 doc.close();
 
+                // Inject x-cloak CSS immediately after writing content
+                const style = doc.createElement('style');
+                style.textContent = '[x-cloak] { display: none !important; }';
+                doc.head?.insertBefore(style, doc.head.firstChild);
+
                 // Update height and mute media after content loads
                 const handleLoad = () => {
                     updateHeight();

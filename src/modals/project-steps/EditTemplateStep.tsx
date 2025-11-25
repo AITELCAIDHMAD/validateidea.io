@@ -39,8 +39,13 @@ export default function EditTemplateStep2() {
         }
     }, [isMobile]);
 
-    const handleBodyChange = (bodyPart: string) => {
+    const handleBodyChange = (bodyPart: string, css: string) => {
         const $ = cheerio.load(templateData?.html || '');
+
+
+        // add styles to head
+        $('head').append(`<style>${css}</style>`);
+
         const headPart = $('head').html() || '';
 
         const fullHtml = headPart + bodyPart;

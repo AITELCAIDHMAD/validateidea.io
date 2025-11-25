@@ -13,10 +13,10 @@ import { Template } from '../SelectTemplateStep';
 
 import gjsTailwind from 'grapesjs-tailwind';
 import { uploadFiles } from '../../../fetchServer';
-import { form1, form10, form11, form12, form13, form14, form15, form16, form17, form18, form19, form2, form20, form3, form4, form5, form6, form7, form8, form9 } from './FormsComponent';
+import { form1, form10, form11, form12, form13, form14, form15, form16, form17, form18, form19, form2, form20, form21, form22, form23, form24, form25, form3, form4, form5, form6, form7, form8, form9 } from './FormsComponent';
 
 
-export default function EditorTab({ templateData, onBodyChange }: { templateData: Template | null, onBodyChange: (bodyPart: string) => void }) {
+export default function EditorTab({ templateData, onBodyChange }: { templateData: Template | null, onBodyChange: (bodyPart: string, css: string) => void }) {
     const editorRef = useRef<Editor | null>(null);
     const containerRef = useRef<HTMLDivElement>(null);
 
@@ -56,6 +56,15 @@ export default function EditorTab({ templateData, onBodyChange }: { templateData
                     },
                     [gjsTailwind as any]: {},
                 },
+                domComponents: {
+                    // Forces all new component styles to be inline
+                    stylePrefix: '',
+                },
+                cssComposer: {
+                    rules: [],
+                },
+
+
                 canvas: {
                     styles: [
                         'https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css',
@@ -287,6 +296,14 @@ export default function EditorTab({ templateData, onBodyChange }: { templateData
             });
 
 
+            editorRef.current.BlockManager.add('signup-form-21', form21);
+
+            editorRef.current.BlockManager.add('signup-form-22', form22);
+
+            editorRef.current.BlockManager.add('signup-form-23', form23);
+            editorRef.current.BlockManager.add('signup-form-24', form24);
+            editorRef.current.BlockManager.add('signup-form-25', form25);
+
             editorRef.current.BlockManager.add('signup-form-2', form1);
 
             editorRef.current.BlockManager.add('signup-form-2', form2);
@@ -350,11 +367,23 @@ export default function EditorTab({ templateData, onBodyChange }: { templateData
             });
 
             // Force inline CSS styles
-            editorRef.current.on('component:update', (component) => {
-                const styles = component.getStyle();
-                if (Object.keys(styles).length > 0) {
-                    component.addStyle(styles);
+            editorRef.current.on('component:update', (cmp) => {
+                const style = cmp.getStyle();
+                if (style && Object.keys(style).length) {
+                    cmp.setStyle(style); // forces inline style refresh
                 }
+            });
+
+            // Force inline styles on component add
+            editorRef.current.on('component:add', (cmp) => {
+                const convertToInline = (comp: any) => {
+                    const styles = comp.getStyle();
+                    if (Object.keys(styles).length > 0) {
+                        comp.addStyle(styles);
+                    }
+                    comp.components().forEach(convertToInline);
+                };
+                convertToInline(cmp);
             });
 
             // Convert existing styles to inline on load
@@ -376,7 +405,7 @@ export default function EditorTab({ templateData, onBodyChange }: { templateData
                     const bodyPart = editorRef.current.getHtml();
 
 
-                    onBodyChange(bodyPart);
+                    onBodyChange(bodyPart, editorRef.current.getCss() || '');
                 }
             });
 

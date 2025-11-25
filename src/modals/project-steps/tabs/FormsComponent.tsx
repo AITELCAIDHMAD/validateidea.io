@@ -764,3 +764,203 @@ export const form20 = {
         </div>
     `,
 }
+
+
+export const form21 = {
+    label: `
+        <div class="text-center p-2">
+            <div class="bg-blue-50 border-2 border-blue-300 rounded-lg p-3 mb-2">
+                <div class="font-semibold text-[13px] text-blue-900 mb-1.5">Newsletter</div>
+                <div class="flex gap-1 mb-1.5">
+                    <div class="flex-1 bg-white border border-blue-300 rounded-md p-1 text-[9px] text-gray-400">Email</div>
+                    <div class="bg-blue-500 text-white rounded-md px-2 py-1 text-[9px] font-medium">Subscribe</div>
+                </div>
+            </div>
+            <div class="text-[10px] text-gray-500">Form 21</div>
+        </div>
+    `,
+    category: 'Forms',
+    type: 'full-row',
+    order: 1,
+    content: `
+        <div class="max-w-4xl mx-auto p-4 sm:p-8 bg-blue-50 border-2 border-blue-300 rounded-lg">
+            <h2 class="text-xl sm:text-2xl font-semibold text-blue-900 mb-2 text-center">Stay Updated</h2>
+            <p class="text-sm text-blue-700 mb-6 text-center">Subscribe to our newsletter for the latest updates.</p>
+            <form class="flex flex-col sm:flex-row gap-3">
+                <input 
+                    type="email" 
+                    name="email" 
+                    placeholder="Enter your email" 
+                    required
+                    class="flex-1 px-4 py-3 bg-white border border-blue-300 rounded-md outline-none text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                />
+                <button 
+                    type="submit" 
+                    class="bg-blue-500 text-white font-medium px-6 py-3 rounded-md border-none cursor-pointer text-sm whitespace-nowrap hover:bg-blue-600 transition-colors"
+                >
+                    Subscribe
+                </button>
+            </form>
+        </div>
+    `,
+}
+
+
+export const form22 = {
+    label: `
+        <div class="text-center p-2">
+            <div class="bg-emerald-50 border-2 border-emerald-300 rounded-lg p-3 mb-2">
+                <div class="font-semibold text-[13px] text-emerald-900 mb-1.5">Quick Search</div>
+                <div class="flex gap-1 mb-1.5">
+                    <div class="flex-1 bg-white border border-emerald-300 rounded-md p-1 text-[9px] text-gray-400">Search</div>
+                    <div class="bg-emerald-500 text-white rounded-md px-2 py-1 text-[9px] font-medium">Go</div>
+                </div>
+            </div>
+            <div class="text-[10px] text-gray-500">Form 22</div>
+        </div>
+    `,
+    category: 'Forms',
+    type: 'full-row',
+    order: 1,
+    content: `
+        <div class="max-w-3xl mx-auto p-4 sm:p-8 bg-emerald-50 border-2 border-emerald-300 rounded-lg">
+            <h2 class="text-xl sm:text-2xl font-semibold text-emerald-900 mb-2 text-center">Quick Search</h2>
+            <p class="text-sm text-emerald-700 mb-6 text-center">Find what you're looking for instantly.</p>
+            <form class="flex flex-col sm:flex-row gap-3">
+                <input 
+                    type="text" 
+                    name="search" 
+                    placeholder="Type your search query..." 
+                    required
+                    class="flex-1 px-4 py-3 bg-white border border-emerald-300 rounded-md outline-none text-sm focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
+                />
+                <button 
+                    type="submit" 
+                    class="bg-emerald-500 text-white font-medium px-6 py-3 rounded-md border-none cursor-pointer text-sm whitespace-nowrap hover:bg-emerald-600 transition-colors"
+                >
+                    Search
+                </button>
+            </form>
+        </div>
+    `,
+}
+
+
+export const form23 = {
+    label: `
+        <div class="text-center p-2">
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-lg p-3 mb-2">
+                <div class="font-semibold text-[13px] text-amber-900 mb-1.5">Get Started</div>
+                <div class="flex gap-1 mb-1.5">
+                    <div class="flex-1 bg-white border border-amber-300 rounded-md p-1 text-[9px] text-gray-400">Email</div>
+                    <div class="bg-amber-500 text-white rounded-md px-2 py-1 text-[9px] font-medium">Start</div>
+                </div>
+            </div>
+            <div class="text-[10px] text-gray-500">Form 23</div>
+        </div>
+    `,
+    category: 'Forms',
+    type: 'full-row',
+    order: 1,
+    content: `
+        <div class="max-w-2xl mx-auto p-4 sm:p-8 bg-amber-50 border-2 border-amber-300 rounded-lg">
+            <h2 class="text-xl sm:text-2xl font-semibold text-amber-900 mb-2 text-center">Get Started Today</h2>
+            <p class="text-sm text-amber-700 mb-6 text-center">Enter your email to begin your journey.</p>
+            <form class="flex flex-col sm:flex-row gap-3">
+                <input 
+                    type="email" 
+                    name="email" 
+                    placeholder="Your email address" 
+                    required
+                    class="flex-1 px-4 py-3 bg-white border border-amber-300 rounded-md outline-none text-sm focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                />
+                <button 
+                    type="submit" 
+                    class="bg-amber-500 text-white font-medium px-6 py-3 rounded-md border-none cursor-pointer text-sm whitespace-nowrap hover:bg-amber-600 transition-colors"
+                >
+                    Get Started
+                </button>
+            </form>
+        </div>
+    `,
+}
+
+
+export const form24 = {
+    label: `
+        <div class="text-center p-2">
+            <div class="bg-purple-50 border-2 border-purple-300 rounded-lg p-3 mb-2">
+                <div class="font-semibold text-[13px] text-purple-900 mb-1.5">Join Waitlist</div>
+                <div class="flex gap-1 mb-1.5">
+                    <div class="flex-1 bg-white border border-purple-300 rounded-md p-1 text-[9px] text-gray-400">Email</div>
+                    <div class="bg-purple-500 text-white rounded-md px-2 py-1 text-[9px] font-medium">Join</div>
+                </div>
+            </div>
+            <div class="text-[10px] text-gray-500">Form 24</div>
+        </div>
+    `,
+    category: 'Forms',
+    type: 'full-row',
+    order: 1,
+    content: `
+        <div class="max-w-3xl mx-auto p-4 sm:p-8 bg-purple-50 border-2 border-purple-300 rounded-lg">
+            <h2 class="text-xl sm:text-2xl font-semibold text-purple-900 mb-2 text-center">Join the Waitlist</h2>
+            <p class="text-sm text-purple-700 mb-6 text-center">Be the first to know when we launch.</p>
+            <form class="flex flex-col sm:flex-row gap-3">
+                <input 
+                    type="email" 
+                    name="email" 
+                    placeholder="Enter your email" 
+                    required
+                    class="flex-1 px-4 py-3 bg-white border border-purple-300 rounded-md outline-none text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                />
+                <button 
+                    type="submit" 
+                    class="bg-purple-500 text-white font-medium px-6 py-3 rounded-md border-none cursor-pointer text-sm whitespace-nowrap hover:bg-purple-600 transition-colors"
+                >
+                    Join Waitlist
+                </button>
+            </form>
+        </div>
+    `,
+}
+
+
+export const form25 = {
+    label: `
+        <div class="text-center p-2">
+            <div class="bg-teal-50 border-2 border-teal-300 rounded-lg p-3 mb-2">
+                <div class="font-semibold text-[13px] text-teal-900 mb-1.5">Contact Us</div>
+                <div class="flex gap-1 mb-1.5">
+                    <div class="flex-1 bg-white border border-teal-300 rounded-md p-1 text-[9px] text-gray-400">Email</div>
+                    <div class="bg-teal-500 text-white rounded-md px-2 py-1 text-[9px] font-medium">Send</div>
+                </div>
+            </div>
+            <div class="text-[10px] text-gray-500">Form 25</div>
+        </div>
+    `,
+    category: 'Forms',
+    type: 'full-row',
+    order: 1,
+    content: `
+        <div class="max-w-4xl mx-auto p-4 sm:p-8 bg-teal-50 border-2 border-teal-300 rounded-lg">
+            <h2 class="text-xl sm:text-2xl font-semibold text-teal-900 mb-2 text-center">Contact Us</h2>
+            <p class="text-sm text-teal-700 mb-6 text-center">We'd love to hear from you. Drop us a message!</p>
+            <form class="flex flex-col sm:flex-row gap-3">
+                <input 
+                    type="email" 
+                    name="email" 
+                    placeholder="Your email address" 
+                    required
+                    class="flex-1 px-4 py-3 bg-white border border-teal-300 rounded-md outline-none text-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                />
+                <button 
+                    type="submit" 
+                    class="bg-teal-500 text-white font-medium px-6 py-3 rounded-md border-none cursor-pointer text-sm whitespace-nowrap hover:bg-teal-600 transition-colors"
+                >
+                    Send Message
+                </button>
+            </form>
+        </div>
+    `,
+}

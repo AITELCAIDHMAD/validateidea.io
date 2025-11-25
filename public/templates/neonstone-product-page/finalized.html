@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" x-data>
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -61,21 +62,33 @@
         }
     </script>
     <style>
+        [x-cloak] {
+            display: none !important;
+        }
+
         .gradient-text {
             background: linear-gradient(135deg, #d946ef 0%, #ec4899 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
+
         .hover-lift {
             transition: all 0.3s ease;
         }
+
         .hover-lift:hover {
             transform: translateY(-5px);
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
         }
-        [x-cloak] { display: none !important; }
-        .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+        [x-cloak] {
+            display: none !important;
+        }
+
+        .safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
     </style>
     <script>
         document.addEventListener('alpine:init', () => {
@@ -91,31 +104,44 @@
         });
     </script>
 </head>
+
 <body class="bg-stone-50 text-stone-900 font-sans">
     <!-- Navigation -->
-    <nav x-data="{open:false, scrolled:false, progress:0}" @scroll.window="scrolled = window.scrollY > 10; progress = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100" class="bg-white/80 backdrop-blur supports-backdrop-blur:bg-white/70 border-b border-stone-100 sticky top-0 z-50 transition-all duration-300" :class="scrolled ? 'shadow-sm' : ''">
+    <nav x-data="{open:false, scrolled:false, progress:0}"
+        @scroll.window="scrolled = window.scrollY > 10; progress = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100"
+        class="bg-white/80 backdrop-blur supports-backdrop-blur:bg-white/70 border-b border-stone-100 sticky top-0 z-50 transition-all duration-300"
+        :class="scrolled ? 'shadow-sm' : ''">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <div class="flex items-center">
                     <a href="#" class="flex items-center group">
                         <span class="text-2xl font-extrabold text-stone-900 gradient-text tracking-tight">NexusPC</span>
-                        <span class="ml-2 inline-flex items-center rounded-full bg-fuchsia-100 text-fuchsia-600 text-xs font-semibold px-2 py-0.5 animate-pulse-slow">Pro</span>
+                        <span
+                            class="ml-2 inline-flex items-center rounded-full bg-fuchsia-100 text-fuchsia-600 text-xs font-semibold px-2 py-0.5 animate-pulse-slow">Pro</span>
                     </a>
                 </div>
                 <div class="hidden md:block">
                     <div class="ml-10 flex items-center space-x-2">
-                        <a href="#" class="text-stone-600 hover:text-stone-900 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Home</a>
-                        <a href="#" class="text-stone-600 hover:text-stone-900 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Products</a>
-                        <a href="#" class="text-stone-600 hover:text-stone-900 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Build Guide</a>
-                        <a href="#" class="text-stone-600 hover:text-stone-900 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Support</a>
-                        <button class="relative bg-fuchsia-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-fuchsia-700 transition duration-200 font-medium shadow hover:shadow-md">
+                        <a href="#"
+                            class="text-stone-600 hover:text-stone-900 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Home</a>
+                        <a href="#"
+                            class="text-stone-600 hover:text-stone-900 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Products</a>
+                        <a href="#"
+                            class="text-stone-600 hover:text-stone-900 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Build
+                            Guide</a>
+                        <a href="#"
+                            class="text-stone-600 hover:text-stone-900 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Support</a>
+                        <button
+                            class="relative bg-fuchsia-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-fuchsia-700 transition duration-200 font-medium shadow hover:shadow-md">
                             <i class="fas fa-shopping-cart mr-2"></i>Cart
-                            <span class="absolute -top-2 -right-2 bg-pink-500 text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center">2</span>
+                            <span
+                                class="absolute -top-2 -right-2 bg-pink-500 text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center">2</span>
                         </button>
                     </div>
                 </div>
                 <div class="md:hidden">
-                    <button @click="open = !open" class="text-stone-600 hover:text-stone-900 p-2 rounded-md hover:bg-stone-100 transition">
+                    <button @click="open = !open"
+                        class="text-stone-600 hover:text-stone-900 p-2 rounded-md hover:bg-stone-100 transition">
                         <span class="sr-only">Toggle menu</span>
                         <i :class="open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars'" class="text-xl"></i>
                     </button>
@@ -124,7 +150,8 @@
         </div>
         <!-- Scroll progress -->
         <div class="h-0.5 bg-stone-200">
-            <div class="h-0.5 bg-gradient-to-r from-fuchsia-600 to-pink-600 transition-all" :style="`width:${progress}%;`"></div>
+            <div class="h-0.5 bg-gradient-to-r from-fuchsia-600 to-pink-600 transition-all"
+                :style="`width:${progress}%;`"></div>
         </div>
         <!-- Mobile menu -->
         <div x-cloak x-show="open" x-transition class="md:hidden bg-white/95 backdrop-blur border-t border-stone-100">
@@ -133,7 +160,8 @@
                 <a href="#" class="block text-stone-700 hover:text-stone-900 py-2">Products</a>
                 <a href="#" class="block text-stone-700 hover:text-stone-900 py-2">Build Guide</a>
                 <a href="#" class="block text-stone-700 hover:text-stone-900 py-2">Support</a>
-                <button class="w-full bg-gradient-to-r from-fuchsia-600 to-pink-600 text-white py-2 rounded-lg hover:from-fuchsia-700 hover:to-pink-700 transition font-medium">
+                <button
+                    class="w-full bg-gradient-to-r from-fuchsia-600 to-pink-600 text-white py-2 rounded-lg hover:from-fuchsia-700 hover:to-pink-700 transition font-medium">
                     <i class="fas fa-shopping-cart mr-2"></i>View Cart
                 </button>
             </div>
@@ -174,55 +202,56 @@
                     loading: true
                 }">
                 <div class="relative">
-                    <div class="absolute -inset-2 bg-gradient-to-tr from-fuchsia-200/40 via-pink-200/30 to-transparent rounded-2xl blur-2xl"></div>
-                    <div class="relative bg-white rounded-xl shadow-sm border border-stone-100 p-4 sm:p-6 mb-6 hover-lift overflow-hidden">
+                    <div
+                        class="absolute -inset-2 bg-gradient-to-tr from-fuchsia-200/40 via-pink-200/30 to-transparent rounded-2xl blur-2xl">
+                    </div>
+                    <div
+                        class="relative bg-white rounded-xl shadow-sm border border-stone-100 p-4 sm:p-6 mb-6 hover-lift overflow-hidden">
                         <div class="aspect-[4/3] w-full overflow-hidden rounded-lg group">
-                            <img
-                                :src="images[active].src"
-                                :alt="images[active].alt"
-                                loading="eager"
-                                fetchpriority="high"
-                                decoding="async"
+                            <img :src="images[active].src" :alt="images[active].alt" loading="eager"
+                                fetchpriority="high" decoding="async"
                                 class="w-full h-full object-cover rounded-lg transition-transform duration-500 group-hover:scale-[1.03]"
-                                @load="loading=false"
-                            >
+                                @load="loading=false">
                         </div>
-                        <div x-show="loading" x-cloak class="absolute inset-4 sm:inset-6 rounded-lg bg-stone-100 animate-pulse"></div>
-                        <button class="absolute top-4 right-4 bg-white/80 backdrop-blur text-stone-700 hover:text-stone-900 border border-stone-200 rounded-full px-3 py-1 text-xs font-medium shadow-sm transition">
+                        <div x-show="loading" x-cloak
+                            class="absolute inset-4 sm:inset-6 rounded-lg bg-stone-100 animate-pulse"></div>
+                        <button
+                            class="absolute top-4 right-4 bg-white/80 backdrop-blur text-stone-700 hover:text-stone-900 border border-stone-200 rounded-full px-3 py-1 text-xs font-medium shadow-sm transition">
                             <i class="fa-solid fa-expand mr-1"></i> Preview
                         </button>
                     </div>
                 </div>
                 <div class="grid grid-cols-4 gap-4">
                     <template x-for="(img, index) in thumbs" :key="index">
-                        <button @click="active = index"
-                                :aria-label="'View image ' + (index+1)"
-                                :class="active === index ? 'border-fuchsia-500 ring-2 ring-fuchsia-200' : 'border-stone-100'"
-                                class="bg-white rounded-lg shadow-sm border p-1.5 cursor-pointer transition-all duration-200 hover:border-fuchsia-300 hover-lift">
-                            <img :src="img"
-                                 :alt="images[index].alt"
-                                 loading="lazy"
-                                 decoding="async"
-                                 class="w-full h-20 object-cover rounded">
+                        <button @click="active = index" :aria-label="'View image ' + (index+1)"
+                            :class="active === index ? 'border-fuchsia-500 ring-2 ring-fuchsia-200' : 'border-stone-100'"
+                            class="bg-white rounded-lg shadow-sm border p-1.5 cursor-pointer transition-all duration-200 hover:border-fuchsia-300 hover-lift">
+                            <img :src="img" :alt="images[index].alt" loading="lazy" decoding="async"
+                                class="w-full h-20 object-cover rounded">
                         </button>
                     </template>
                 </div>
                 <div class="mt-4 flex items-center space-x-3 text-xs text-stone-500">
-                    <span class="inline-flex items-center"><i class="fa-solid fa-images mr-1 text-fuchsia-500"></i> Gallery</span>
+                    <span class="inline-flex items-center"><i class="fa-solid fa-images mr-1 text-fuchsia-500"></i>
+                        Gallery</span>
                     <span class="inline-block w-1 h-1 rounded-full bg-stone-300"></span>
-                    <span class="inline-flex items-center"><i class="fa-solid fa-shield-heart mr-1 text-lime-600"></i> 2-Year Warranty</span>
+                    <span class="inline-flex items-center"><i class="fa-solid fa-shield-heart mr-1 text-lime-600"></i>
+                        2-Year Warranty</span>
                     <span class="inline-block w-1 h-1 rounded-full bg-stone-300"></span>
-                    <span class="inline-flex items-center"><i class="fa-solid fa-truck-fast mr-1 text-amber-500"></i> Ships in 24h</span>
+                    <span class="inline-flex items-center"><i class="fa-solid fa-truck-fast mr-1 text-amber-500"></i>
+                        Ships in 24h</span>
                 </div>
             </div>
 
             <!-- Product Details -->
             <div class="animate-fade-in">
                 <div class="mb-6">
-                    <span class="inline-flex items-center bg-lime-100 text-lime-700 text-xs font-medium px-2.5 py-0.5 rounded-full mb-2 animate-pulse-slow">
+                    <span
+                        class="inline-flex items-center bg-lime-100 text-lime-700 text-xs font-medium px-2.5 py-0.5 rounded-full mb-2 animate-pulse-slow">
                         <i class="fas fa-bolt mr-1"></i>In Stock - Ready to Ship
                     </span>
-                    <h1 class="text-3xl sm:text-4xl font-extrabold text-stone-900 mb-2 leading-tight">Nexus Pro Gaming PC</h1>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-stone-900 mb-2 leading-tight">Nexus Pro Gaming
+                        PC</h1>
                     <div class="flex items-center mb-2">
                         <div class="flex text-amber-400">
                             <i class="fas fa-star"></i>
@@ -239,7 +268,9 @@
                             <i class="fa-solid fa-certificate mr-1"></i> Best Seller
                         </span>
                     </div>
-                    <p class="text-stone-600 mb-6 leading-relaxed">Experience unparalleled gaming performance with our flagship custom-built gaming PC. Designed for competitive gamers and content creators who demand the best. Featuring cutting-edge components and stunning RGB aesthetics.</p>
+                    <p class="text-stone-600 mb-6 leading-relaxed">Experience unparalleled gaming performance with our
+                        flagship custom-built gaming PC. Designed for competitive gamers and content creators who demand
+                        the best. Featuring cutting-edge components and stunning RGB aesthetics.</p>
                 </div>
 
                 <!-- Specifications -->
@@ -287,47 +318,54 @@
                         <i class="fas fa-palette text-fuchsia-500 mr-2"></i>Case Color
                     </h3>
                     <div class="flex space-x-3 mb-4">
-                        <button @click="selectedColor = 'stone'" 
-                                :class="selectedColor === 'stone' ? 'ring-2 ring-fuchsia-500 scale-110' : ''"
-                                class="w-10 h-10 bg-stone-500 rounded-full focus:outline-none transition-all duration-200 hover:scale-105 shadow-md">
+                        <button @click="selectedColor = 'stone'"
+                            :class="selectedColor === 'stone' ? 'ring-2 ring-fuchsia-500 scale-110' : ''"
+                            class="w-10 h-10 bg-stone-500 rounded-full focus:outline-none transition-all duration-200 hover:scale-105 shadow-md">
                             <span class="sr-only">Stone Gray</span>
                         </button>
-                        <button @click="selectedColor = 'pink'" 
-                                :class="selectedColor === 'pink' ? 'ring-2 ring-fuchsia-500 scale-110' : ''"
-                                class="w-10 h-10 bg-pink-500 rounded-full focus:outline-none transition-all duration-200 hover:scale-105 shadow-md">
+                        <button @click="selectedColor = 'pink'"
+                            :class="selectedColor === 'pink' ? 'ring-2 ring-fuchsia-500 scale-110' : ''"
+                            class="w-10 h-10 bg-pink-500 rounded-full focus:outline-none transition-all duration-200 hover:scale-105 shadow-md">
                             <span class="sr-only">Neon Pink</span>
                         </button>
-                        <button @click="selectedColor = 'fuchsia'" 
-                                :class="selectedColor === 'fuchsia' ? 'ring-2 ring-fuchsia-500 scale-110' : ''"
-                                class="w-10 h-10 bg-fuchsia-500 rounded-full focus:outline-none transition-all duration-200 hover:scale-105 shadow-md">
+                        <button @click="selectedColor = 'fuchsia'"
+                            :class="selectedColor === 'fuchsia' ? 'ring-2 ring-fuchsia-500 scale-110' : ''"
+                            class="w-10 h-10 bg-fuchsia-500 rounded-full focus:outline-none transition-all duration-200 hover:scale-105 shadow-md">
                             <span class="sr-only">Electric Fuchsia</span>
                         </button>
                     </div>
-                    <p class="text-sm text-stone-500" x-text="'Selected: ' + (selectedColor === 'stone' ? 'Stone Gray' : selectedColor === 'pink' ? 'Neon Pink' : 'Electric Fuchsia')"></p>
+                    <p class="text-sm text-stone-500"
+                        x-text="'Selected: ' + (selectedColor === 'stone' ? 'Stone Gray' : selectedColor === 'pink' ? 'Neon Pink' : 'Electric Fuchsia')">
+                    </p>
                 </div>
 
                 <!-- Add to Cart -->
                 <div class="mb-6">
                     <div class="flex items-center space-x-4">
                         <div class="flex items-center border border-stone-200 rounded-lg bg-white">
-                            <button @click="$store.cart.qty > 1 ? $store.cart.qty-- : null" 
-                                    class="px-4 py-3 text-stone-600 hover:bg-stone-50 transition-colors duration-200">
+                            <button @click="$store.cart.qty > 1 ? $store.cart.qty-- : null"
+                                class="px-4 py-3 text-stone-600 hover:bg-stone-50 transition-colors duration-200">
                                 <i class="fas fa-minus"></i>
                             </button>
                             <span class="px-4 py-2 font-medium" x-text="$store.cart.qty"></span>
-                            <button @click="$store.cart.qty++" 
-                                    class="px-4 py-3 text-stone-600 hover:bg-stone-50 transition-colors duration-200">
+                            <button @click="$store.cart.qty++"
+                                class="px-4 py-3 text-stone-600 hover:bg-stone-50 transition-colors duration-200">
                                 <i class="fas fa-plus"></i>
                             </button>
                         </div>
-                        <button @click="$store.cart.add()" class="flex-1 bg-gradient-to-r from-fuchsia-600 to-pink-600 text-white py-3 px-6 rounded-lg hover:from-fuchsia-700 hover:to-pink-700 transition-all duration-300 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
-                            <i class="fas fa-shopping-cart mr-2"></i>Add to Cart - $<span x-text="($store.cart.price * $store.cart.qty).toFixed(2)"></span>
+                        <button @click="$store.cart.add()"
+                            class="flex-1 bg-gradient-to-r from-fuchsia-600 to-pink-600 text-white py-3 px-6 rounded-lg hover:from-fuchsia-700 hover:to-pink-700 transition-all duration-300 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                            <i class="fas fa-shopping-cart mr-2"></i>Add to Cart - $<span
+                                x-text="($store.cart.price * $store.cart.qty).toFixed(2)"></span>
                         </button>
                     </div>
                     <div class="mt-3 flex flex-wrap items-center gap-3 text-sm text-stone-500">
-                        <span class="inline-flex items-center"><i class="fas fa-shipping-fast text-lime-500 mr-2"></i> Free shipping & returns</span>
-                        <span class="inline-flex items-center"><i class="fas fa-shield-alt text-blue-500 mr-2"></i> 2-year warranty</span>
-                        <span class="inline-flex items-center"><i class="fas fa-rotate text-amber-500 mr-2"></i> 30-day money-back</span>
+                        <span class="inline-flex items-center"><i class="fas fa-shipping-fast text-lime-500 mr-2"></i>
+                            Free shipping & returns</span>
+                        <span class="inline-flex items-center"><i class="fas fa-shield-alt text-blue-500 mr-2"></i>
+                            2-year warranty</span>
+                        <span class="inline-flex items-center"><i class="fas fa-rotate text-amber-500 mr-2"></i> 30-day
+                            money-back</span>
                     </div>
                 </div>
 
@@ -338,25 +376,29 @@
                     </h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="flex items-center p-2 rounded-lg hover:bg-stone-50 transition-colors duration-200">
-                            <div class="w-10 h-10 bg-gradient-to-r from-fuchsia-100 to-pink-100 rounded-full flex items-center justify-center mr-3">
+                            <div
+                                class="w-10 h-10 bg-gradient-to-r from-fuchsia-100 to-pink-100 rounded-full flex items-center justify-center mr-3">
                                 <i class="fas fa-lightbulb text-fuchsia-600"></i>
                             </div>
                             <span class="text-sm text-stone-600 font-medium">Custom RGB Lighting</span>
                         </div>
                         <div class="flex items-center p-2 rounded-lg hover:bg-stone-50 transition-colors duration-200">
-                            <div class="w-10 h-10 bg-gradient-to-r from-lime-100 to-emerald-100 rounded-full flex items-center justify-center mr-3">
+                            <div
+                                class="w-10 h-10 bg-gradient-to-r from-lime-100 to-emerald-100 rounded-full flex items-center justify-center mr-3">
                                 <i class="fas fa-wifi text-lime-600"></i>
                             </div>
                             <span class="text-sm text-stone-600 font-medium">Wi‑Fi 6E + Bluetooth 5.3</span>
                         </div>
                         <div class="flex items-center p-2 rounded-lg hover:bg-stone-50 transition-colors duration-200">
-                            <div class="w-10 h-10 bg-gradient-to-r from-blue-100 to-cyan-100 rounded-full flex items-center justify-center mr-3">
+                            <div
+                                class="w-10 h-10 bg-gradient-to-r from-blue-100 to-cyan-100 rounded-full flex items-center justify-center mr-3">
                                 <i class="fas fa-shield-alt text-blue-600"></i>
                             </div>
                             <span class="text-sm text-stone-600 font-medium">2-Year Premium Warranty</span>
                         </div>
                         <div class="flex items-center p-2 rounded-lg hover:bg-stone-50 transition-colors duration-200">
-                            <div class="w-10 h-10 bg-gradient-to-r from-amber-100 to-orange-100 rounded-full flex items-center justify-center mr-3">
+                            <div
+                                class="w-10 h-10 bg-gradient-to-r from-amber-100 to-orange-100 rounded-full flex items-center justify-center mr-3">
                                 <i class="fas fa-tools text-amber-600"></i>
                             </div>
                             <span class="text-sm text-stone-600 font-medium">Professional Assembly</span>
@@ -365,15 +407,23 @@
                 </div>
 
                 <!-- Tabs: Overview / Specs / Shipping -->
-                <div x-data="{tab:'overview'}" class="mt-6 bg-white rounded-xl shadow-sm border border-stone-100 overflow-hidden">
+                <div x-data="{tab:'overview'}"
+                    class="mt-6 bg-white rounded-xl shadow-sm border border-stone-100 overflow-hidden">
                     <div class="flex">
-                        <button @click="tab='overview'" :class="tab==='overview' ? 'text-fuchsia-600 border-fuchsia-500 bg-fuchsia-50' : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50'" class="flex-1 px-4 py-3 text-sm font-medium border-b transition">Overview</button>
-                        <button @click="tab='specs'" :class="tab==='specs' ? 'text-fuchsia-600 border-fuchsia-500 bg-fuchsia-50' : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50'" class="flex-1 px-4 py-3 text-sm font-medium border-b transition">Full Specs</button>
-                        <button @click="tab='shipping'" :class="tab==='shipping' ? 'text-fuchsia-600 border-fuchsia-500 bg-fuchsia-50' : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50'" class="flex-1 px-4 py-3 text-sm font-medium border-b transition">Shipping</button>
+                        <button @click="tab='overview'"
+                            :class="tab==='overview' ? 'text-fuchsia-600 border-fuchsia-500 bg-fuchsia-50' : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50'"
+                            class="flex-1 px-4 py-3 text-sm font-medium border-b transition">Overview</button>
+                        <button @click="tab='specs'"
+                            :class="tab==='specs' ? 'text-fuchsia-600 border-fuchsia-500 bg-fuchsia-50' : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50'"
+                            class="flex-1 px-4 py-3 text-sm font-medium border-b transition">Full Specs</button>
+                        <button @click="tab='shipping'"
+                            :class="tab==='shipping' ? 'text-fuchsia-600 border-fuchsia-500 bg-fuchsia-50' : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50'"
+                            class="flex-1 px-4 py-3 text-sm font-medium border-b transition">Shipping</button>
                     </div>
                     <div class="p-5 text-sm text-stone-600 space-y-3">
                         <div x-show="tab==='overview'">
-                            <p>Built with meticulously selected components and thermal-optimized layout to deliver whisper-quiet performance under heavy loads.</p>
+                            <p>Built with meticulously selected components and thermal-optimized layout to deliver
+                                whisper-quiet performance under heavy loads.</p>
                             <ul class="list-disc ml-5 space-y-1">
                                 <li>Optimized airflow with high-static RGB fans</li>
                                 <li>PCIe 4.0 storage for instant load times</li>
@@ -391,8 +441,11 @@
                             </div>
                         </div>
                         <div x-cloak x-show="tab==='shipping'">
-                            <p>Orders ship within 24 hours via insured express delivery. Free returns within 30 days. Secure packaging with double foam and anti-static protection.</p>
-                            <p class="mt-2 flex items-center text-stone-700"><i class="fa-solid fa-box-open text-amber-500 mr-2"></i> Signature required upon delivery.</p>
+                            <p>Orders ship within 24 hours via insured express delivery. Free returns within 30 days.
+                                Secure packaging with double foam and anti-static protection.</p>
+                            <p class="mt-2 flex items-center text-stone-700"><i
+                                    class="fa-solid fa-box-open text-amber-500 mr-2"></i> Signature required upon
+                                delivery.</p>
                         </div>
                     </div>
                 </div>
@@ -401,26 +454,35 @@
 
         <!-- Additional Info Sections -->
         <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="bg-white rounded-xl shadow-sm border border-stone-100 p-6 hover-lift transition-all duration-300">
-                <div class="w-12 h-12 bg-gradient-to-r from-pink-100 to-rose-100 rounded-xl flex items-center justify-center mb-4 animate-glow">
+            <div
+                class="bg-white rounded-xl shadow-sm border border-stone-100 p-6 hover-lift transition-all duration-300">
+                <div
+                    class="w-12 h-12 bg-gradient-to-r from-pink-100 to-rose-100 rounded-xl flex items-center justify-center mb-4 animate-glow">
                     <i class="fas fa-bolt text-pink-600 text-xl"></i>
                 </div>
                 <h3 class="font-semibold text-stone-900 mb-2">High Performance</h3>
-                <p class="text-stone-600 text-sm leading-relaxed">Optimized for 4K gaming at 144Hz+ and professional content creation workloads with seamless multitasking.</p>
+                <p class="text-stone-600 text-sm leading-relaxed">Optimized for 4K gaming at 144Hz+ and professional
+                    content creation workloads with seamless multitasking.</p>
             </div>
-            <div class="bg-white rounded-xl shadow-sm border border-stone-100 p-6 hover-lift transition-all duration-300">
-                <div class="w-12 h-12 bg-gradient-to-r from-fuchsia-100 to-purple-100 rounded-xl flex items-center justify-center mb-4">
+            <div
+                class="bg-white rounded-xl shadow-sm border border-stone-100 p-6 hover-lift transition-all duration-300">
+                <div
+                    class="w-12 h-12 bg-gradient-to-r from-fuchsia-100 to-purple-100 rounded-xl flex items-center justify-center mb-4">
                     <i class="fas fa-puzzle-piece text-fuchsia-600 text-xl"></i>
                 </div>
                 <h3 class="font-semibold text-stone-900 mb-2">Easy Upgrades</h3>
-                <p class="text-stone-600 text-sm leading-relaxed">Modular design with tool-less access allows for simple future upgrades and maintenance.</p>
+                <p class="text-stone-600 text-sm leading-relaxed">Modular design with tool-less access allows for simple
+                    future upgrades and maintenance.</p>
             </div>
-            <div class="bg-white rounded-xl shadow-sm border border-stone-100 p-6 hover-lift transition-all duration-300">
-                <div class="w-12 h-12 bg-gradient-to-r from-lime-100 to-green-100 rounded-xl flex items-center justify-center mb-4">
+            <div
+                class="bg-white rounded-xl shadow-sm border border-stone-100 p-6 hover-lift transition-all duration-300">
+                <div
+                    class="w-12 h-12 bg-gradient-to-r from-lime-100 to-green-100 rounded-xl flex items-center justify-center mb-4">
                     <i class="fas fa-headset text-lime-600 text-xl"></i>
                 </div>
                 <h3 class="font-semibold text-stone-900 mb-2">Premium Support</h3>
-                <p class="text-stone-600 text-sm leading-relaxed">24/7 technical support and comprehensive 2-year warranty with on-site service options.</p>
+                <p class="text-stone-600 text-sm leading-relaxed">24/7 technical support and comprehensive 2-year
+                    warranty with on-site service options.</p>
             </div>
         </div>
 
@@ -450,9 +512,12 @@
         <!-- Showcase strip -->
         <div class="mt-12 overflow-hidden rounded-2xl border border-stone-100 bg-white hover-lift">
             <div class="grid grid-cols-1 md:grid-cols-3">
-                <img src="https://images.unsplash.com/photo-1617507171089-6cb9aa5add36?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MDcxMzN8MHwxfHNlYXJjaHwxfHxnYW1pbmclMjBzZXR1cCUyMG5lb24lMjBkZXNrfGVufDB8MHx8fDE3NTg5MDA0Mjh8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=TailFlux&photo_id=hluitBPPJBI" alt="Neon gaming setup desk" loading="lazy" class="w-full h-52 md:h-48 object-cover">
-                <img src="https://images.unsplash.com/photo-1738347826189-a39ac950bbe0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MDcxMzN8MHwxfHNlYXJjaHwxfHxtb3RoZXJib2FyZCUyMHJnYiUyMGNsb3NlLXVwfGVufDB8MHx8fDE3NTg5MDA0Mjh8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=TailFlux&photo_id=azQILbRXDWU" alt="RGB motherboard close-up" loading="lazy" class="w-full h-52 md:h-48 object-cover">
-                <img src="https://images.unsplash.com/photo-1604361060556-5de6bf0b4163?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MDcxMzN8MHwxfHNlYXJjaHwxfHxncmFwaGljcyUyMGNhcmQlMjBydHglMjBjbG9zZS11cHxlbnwwfDB8fHwxNzU4OTAwNDMwfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=TailFlux&photo_id=vJ3Lt-mcGP4" alt="Graphics card close-up" loading="lazy" class="w-full h-52 md:h-48 object-cover">
+                <img src="https://images.unsplash.com/photo-1617507171089-6cb9aa5add36?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MDcxMzN8MHwxfHNlYXJjaHwxfHxnYW1pbmclMjBzZXR1cCUyMG5lb24lMjBkZXNrfGVufDB8MHx8fDE3NTg5MDA0Mjh8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=TailFlux&photo_id=hluitBPPJBI"
+                    alt="Neon gaming setup desk" loading="lazy" class="w-full h-52 md:h-48 object-cover">
+                <img src="https://images.unsplash.com/photo-1738347826189-a39ac950bbe0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MDcxMzN8MHwxfHNlYXJjaHwxfHxtb3RoZXJib2FyZCUyMHJnYiUyMGNsb3NlLXVwfGVufDB8MHx8fDE3NTg5MDA0Mjh8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=TailFlux&photo_id=azQILbRXDWU"
+                    alt="RGB motherboard close-up" loading="lazy" class="w-full h-52 md:h-48 object-cover">
+                <img src="https://images.unsplash.com/photo-1604361060556-5de6bf0b4163?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MDcxMzN8MHwxfHNlYXJjaHwxfHxncmFwaGljcyUyMGNhcmQlMjBydHglMjBjbG9zZS11cHxlbnwwfDB8fHwxNzU4OTAwNDMwfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=TailFlux&photo_id=vJ3Lt-mcGP4"
+                    alt="Graphics card close-up" loading="lazy" class="w-full h-52 md:h-48 object-cover">
             </div>
         </div>
 
@@ -462,7 +527,8 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="bg-white rounded-xl shadow-sm border border-stone-100 p-6 hover-lift">
                     <div class="flex items-center mb-4">
-                        <div class="w-10 h-10 bg-gradient-to-r from-fuchsia-500 to-pink-500 rounded-full flex items-center justify-center text-white font-bold mr-3">
+                        <div
+                            class="w-10 h-10 bg-gradient-to-r from-fuchsia-500 to-pink-500 rounded-full flex items-center justify-center text-white font-bold mr-3">
                             AJ
                         </div>
                         <div>
@@ -476,11 +542,13 @@
                             </div>
                         </div>
                     </div>
-                    <p class="text-stone-600 text-sm italic">"This PC handles everything I throw at it. The RGB lighting is stunning and performance is incredible!"</p>
+                    <p class="text-stone-600 text-sm italic">"This PC handles everything I throw at it. The RGB lighting
+                        is stunning and performance is incredible!"</p>
                 </div>
                 <div class="bg-white rounded-xl shadow-sm border border-stone-100 p-6 hover-lift">
                     <div class="flex items-center mb-4">
-                        <div class="w-10 h-10 bg-gradient-to-r from-lime-500 to-green-500 rounded-full flex items-center justify-center text-white font-bold mr-3">
+                        <div
+                            class="w-10 h-10 bg-gradient-to-r from-lime-500 to-green-500 rounded-full flex items-center justify-center text-white font-bold mr-3">
                             SM
                         </div>
                         <div>
@@ -494,11 +562,13 @@
                             </div>
                         </div>
                     </div>
-                    <p class="text-stone-600 text-sm italic">"Perfect for both gaming and streaming. The build quality is exceptional and customer support was amazing."</p>
+                    <p class="text-stone-600 text-sm italic">"Perfect for both gaming and streaming. The build quality
+                        is exceptional and customer support was amazing."</p>
                 </div>
                 <div class="bg-white rounded-xl shadow-sm border border-stone-100 p-6 hover-lift">
                     <div class="flex items-center mb-4">
-                        <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center text-white font-bold mr-3">
+                        <div
+                            class="w-10 h-10 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center text-white font-bold mr-3">
                             MK
                         </div>
                         <div>
@@ -512,7 +582,8 @@
                             </div>
                         </div>
                     </div>
-                    <p class="text-stone-600 text-sm italic">"Upgraded from my old setup and the difference is night and day. Worth every penny for serious gamers."</p>
+                    <p class="text-stone-600 text-sm italic">"Upgraded from my old setup and the difference is night and
+                        day. Worth every penny for serious gamers."</p>
                 </div>
             </div>
         </div>
@@ -524,16 +595,22 @@
                 <div x-data="{open:false}" class="bg-white border border-stone-100 rounded-lg">
                     <button @click="open=!open" class="w-full flex justify-between items-center text-left px-4 py-3">
                         <span class="font-medium text-stone-800">Does the PC come overclocked?</span>
-                        <i :class="open ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down'" class="text-stone-500"></i>
+                        <i :class="open ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down'"
+                            class="text-stone-500"></i>
                     </button>
-                    <div x-cloak x-show="open" x-transition class="px-4 pb-4 text-sm text-stone-600">We apply safe, validated profiles for CPU and GPU boost where appropriate to maximize performance while maintaining reliability.</div>
+                    <div x-cloak x-show="open" x-transition class="px-4 pb-4 text-sm text-stone-600">We apply safe,
+                        validated profiles for CPU and GPU boost where appropriate to maximize performance while
+                        maintaining reliability.</div>
                 </div>
                 <div x-data="{open:false}" class="bg-white border border-stone-100 rounded-lg">
                     <button @click="open=!open" class="w-full flex justify-between items-center text-left px-4 py-3">
                         <span class="font-medium text-stone-800">What’s included in the box?</span>
-                        <i :class="open ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down'" class="text-stone-500"></i>
+                        <i :class="open ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down'"
+                            class="text-stone-500"></i>
                     </button>
-                    <div x-cloak x-show="open" x-transition class="px-4 pb-4 text-sm text-stone-600">Power cable, Wi‑Fi antennas, quick start guide, accessory box with spare screws, and all original component boxes.</div>
+                    <div x-cloak x-show="open" x-transition class="px-4 pb-4 text-sm text-stone-600">Power cable, Wi‑Fi
+                        antennas, quick start guide, accessory box with spare screws, and all original component boxes.
+                    </div>
                 </div>
             </div>
         </div>
@@ -545,7 +622,8 @@
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
                 <div>
                     <h4 class="text-white font-bold text-lg mb-4 gradient-text">NexusPC</h4>
-                    <p class="text-sm mb-4 leading-relaxed">Building the future of gaming, one custom PC at a time. Premium performance meets stunning design.</p>
+                    <p class="text-sm mb-4 leading-relaxed">Building the future of gaming, one custom PC at a time.
+                        Premium performance meets stunning design.</p>
                     <div class="flex space-x-4">
                         <a href="#" class="text-stone-400 hover:text-white transition-colors duration-200">
                             <i class="fab fa-twitter text-lg"></i>
@@ -564,67 +642,87 @@
                 <div>
                     <h4 class="text-white font-semibold mb-4">Products</h4>
                     <ul class="space-y-2 text-sm">
-                        <li><a href="#" class="hover:text-white transition-colors duration-200 flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-fuchsia-500"></i>Gaming PCs</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors duration-200 flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-fuchsia-500"></i>Workstations</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors duration-200 flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-fuchsia-500"></i>Components</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors duration-200 flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-fuchsia-500"></i>Accessories</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200 flex items-center"><i
+                                    class="fas fa-chevron-right text-xs mr-2 text-fuchsia-500"></i>Gaming PCs</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200 flex items-center"><i
+                                    class="fas fa-chevron-right text-xs mr-2 text-fuchsia-500"></i>Workstations</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200 flex items-center"><i
+                                    class="fas fa-chevron-right text-xs mr-2 text-fuchsia-500"></i>Components</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200 flex items-center"><i
+                                    class="fas fa-chevron-right text-xs mr-2 text-fuchsia-500"></i>Accessories</a></li>
                     </ul>
                 </div>
                 <div>
                     <h4 class="text-white font-semibold mb-4">Support</h4>
                     <ul class="space-y-2 text-sm">
-                        <li><a href="#" class="hover:text-white transition-colors duration-200 flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-lime-500"></i>Contact Us</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors duration-200 flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-lime-500"></i>Warranty</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors duration-200 flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-lime-500"></i>FAQ</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors duration-200 flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-lime-500"></i>Build Guides</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200 flex items-center"><i
+                                    class="fas fa-chevron-right text-xs mr-2 text-lime-500"></i>Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200 flex items-center"><i
+                                    class="fas fa-chevron-right text-xs mr-2 text-lime-500"></i>Warranty</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200 flex items-center"><i
+                                    class="fas fa-chevron-right text-xs mr-2 text-lime-500"></i>FAQ</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200 flex items-center"><i
+                                    class="fas fa-chevron-right text-xs mr-2 text-lime-500"></i>Build Guides</a></li>
                     </ul>
                 </div>
                 <div>
                     <h4 class="text-white font-semibold mb-4">Newsletter</h4>
                     <p class="text-sm mb-3">Get the latest updates on new products and exclusive offers.</p>
                     <div class="flex">
-                        <input type="email" placeholder="Your email" class="flex-1 px-3 py-2 bg-stone-800 text-white rounded-l-lg text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-500 transition-all duration-200">
-                        <button class="bg-gradient-to-r from-fuchsia-600 to-pink-600 text-white px-4 py-2 rounded-r-lg text-sm hover:from-fuchsia-700 hover:to-pink-700 transition-all duration-200 font-medium">
+                        <input type="email" placeholder="Your email"
+                            class="flex-1 px-3 py-2 bg-stone-800 text-white rounded-l-lg text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-500 transition-all duration-200">
+                        <button
+                            class="bg-gradient-to-r from-fuchsia-600 to-pink-600 text-white px-4 py-2 rounded-r-lg text-sm hover:from-fuchsia-700 hover:to-pink-700 transition-all duration-200 font-medium">
                             <i class="fas fa-paper-plane"></i>
                         </button>
                     </div>
                 </div>
             </div>
             <div class="border-t border-stone-700 mt-8 pt-8 text-sm text-center">
-                <p>&copy; 2024 NexusPC. All rights reserved. | <a href="#" class="hover:text-white transition-colors duration-200">Privacy Policy</a> | <a href="#" class="hover:text-white transition-colors duration-200">Terms of Service</a></p>
+                <p>&copy; 2024 NexusPC. All rights reserved. | <a href="#"
+                        class="hover:text-white transition-colors duration-200">Privacy Policy</a> | <a href="#"
+                        class="hover:text-white transition-colors duration-200">Terms of Service</a></p>
             </div>
         </div>
     </footer>
 
     <!-- Toast -->
-    <div x-cloak x-show="$store.cart.addToast" x-transition class="fixed bottom-24 right-6 bg-stone-900 text-white text-sm px-4 py-3 rounded-lg shadow-lg z-50">
+    <div x-cloak x-show="$store.cart.addToast" x-transition
+        class="fixed bottom-24 right-6 bg-stone-900 text-white text-sm px-4 py-3 rounded-lg shadow-lg z-50">
         <i class="fa-solid fa-check-circle text-lime-400 mr-2"></i> Added to cart
     </div>
 
     <!-- Floating Action Button -->
     <div class="fixed bottom-6 right-6 z-50 group">
-        <button class="bg-gradient-to-r from-fuchsia-600 to-pink-600 text-white p-4 rounded-full shadow-lg hover:shadow-xl transform group-hover:scale-110 transition-all duration-200 animate-bounce-slow">
+        <button
+            class="bg-gradient-to-r from-fuchsia-600 to-pink-600 text-white p-4 rounded-full shadow-lg hover:shadow-xl transform group-hover:scale-110 transition-all duration-200 animate-bounce-slow">
             <i class="fas fa-comments text-xl"></i>
         </button>
-        <div class="opacity-0 group-hover:opacity-100 transition-opacity absolute right-16 bottom-1 bg-stone-900 text-white text-xs px-3 py-1.5 rounded-lg shadow">
+        <div
+            class="opacity-0 group-hover:opacity-100 transition-opacity absolute right-16 bottom-1 bg-stone-900 text-white text-xs px-3 py-1.5 rounded-lg shadow">
             Chat with us
         </div>
     </div>
 
     <!-- Mobile Sticky Add to Cart -->
-    <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur border-t border-stone-200 safe-bottom">
+    <div
+        class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur border-t border-stone-200 safe-bottom">
         <div class="max-w-7xl mx-auto px-4 py-3 flex items-center gap-3">
-            <button @click="$store.cart.qty > 1 ? $store.cart.qty-- : null" class="w-10 h-10 rounded-lg border border-stone-300 flex items-center justify-center text-stone-700 hover:bg-stone-50">
+            <button @click="$store.cart.qty > 1 ? $store.cart.qty-- : null"
+                class="w-10 h-10 rounded-lg border border-stone-300 flex items-center justify-center text-stone-700 hover:bg-stone-50">
                 <i class="fa-solid fa-minus"></i>
             </button>
             <div class="min-w-[3rem] text-center font-semibold" x-text="$store.cart.qty"></div>
-            <button @click="$store.cart.qty++" class="w-10 h-10 rounded-lg border border-stone-300 flex items-center justify-center text-stone-700 hover:bg-stone-50">
+            <button @click="$store.cart.qty++"
+                class="w-10 h-10 rounded-lg border border-stone-300 flex items-center justify-center text-stone-700 hover:bg-stone-50">
                 <i class="fa-solid fa-plus"></i>
             </button>
-            <button @click="$store.cart.add()" class="flex-1 bg-gradient-to-r from-fuchsia-600 to-pink-600 text-white py-3 rounded-lg text-sm font-semibold shadow hover:shadow-md transition">
+            <button @click="$store.cart.add()"
+                class="flex-1 bg-gradient-to-r from-fuchsia-600 to-pink-600 text-white py-3 rounded-lg text-sm font-semibold shadow hover:shadow-md transition">
                 Pay $<span x-text="($store.cart.price * $store.cart.qty).toFixed(2)"></span>
             </button>
         </div>
     </div>
 </body>
+
 </html>
