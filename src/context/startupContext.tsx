@@ -83,17 +83,13 @@ export const StartupProvider: React.FC<StartupProviderProps> = ({ children }) =>
                 return domain?.domain;
             }).filter(Boolean) || [];
 
-
-
-
-
             setListDomain(listDomains);
             setListDomainObject(user?.domains || []);
 
 
 
             setSelectedDomain(listDomains?.[0]);
-            setSelectedDomainObject(findParentDomainForCustomDomain(selectedDomain || '', user?.domains) || null);
+            setSelectedDomainObject(findParentDomainForCustomDomain(listDomains?.[0] || '', user?.domains) || null);
 
 
 
