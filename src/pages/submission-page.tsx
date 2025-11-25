@@ -330,11 +330,11 @@ export default function FeedbackDataModal({ onClose, form_id }: { onClose: () =>
             <div className="w-full bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-4 mb-3 hover:shadow-md transition-shadow duration-200">
                 <div className="space-y-3">
                     {columns.map((column: any, index: number) => (
-                        <div key={index} className="flex justify-between items-start gap-4">
+                        <div key={index} className="flex justify-start items-start gap-4">
                             <span className="text-sm font-semibold text-gray-600 dark:text-gray-400 min-w-[120px]">
                                 {column.title}
                             </span>
-                            <span className="text-sm text-gray-900 dark:text-gray-100 text-right flex-1 break-words">
+                            <span className="text-sm text-gray-900 dark:text-gray-100 flex-1 break-words">
                                 {column.render ? column.render(item[column.dataIndex], item) : item[column.dataIndex]}
                             </span>
                         </div>
@@ -346,7 +346,7 @@ export default function FeedbackDataModal({ onClose, form_id }: { onClose: () =>
 
     return (
         <div
-            className='flex flex-col w-full  rounded-[20px] p-[24px]'
+            className='flex flex-col w-full  rounded-[20px] lg:p-[24px] sm:p-[1px]'
         >
 
             <br />
@@ -357,7 +357,7 @@ export default function FeedbackDataModal({ onClose, form_id }: { onClose: () =>
             </div>
 
 
-            <div className='flex flex-col w-full'>
+            <div className='flex flex-col w-full lg:p-[24px] sm:p-[1px]'>
 
             </div>
 

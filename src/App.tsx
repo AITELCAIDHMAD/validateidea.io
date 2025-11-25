@@ -424,7 +424,7 @@ function AppLayout() {
         overflow: 'auto',
       }}>
         <Content>
-          <div className="w-full h-full px-6 py-12 bg-gradient-to-br from-slate-50 via-blue-50/30 to-purple-50/30 dark:from-gray-950 dark:via-blue-950/20 dark:to-purple-950/20 overflow-auto">
+          <div className={`w-full h-full ${isMobile ? 'px-1 py-1' : 'px-6 py-12'} bg-gradient-to-br from-slate-50 via-blue-50/30 to-purple-50/30 dark:from-gray-950 dark:via-blue-950/20 dark:to-purple-950/20 overflow-auto`}>
             <Suspense fallback={<div className={darkMode ? 'text-[#e0e0e0]' : 'text-black'}>Loading...</div>}>
               <Routes>
                 <Route path="/" element={<Navigate to="/dashboard" replace />} />

@@ -86,7 +86,7 @@ export default function AnalyticPage() {
 
 
   return (
-    <div className='p-[24px] w-full h-full '>
+    <div className='lg:p-[24px] sm:p-[1px] w-full h-full '>
       <div className='flex flex-row justify-between align-center'>
         <TopHeader />
       </div>

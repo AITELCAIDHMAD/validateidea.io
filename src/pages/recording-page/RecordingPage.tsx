@@ -242,7 +242,7 @@ export default function RecordingPage() {
 
 
     return (
-        <div id="recording-page" className='flex flex-col w-full  rounded-[20px] p-[24px]'>
+        <div id="recording-page" className='flex flex-col w-full  rounded-[20px] lg:p-[24px] sm:p-[1px]'>
             <div className='flex flex-row justify-between align-center'>
                 <TopHeader />
             </div>

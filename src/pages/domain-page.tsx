@@ -239,7 +239,7 @@ export default function DomainPage() {
 
 
     return (
-        <div className="min-h-screen p-6">
+        <div className="min-h-screen lg:p-6 sm:p-1">
             <div className="max-w-7xl mx-auto">
 
 
