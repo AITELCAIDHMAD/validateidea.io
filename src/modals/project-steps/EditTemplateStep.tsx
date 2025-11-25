@@ -1,5 +1,7 @@
 import { Tabs } from 'antd';
+import * as cheerio from 'cheerio';
 import { useEffect, useState } from 'react';
+import { useGlobal } from '../../context/globalContext';
 import { useDeviceDetection } from '../../hooks/useDeviceDetection';
 import { MobileNoteModal } from '../MobileNoteModal';
 import CustomizeTemplateAI from './CustomizeTemplateAI';
@@ -12,19 +14,36 @@ const { TabPane } = Tabs;
 
 interface EditTemplateStepProps {
     templateData: Template | null;
+    onDataChange: (data: Template) => void;
 }
 
-export default function EditTemplateStep2({ templateData }: EditTemplateStepProps) {
+export default function EditTemplateStep2() {
     const [activeTab, setActiveTab] = useState('ui-editor');
 
     const { isMobile } = useDeviceDetection();
     const [showMobileNoteModal, setShowMobileNoteModal] = useState(false);
+
+    const templateData = useGlobal((state) => state.templateData);
+    const setTemplateData = useGlobal((state) => state.setTemplateData);
+
+
+    const onDataChange = (data: Partial<Template>) => {
+        setTemplateData({ ...templateData, ...data } as Template);
+    };
 
     useEffect(() => {
         if (isMobile) {
             setShowMobileNoteModal(true);
         }
     }, [isMobile]);
+
+    const handleBodyChange = (bodyPart: string) => {
+        const $ = cheerio.load(templateData?.html || '');
+        const headPart = $('head').html() || '';
+
+        const fullHtml = headPart + bodyPart;
+        onDataChange({ ...templateData, html: fullHtml } as Template);
+    }
 
     return (
         <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
@@ -110,17 +129,19 @@ export default function EditTemplateStep2({ templateData }: EditTemplateStepProp
                 </div>
 
                 <div style={{ flex: 1, overflow: 'auto' }}>
-                    {activeTab === 'ui-editor' && <EditorTab templateData={templateData} />}
+                    {activeTab === 'ui-editor' && <EditorTab templateData={templateData} onBodyChange={handleBodyChange} />}
                     {activeTab === 'code-editor' && (
                         <div style={{ padding: '20px' }}>
                             <CodeEditorTab templateData={templateData} onDataChange={(data) => {
-                                console.log(data);
+                                onDataChange(data);
                             }} />
                         </div>
                     )}
                     {activeTab === 'ai-editor' && (
                         <div style={{ padding: '20px' }}>
-                            <CustomizeTemplateAI templateData={templateData} />
+                            <CustomizeTemplateAI templateData={templateData} onCustomize={(data) => {
+                                onDataChange({ ...templateData, html: data } as Template);
+                            }} />
                         </div>
                     )}
                     {activeTab === 'preview' && (

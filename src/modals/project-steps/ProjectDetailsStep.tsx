@@ -3,6 +3,7 @@ import { Collapse, Input } from 'antd';
 import { useEffect, useRef, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { z } from 'zod';
+import { useGlobal } from '../../context/globalContext';
 import { useTheme } from '../../context/ThemeContext';
 import { fetchServer2 } from '../../fetchServer';
 import { Template } from './SelectTemplateStep';
@@ -29,12 +30,20 @@ interface ProjectDetailsStepProps {
     projectData: Template;
 }
 
-export default function ProjectDetailsStep({ onDataChange, projectData }: ProjectDetailsStepProps) {
+export default function ProjectDetailsStep() {
     const { darkMode } = useTheme();
     const isInitialMount = useRef(true);
     const [subdomainError, setSubdomainError] = useState<string | null>(null);
     const [isCheckingSubdomain, setIsCheckingSubdomain] = useState(false);
     const subdomainCheckTimeout = useRef<NodeJS.Timeout | null>(null);
+
+    const projectData = useGlobal((state) => state.templateData);
+    const setTemplateData = useGlobal((state) => state.setTemplateData);
+
+
+    const onDataChange = (data: Partial<Template>) => {
+        setTemplateData({ ...projectData, ...data } as Template);
+    };
 
     const {
         control,

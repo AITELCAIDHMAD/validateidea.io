@@ -14,9 +14,11 @@ import { Template } from '../SelectTemplateStep';
 import gjsTailwind from 'grapesjs-tailwind';
 import { uploadFiles } from '../../../fetchServer';
 
-export default function EditorTab({ templateData }: { templateData: Template | null }) {
+
+export default function EditorTab({ templateData, onBodyChange }: { templateData: Template | null, onBodyChange: (bodyPart: string) => void }) {
     const editorRef = useRef<Editor | null>(null);
     const containerRef = useRef<HTMLDivElement>(null);
+
 
     useEffect(() => {
         if (containerRef.current && !editorRef.current && templateData?.html) {
@@ -196,8 +198,24 @@ export default function EditorTab({ templateData }: { templateData: Template | n
                             formData.append('files', files[i]);
                         }
 
+                        // Show loading indicator
+                        const loadingAsset = {
+                            src: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIyNSIgY3k9IjI1IiByPSIyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTg5MGZmIiBzdHJva2Utd2lkdGg9IjMiPjxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9InN0cm9rZS1kYXNoYXJyYXkiIGR1cj0iMXMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIiB2YWx1ZXM9IjAgMTI1OzEyNSAwIi8+PC9jaXJjbGU+PC9zdmc+',
+                            type: 'image',
+                            name: 'Uploading...'
+                        };
+                        editorRef.current?.Assets.add([loadingAsset]);
+
                         try {
                             const response = await uploadFiles('/api/upload/files', formData);
+
+                            // Remove loading indicator
+                            const assets = editorRef.current?.Assets.getAll();
+                            const loadingIndex = assets?.findIndex((a: any) => a.get('name') === 'Uploading...');
+                            if (loadingIndex !== undefined && loadingIndex !== -1) {
+                                editorRef.current?.Assets.remove(assets?.at(loadingIndex));
+                            }
+
                             if (response.error) {
                                 return [];
                             }
@@ -205,18 +223,26 @@ export default function EditorTab({ templateData }: { templateData: Template | n
                             const S3_BASE_URL = "https://nbg1.your-objectstorage.com/bugrecorder-upload";
 
 
-                            const assets = response.filePaths.map((url: string) => ({
+                            const uploadedAssets = response.filePaths.map((url: string) => ({
                                 src: S3_BASE_URL + '/' + url,
                                 type: 'image',
                                 name: url.split('/').pop()
                             }))
 
                             // add assets to editor
-                            editorRef.current?.Assets.add(assets);
+                            editorRef.current?.Assets.add(uploadedAssets);
 
-                            return assets;
+                            return uploadedAssets;
                         } catch (error) {
                             console.error('Error uploading file:', error);
+
+                            // Remove loading indicator on error
+                            const assets = editorRef.current?.Assets.getAll();
+                            const loadingIndex = assets?.findIndex((a: any) => a.get('name') === 'Uploading...');
+                            if (loadingIndex !== undefined && loadingIndex !== -1) {
+                                editorRef.current?.Assets.remove(assets?.at(loadingIndex));
+                            }
+
                             return [];
                         }
                     },
@@ -268,6 +294,16 @@ export default function EditorTab({ templateData }: { templateData: Template | n
                 };
                 convertToInline(component);
             });
+
+            // Listen for changes and update templateData
+            editorRef.current.on('update', () => {
+                if (editorRef.current && templateData) {
+                    const bodyPart = editorRef.current.getHtml();
+
+
+                    onBodyChange(bodyPart);
+                }
+            });
         }
 
         return () => {
@@ -276,7 +312,7 @@ export default function EditorTab({ templateData }: { templateData: Template | n
                 editorRef.current = null;
             }
         };
-    }, [templateData?.html]);
+    }, []);
 
     return (
 

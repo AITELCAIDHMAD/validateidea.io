@@ -65,11 +65,11 @@ export const isValidTemplate = (template: TemplateFormData): boolean => {
 
 interface SelectTemplateStepProps {
     onSelect: (template: Template) => void;
-    templateData: Template | null;
 }
 
-export default function SelectTemplateStep({ templateData, onSelect }: SelectTemplateStepProps) {
+export default function SelectTemplateStep({ onSelect }: SelectTemplateStepProps) {
     const { darkMode } = useTheme();
+    const templateData = useGlobal((state) => state.templateData);
     const [selectedTemplate, setSelectedTemplate] = useState<string | null>(templateData?.id || null);
     const [searchText, setSearchText] = useState('');
     const [selectedTags, setSelectedTags] = useState<string[]>([]);
