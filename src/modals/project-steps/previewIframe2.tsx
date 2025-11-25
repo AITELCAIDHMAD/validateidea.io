@@ -1,6 +1,6 @@
 import React from 'react';
 
-export default function PreviewIframe2({ html, isFirstTime = false }: { html: string, isFirstTime?: boolean }) {
+export default function PreviewIframe2({ html, isFirstTime = false, shouldScrollToEnd = true }: { html: string, isFirstTime?: boolean, shouldScrollToEnd?: boolean }) {
     const iframeRef = React.useRef<HTMLIFrameElement>(null);
     const [iframeKey, setIframeKey] = React.useState(0);
 
@@ -44,7 +44,7 @@ export default function PreviewIframe2({ html, isFirstTime = false }: { html: st
         }
 
         // Scroll to the end of the document
-        if (doc.body && !isFirstTime) { // Only scroll if not the first time
+        if (doc.body && !isFirstTime && shouldScrollToEnd) { // Only scroll if not the first time
             doc.documentElement.scrollTop = doc.documentElement.scrollHeight;
         }
     }, [html, isFirstTime]);

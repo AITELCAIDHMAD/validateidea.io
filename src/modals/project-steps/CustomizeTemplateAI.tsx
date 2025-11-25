@@ -5,6 +5,7 @@ import { BASE_URL } from '../../config/config-front-end';
 import { useAuth } from '../../context/AuthContext';
 import { AIModel, AIProvider } from '../../context/globalContext';
 import { getDataFromStore } from '../../fetchServer';
+import { beautifyHTML } from '../../helper/helper-front-end';
 import { Template } from './SelectTemplateStep';
 import PreviewIframe2 from './previewIframe2';
 
@@ -239,7 +240,7 @@ export default function CustomizeTemplateAI({
             setPreviewHtml(accumulatedHtmlRef.current);
 
             if (onCustomize) {
-                onCustomize(accumulatedHtmlRef.current);
+                onCustomize(beautifyHTML(accumulatedHtmlRef.current));
             }
         } catch (err) {
             setError('Failed to customize template. Please try again.');

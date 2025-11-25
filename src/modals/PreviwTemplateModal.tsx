@@ -1,4 +1,5 @@
 import { DesktopOutlined, MobileOutlined, TabletOutlined } from "@ant-design/icons";
+import { Spin } from "antd";
 import { useState } from "react";
 import GenericModal from "../ui-components/GenericModal";
 import IframeViewer from "../ui-components/IframeViewer";
@@ -51,13 +52,17 @@ export default function PreviewTemplateModal({ onClose, template }: PreviewTempl
                         </button>
                     ))}
                 </div>
-                <div className="bg-gray-100 dark:bg-gray-900 rounded-lg p-4 min-h-[70vh] flex items-center justify-center">
+                <div className="bg-gray-100 dark:bg-gray-900 rounded-lg p-2 min-h-[70vh] flex items-center justify-center">
                     {template?.html ? (
                         <div key={selectedDevice} className="w-full h-full flex items-center justify-center">
                             <IframeViewer
                                 html={template.html}
                                 viewport={selectedDevice}
                             />
+                        </div>
+                    ) : template ? (
+                        <div className="w-full h-full flex items-center justify-center">
+                            <Spin size="large" />
                         </div>
                     ) : (
                         <div className="w-full h-full flex items-center justify-center text-gray-500 dark:text-gray-400">

@@ -1,7 +1,9 @@
+import { CodeOutlined, EditOutlined, EyeOutlined, RobotOutlined } from '@ant-design/icons';
 import { Tabs } from 'antd';
 import * as cheerio from 'cheerio';
 import { useEffect, useState } from 'react';
 import { useGlobal } from '../../context/globalContext';
+import { beautifyHTML } from '../../helper/helper-front-end';
 import { useDeviceDetection } from '../../hooks/useDeviceDetection';
 import { MobileNoteModal } from '../MobileNoteModal';
 import CustomizeTemplateAI from './CustomizeTemplateAI';
@@ -42,7 +44,7 @@ export default function EditTemplateStep2() {
         const headPart = $('head').html() || '';
 
         const fullHtml = headPart + bodyPart;
-        onDataChange({ ...templateData, html: fullHtml } as Template);
+        onDataChange({ ...templateData, html: beautifyHTML(fullHtml) } as Template);
     }
 
     return (
@@ -72,9 +74,13 @@ export default function EditTemplateStep2() {
                                 cursor: 'pointer',
                                 fontWeight: activeTab === 'ui-editor' ? '600' : '400',
                                 transition: 'all 0.3s ease',
-                                fontSize: '14px'
+                                fontSize: '14px',
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '6px'
                             }}
                         >
+                            <EditOutlined />
                             UI Editor
                         </button>
                         <button
@@ -88,9 +94,13 @@ export default function EditTemplateStep2() {
                                 cursor: 'pointer',
                                 fontWeight: activeTab === 'code-editor' ? '600' : '400',
                                 transition: 'all 0.3s ease',
-                                fontSize: '14px'
+                                fontSize: '14px',
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '6px'
                             }}
                         >
+                            <CodeOutlined />
                             Code Editor
                         </button>
                         <button
@@ -104,9 +114,13 @@ export default function EditTemplateStep2() {
                                 cursor: 'pointer',
                                 fontWeight: activeTab === 'ai-editor' ? '600' : '400',
                                 transition: 'all 0.3s ease',
-                                fontSize: '14px'
+                                fontSize: '14px',
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '6px'
                             }}
                         >
+                            <RobotOutlined />
                             AI Editor
                         </button>
                         <button
@@ -120,9 +134,13 @@ export default function EditTemplateStep2() {
                                 cursor: 'pointer',
                                 fontWeight: activeTab === 'preview' ? '600' : '400',
                                 transition: 'all 0.3s ease',
-                                fontSize: '14px'
+                                fontSize: '14px',
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '6px'
                             }}
                         >
+                            <EyeOutlined />
                             Preview
                         </button>
                     </div>

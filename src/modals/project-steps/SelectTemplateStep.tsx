@@ -325,9 +325,13 @@ export default function SelectTemplateStep({ onSelect }: SelectTemplateStepProps
                                 )}
 
                                 {/* Template Preview */}
-                                <div className="overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-900 dark:to-gray-950 relative">
+                                <div className="overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-900 dark:to-gray-950 relative aspect-[16/9]">
                                     <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5 pointer-events-none"></div>
-                                    <img src={`${FRONT_END_URL}/templates/${template.id}/screenshot.png`} className="w-fit h-[600px] mx-auto " />
+                                    <img
+                                        src={`${FRONT_END_URL}/templates/${template.id}/screenshot.png`}
+                                        className="w-full h-full object-cover object-top"
+                                        alt={template.name}
+                                    />
                                 </div>
                             </div>
 

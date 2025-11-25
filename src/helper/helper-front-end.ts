@@ -9,6 +9,17 @@ import prettyMs from 'pretty-ms';
 import { TimeName } from '../context/globalContext';
 import { removeLocalStorage } from '../context/storageHandler';
 
+import jsBeautify from 'js-beautify';
+
+
+export const beautifyHTML = (html: string) => {
+  return jsBeautify.html(html, {
+    indent_size: 2,
+    indent_char: ' ',
+    max_preserve_newlines: 2,
+    preserve_newlines: true,
+  });
+}
 
 
 export const getTimeRange = (name: TimeName): { name: TimeName, startDate: string, endDate: string } => {

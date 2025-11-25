@@ -1,14 +1,7 @@
-import "ace-builds/src-noconflict/ace";
-import "ace-builds/src-noconflict/ext-language_tools";
-import "ace-builds/src-noconflict/ext-searchbox";
-import "ace-builds/src-noconflict/mode-html";
-import "ace-builds/src-noconflict/mode-javascript";
-import "ace-builds/src-noconflict/mode-json";
-import "ace-builds/src-noconflict/mode-xml";
-import "ace-builds/src-noconflict/theme-tomorrow_night";
+import Editor from "@monaco-editor/react";
 import { Spin } from "antd";
 import { forwardRef, useEffect, useState } from 'react';
-import AceEditor from "react-ace";
+import PreviewIframe2 from "../previewIframe2";
 
 interface CodeEditorProps {
     value?: string;
@@ -44,10 +37,11 @@ const CodeEditor = forwardRef<HTMLDivElement, CodeEditorProps>(
             setEditorValue(value || '');
         }, [value]);
 
-        const handleChange = (newValue: string) => {
-            setEditorValue(newValue);
+        const handleChange = (newValue: string | undefined) => {
+            const val = newValue || '';
+            setEditorValue(val);
             if (onChange) {
-                onChange(newValue);
+                onChange(val);
             }
         };
 
@@ -58,39 +52,21 @@ const CodeEditor = forwardRef<HTMLDivElement, CodeEditorProps>(
                     className="relative"
                     style={{ width: editorWidth }}
                 >
-                    <AceEditor
-                        style={{
-                            height: '100%',
-                            width: '100%',
-                            border: '1px solid #ccc',
-                            borderRadius: '8px',
-                            opacity: isLoading ? 0.5 : 1,
-                            pointerEvents: isLoading ? 'none' : 'auto',
-                            transition: 'opacity 0.2s'
-                        }}
-                        mode={mode}
-                        theme="tomorrow_night"
-                        onChange={handleChange}
+                    <Editor
+                        height="100%"
+                        language={mode}
+                        theme="vs-dark"
                         value={editorValue}
-                        name="code_editor"
-                        width="100%"
-                        minLines={minLines}
-                        maxLines={maxLines}
-                        fontSize={13}
-                        editorProps={{ $blockScrolling: true }}
-                        enableBasicAutocompletion={true}
-                        enableLiveAutocompletion={true}
-                        enableSnippets={true}
-                        setOptions={{
-                            width: maxWidth || '900px',
-                            showPrintMargin: true,
-                            showGutter: true,
-                            showLineNumbers: true,
-                            useWorker: false,
+                        onChange={handleChange}
+                        options={{
+                            minimap: { enabled: false },
+                            fontSize: 13,
+                            lineNumbers: 'on',
+                            scrollBeyondLastLine: false,
+                            automaticLayout: true,
                             tabSize: 2,
-                            enableBasicAutocompletion: true,
-                            enableLiveAutocompletion: true,
-                            enableSnippets: true,
+                            wordWrap: 'on',
+                            readOnly: isLoading,
                         }}
                     />
 
@@ -115,11 +91,10 @@ const CodeEditor = forwardRef<HTMLDivElement, CodeEditorProps>(
                             </span>
                         </div>
                     </div>
-                    <iframe
-                        srcDoc={editorValue}
-                        title="HTML Preview"
-                        className="w-full h-[calc(100%-2rem)] border-0"
-                        sandbox="allow-scripts allow-same-origin"
+                    <PreviewIframe2
+                        html={editorValue || ''}
+                        isFirstTime={false}
+                        shouldScrollToEnd={false}
                     />
                 </div>
             </div>
