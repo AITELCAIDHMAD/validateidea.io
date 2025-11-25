@@ -1,8 +1,9 @@
-import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
+import { DeleteOutlined, EditOutlined, LinkOutlined } from '@ant-design/icons';
 import { Button, Space, Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { useCallback, useState } from 'react';
 import GenericTable from '../components/GenericTable';
+import { isDevelopment } from '../config/config-front-end';
 import { fetchServer2 } from '../fetchServer';
 import { useDeviceDetection } from '../hooks/useDeviceDetection';
 import AddDomainModal from '../modals/AddDomain';
@@ -15,6 +16,7 @@ import GenericListView from '../ui-components/generic-list-view';
 interface DomainType {
     _id: string;
     projectId: string;
+    recordType: string;
     recordValue: string;
     domain: string;
     createdAt: string;
@@ -39,11 +41,20 @@ export default function DomainPage() {
         },
 
         {
-            title: 'Landing Page',
-            dataIndex: 'recordValue',
-            key: 'recordValue',
+            title: 'Target ',
+            dataIndex: 'subdomain',
+            key: 'subdomain',
             sorter: (a, b) => a.recordValue?.localeCompare(b.recordValue || ''),
-            render: (text) => <span className="text-gray-600 dark:text-gray-400">{text}</span>,
+            render: (text) => (
+                <a
+                    href={isDevelopment ? `http://localhost:4000/router/${text}` : `https://${text}.validateidea.io`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 dark:text-blue-400 hover:underline"
+                >
+                    <Tag color="blue" icon={<LinkOutlined />}>{text + ".validateidea.io"}</Tag>
+                </a>
+            ),
         },
         {
             title: 'Subdomain',
@@ -56,19 +67,34 @@ export default function DomainPage() {
                 </Tag>
             ),
         },
-        {
-            title: 'Updated At',
-            dataIndex: 'updatedAt',
-            key: 'updatedAt',
-            sorter: (a, b) => new Date(a.updatedAt).getTime() - new Date(b.updatedAt).getTime(),
-            render: (text) => <span className="text-gray-600 dark:text-gray-400">{<RenderTimeAgo time={new Date(text)} />}</span>,
-        },
 
         {
-            title: 'Created At',
-            dataIndex: 'createdAt',
-            key: 'createdAt',
-            sorter: (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
+            title: 'Record Type',
+            dataIndex: 'recordType',
+            key: 'recordType',
+            sorter: (a, b) => (a.recordType || '').localeCompare(b.recordType || ''),
+            render: (text) => (
+                <Tag color="purple">
+                    {text || '-'}
+                </Tag>
+            ),
+        },
+        {
+            title: 'Record Value',
+            dataIndex: 'recordValue',
+            key: 'recordValue',
+            sorter: (a, b) => (a.recordValue || '').localeCompare(b.recordValue || ''),
+            render: (text) => (
+                <span className="text-gray-600 dark:text-gray-400 font-mono text-sm">
+                    {text || '-'}
+                </span>
+            ),
+        },
+        {
+            title: 'Last Update',
+            dataIndex: 'updatedAt',
+            key: 'updatedAt',
+            sorter: (a, b) => new Date(a?.updatedAt || '').getTime() - new Date(b?.updatedAt || '').getTime(),
             render: (text) => <span className="text-gray-600 dark:text-gray-400">{<RenderTimeAgo time={new Date(text)} />}</span>,
         },
 

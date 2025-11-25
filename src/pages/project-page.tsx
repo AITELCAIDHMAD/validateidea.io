@@ -1,5 +1,5 @@
 import { DeleteOutlined, EditOutlined, EyeOutlined } from '@ant-design/icons';
-import { Button } from 'antd';
+import { Button, Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -67,36 +67,71 @@ export default function ProjectPage() {
                     href={isDevelopment ? `http://localhost:4000/router/${text}` : `https://${text}.validateidea.io`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-600 dark:text-blue-400 hover:underline"
+                    className="text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-2"
                 >
+
+                    <EyeOutlined className="text-gray-600 dark:text-gray-400" />
                     {text || '-'}
                 </a>
             ),
         },
         {
-            title: 'Name',
-            dataIndex: 'name',
-            key: 'name',
-            sorter: (a, b) => a.name.localeCompare(b.name),
+            title: 'SEO Title',
+            dataIndex: 'seoTitle',
+            key: 'seoTitle',
+            sorter: (a, b) => a.seoTitle.localeCompare(b.seoTitle),
             render: (text, record) => (
                 <div className="flex items-center gap-2">
-                    <span className="font-semibold text-gray-900 dark:text-gray-100">{text}</span>
-                    <Button
-                        type="link"
-                        icon={<EyeOutlined />}
-                        onClick={() => console.log('Preview', record)}
-                        className="text-gray-600 dark:text-gray-400"
-                        size="small"
-                    />
+                    <Tag
+                        color="orange"
+                        title={text}
+                    >
+                        {text}
+                    </Tag>
                 </div>
             ),
         },
 
         {
-            title: 'Created At',
-            dataIndex: 'createdAt',
-            key: 'createdAt',
-            sorter: (a, b) => new Date(a?.createdAt || '').getTime() - new Date(b?.createdAt || '').getTime(),
+            title: 'SEO Description',
+            dataIndex: 'seoDescription',
+            key: 'seoDescription',
+            sorter: (a, b) => a.seoDescription.localeCompare(b.seoDescription),
+            render: (text, record) => (
+                <div className="flex items-center gap-2">
+                    <Tag
+                        title={text}
+                        color="gray"
+                    >
+                        {text}
+                    </Tag>
+                </div>
+            ),
+        },
+
+        {
+            title: 'SEO Keywords',
+            dataIndex: 'seoKeywords',
+            key: 'seoKeywords',
+            sorter: (a, b) => a.seoKeywords.localeCompare(b.seoKeywords),
+            render: (text, record) => (
+                <div className="flex items-center gap-2">
+                    <Tag
+                        color="blue"
+                        title={text}
+                    >
+                        {text}
+                    </Tag>
+                </div>
+            ),
+        },
+
+
+        {
+            title: 'Last Updated At',
+            dataIndex: 'updatedAt',
+            key: 'updatedAt',
+            sorter: (a, b) => new Date(a?.updatedAt || '').getTime() - new Date(b?.updatedAt || '').getTime(),
             render: (text) => <span className="text-gray-600 dark:text-gray-400">{<RenderTimeAgo time={new Date(text)} />}</span>,
         },
 
