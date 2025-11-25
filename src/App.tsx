@@ -10,12 +10,14 @@ import {
   LogoutOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
+  QuestionCircleOutlined,
   VideoCameraOutlined
 } from '@ant-design/icons'
 import type { MenuProps } from 'antd'
 import { App as AntApp, Button, Drawer, Dropdown, Layout, Menu, Tooltip } from 'antd'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import Swal from 'sweetalert2-neutral'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import { useGlobal } from './context/globalContext'
 import { StartupProvider } from './context/startupContext'
@@ -126,6 +128,11 @@ const profileMenuItems: MenuProps['items'] = [
     label: 'Pricing',
   },
   {
+    key: 'support',
+    icon: <QuestionCircleOutlined />,
+    label: 'Support',
+  },
+  {
     key: 'logout',
     icon: <LogoutOutlined />,
     label: 'Logout',
@@ -196,6 +203,18 @@ function AppLayout() {
     switch (e.key) {
       case 'billing':
         window.open('https://billing.stripe.com/p/login/fZuaEYaL6fcocw6b5F4ko00', '_blank')
+        break
+      case 'support':
+
+
+        return Swal.fire({
+          title: 'Support Email',
+          html: 'please contact support@validateidea.io',
+          icon: 'info',
+          confirmButtonText: 'OK',
+          confirmButtonColor: '#3B82F6',
+        });
+
         break
       case 'logout':
         console.log('Logout user')

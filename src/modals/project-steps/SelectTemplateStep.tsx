@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { z } from 'zod';
 import { FRONT_END_URL } from '../../config/config-front-end';
 import { useAuth } from '../../context/AuthContext';
-import { useGlobal } from '../../context/globalContext';
+import { CustomDomain, useGlobal } from '../../context/globalContext';
 import { useTheme } from '../../context/ThemeContext';
 import GenericModal from '../../ui-components/GenericModal';
 import PreviewTemplateModal from '../PreviwTemplateModal';
@@ -29,6 +29,7 @@ export interface Template {
 
 
     isSubdomainAvailableMessage?: string;
+    customDomains?: CustomDomain[];
 }
 
 const templateSchema = z.object({

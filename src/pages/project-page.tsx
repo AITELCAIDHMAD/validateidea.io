@@ -63,16 +63,16 @@ export default function ProjectPage() {
             dataIndex: 'subdomain',
             key: 'subdomain',
             sorter: (a, b) => (a.subdomain || '').localeCompare(b.subdomain || ''),
-            render: (text) => (
+            render: (text, record) => (
                 <a
-                    href={isDevelopment ? `http://localhost:4000/router/${text}` : `https://${text}.validateidea.io`}
+                    href={isDevelopment ? `http://localhost:4000/router/${text}` : (record.customDomains && record.customDomains.length > 0 ? `https://${record.customDomains[0].domain}` : `https://${text}.validateidea.io`)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-2"
                 >
 
                     <div className="group-hover:scale-105 transition-all duration-200 flex items-center gap-2">
-                        <span>{text + ".validateidea.io"}</span>
+                        <span>{record.customDomains && record.customDomains.length > 0 ? record.customDomains.map((d: any) => d.domain).join(', ') : text + ".validateidea.io"}</span>
                         <Arrow />
                     </div>
                 </a>

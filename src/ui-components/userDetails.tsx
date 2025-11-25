@@ -54,8 +54,8 @@ export default function UserDetails({ data, isLoading }: { data: RecordingResult
                     </div>
                 ))}
 
-                <div data-tooltip-id="global" data-tooltip-content={data?.timestamp} className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300 px-[16px] py-[8px] rounded-[8px] text-[12px] sm:text-[14px] font-medium">
-                    {calculateTimeAgo(data?.timestamp || new Date().toISOString())}
+                <div data-tooltip-id="global" data-tooltip-content={data?.max_date} className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300 px-[16px] py-[8px] rounded-[8px] text-[12px] sm:text-[14px] font-medium">
+                    {calculateTimeAgo(data?.max_date || new Date().toISOString())}
                 </div>
 
                 <div data-tooltip-id="global" data-tooltip-content={`Referrer: ${data?.referrer}`} className="bg-green-100 text-green-800 dark:bg-gray-900 dark:text-gray-300 w-[32px] h-[32px] flex items-center justify-center rounded-[6px] text-[11px] sm:text-[13px] font-medium shrink-0">
@@ -89,8 +89,8 @@ export default function UserDetails({ data, isLoading }: { data: RecordingResult
                 ))}
 
 
-                <div data-tooltip-id="global" data-tooltip-content={data?.timestamp} className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300 px-[12px] py-[6px] rounded-[6px] text-[11px] sm:text-[13px] font-medium shrink-0">
-                    {calculateTimeAgo(data?.timestamp || new Date().toISOString())}
+                <div data-tooltip-id="global" data-tooltip-content={data?.max_date} className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300 px-[12px] py-[6px] rounded-[6px] text-[11px] sm:text-[13px] font-medium shrink-0">
+                    {calculateTimeAgo(data?.max_date || new Date().toISOString())}
                 </div>
 
                 <div data-tooltip-id="global" data-tooltip-content={`Referrer: ${data?.referrer} | URL: ${data?.full_url}`} className="bg-green-100 text-green-800 dark:bg-gray-900 dark:text-gray-300 w-[32px] h-[32px] flex items-center justify-center rounded-[6px] text-[11px] sm:text-[13px] font-medium shrink-0">
