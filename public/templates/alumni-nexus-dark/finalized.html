@@ -616,38 +616,6 @@
         </div>
     </footer>
 
-    <!-- Signup Modal -->
-    <div x-cloak x-show="signupOpen" x-transition.opacity
-        class="fixed inset-0 z-[60] flex items-center justify-center p-4">
-        <div class="absolute inset-0 bg-black/70" @click="signupOpen=false"></div>
-        <div class="relative w-full max-w-lg glass-effect rounded-2xl p-6 shadow-2xl border border-gray-700">
-            <button @click="signupOpen=false" class="absolute top-3 right-3 text-gray-400 hover:text-white focus-ring"
-                aria-label="Close">
-                <i class="fas fa-times"></i>
-            </button>
-            <h3 class="text-2xl font-semibold text-white mb-2">Create your account</h3>
-            <p class="text-gray-400 mb-6">Join the network in seconds.</p>
-            <form class="space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <input type="text" placeholder="First name"
-                        class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-pink-500">
-                    <input type="text" placeholder="Last name"
-                        class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-pink-500">
-                </div>
-                <input type="email" placeholder="Email address"
-                    class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-pink-500">
-                <input type="password" placeholder="Create password"
-                    class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-pink-500">
-                <button type="submit"
-                    class="w-full bg-pink-600 hover:bg-pink-700 text-white py-3 rounded-lg font-semibold transition-colors focus-ring">
-                    <i class="fas fa-user-plus mr-2"></i>Join Now
-                </button>
-                <p class="text-xs text-gray-500 text-center">By signing up you agree to our <a href="#"
-                        class="text-pink-400 hover:underline">Terms</a> and <a href="#"
-                        class="text-pink-400 hover:underline">Privacy Policy</a>.</p>
-            </form>
-        </div>
-    </div>
 
 
 
