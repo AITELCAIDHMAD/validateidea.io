@@ -61,6 +61,10 @@ export default function EditorTab({ templateData, onBodyChange }: { templateData
                         'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
                         'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',
                     ],
+                    scripts: [
+                        'https://cdn.tailwindcss.com',
+                        'https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js',
+                    ],
                 },
                 styleManager: {
                     sectors: [
@@ -302,6 +306,39 @@ export default function EditorTab({ templateData, onBodyChange }: { templateData
 
 
                     onBodyChange(bodyPart);
+                }
+            });
+
+            // Load external scripts and styles dynamically
+            editorRef.current.on('canvas:ready', () => {
+                const iframeHead = editorRef.current?.Canvas.getDocument().head;
+
+                if (iframeHead) {
+                    // Load external stylesheets
+                    const stylesheets = [
+                        'https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css',
+                        'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
+                        'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',
+                    ];
+
+                    stylesheets.forEach(href => {
+                        const link = document.createElement('link');
+                        link.rel = 'stylesheet';
+                        link.href = href;
+                        iframeHead.appendChild(link);
+                    });
+
+                    // Load external scripts
+                    const scripts = [
+                        'https://cdn.tailwindcss.com',
+                        'https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js',
+                    ];
+
+                    scripts.forEach(src => {
+                        const script = document.createElement('script');
+                        script.src = src;
+                        iframeHead.appendChild(script);
+                    });
                 }
             });
         }
