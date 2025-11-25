@@ -443,6 +443,296 @@
 
 
 
+    <!-- Features Section -->
+    <div id="features-container" class="flex flex-col px-8 py-12 mx-auto max-w-7xl">
+        <!-- Tabs Navigation -->
+        <div class="flex flex-wrap justify-center gap-4 mb-12 border-b border-gray-200">
+
+            <button
+                class="tab-button px-6 py-3 text-lg font-semibold transition-all duration-300 border-b-2 border-transparent hover:border-gray-300 focus:outline-none"
+                data-tab="0">
+                Drag & Drop Editor
+            </button>
+            <button
+                class="tab-button px-6 py-3 text-lg font-semibold transition-all duration-300 border-b-2 border-transparent hover:border-gray-300 focus:outline-none"
+                data-tab="1">
+                AI Editor
+            </button>
+            <button
+                class="tab-button px-6 py-3 text-lg font-semibold transition-all duration-300 border-b-2 border-transparent hover:border-gray-300 focus:outline-none"
+                data-tab="2">
+                Code Editor
+            </button>
+
+
+            <button
+                class="tab-button px-6 py-3 text-lg font-semibold transition-all duration-300 border-b-2 border-transparent hover:border-gray-300 focus:outline-none"
+                data-tab="1">
+                Analytics
+            </button>
+            <button
+                class="tab-button px-6 py-3 text-lg font-semibold transition-all duration-300 border-b-2 border-transparent hover:border-gray-300 focus:outline-none"
+                data-tab="2">
+                Replays
+            </button>
+
+            <button
+                class="tab-button px-6 py-3 text-lg font-semibold transition-all duration-300 border-b-2 border-transparent hover:border-gray-300 focus:outline-none"
+                data-tab="3">
+                Forms & Surveys
+            </button>
+            <button
+                class="tab-button px-6 py-3 text-lg font-semibold transition-all duration-300 border-b-2 border-transparent hover:border-gray-300 focus:outline-none"
+                data-tab="4">
+                Custom Domains
+            </button>
+
+        </div>
+
+        <!-- Tab Content -->
+        <div id="tab-content" class="w-full">
+        </div>
+    </div>
+
+    <script>
+        const features = [
+            {
+                image: "images/ui-editor.png",
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-full h-full text-indigo-500">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15.042 21.672L13.684 16.6m0 0l-2.51 2.225.569-9.47 5.227 7.917-3.286-.672zM12 2.25V4.5m5.834.166l-1.591 1.591M20.25 10.5H18M7.757 14.743l-1.59 1.59M6 10.5H3.75m4.007-4.243l-1.59-1.59" />
+    </svg>`,
+                title: "Drag & Drop Editor",
+                benefits: [
+                    "Intuitive visual builder",
+                    "No coding required",
+                    "Rearrange elements easily",
+                    "Real-time preview"
+                ]
+            },
+            {
+                image: "images/ai-editor.png",
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-full h-full text-purple-500">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" />
+    </svg>`,
+                title: "AI Editor",
+                benefits: [
+                    "Generate content with AI assistance",
+                    "Smart suggestions for improvements",
+                    "Instant content optimization",
+                    "Natural language editing"
+                ]
+            },
+
+            {
+                image: "images/code-editor.png",
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-full h-full text-cyan-500">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+    </svg>`,
+                title: "Code Editor",
+                benefits: [
+                    "Full HTML/CSS/JS control",
+                    "Syntax highlighting",
+                    "Advanced customization",
+                    "Developer-friendly interface"
+                ]
+            },
+            {
+                image: "images/preview.png",
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-full h-full text-teal-500">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+    </svg>`,
+                title: "Live Preview",
+                benefits: [
+                    "See changes instantly",
+                    "Mobile & desktop views",
+                    "Test before publishing",
+                    "Responsive design preview"
+                ]
+            },
+            {
+                image: "images/error.png",
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-full h-full text-red-500">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+    </svg>`,
+                title: "Catch Errors",
+                benefits: [
+                    "Get notified via (SMS, Email, Slack, Telegram, Discord, etc.)",
+                    "Watch replay where error happened",
+                    "Error details & stack trace",
+                    "Console logs, network, activity",
+                ]
+            },
+            {
+                image: "images/analytic.png",
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-full h-full text-green-500">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z" />
+    </svg>`,
+                title: "Analytic Insights",
+                benefits: [
+                    "Real-time aggregated data",
+                    "Browser, viewport, timezone, dark mode, etc.",
+                    "Insights which respect user privacy",
+
+                ]
+            },
+
+            {
+                image: "images/recording.png",
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-full h-full text-blue-500">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+    </svg>`,
+                title: "Session Recording",
+                benefits: [
+                    "Hide sensitive data",
+                    "Network requests tracking",
+                    "Console logs capture",
+                    "You can disable recording if not needed"
+                ]
+            },
+            {
+                image: "images/heatmap.png",
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" class="h-full w-full" fill="none" viewBox="0 0 24 24"
+                        stroke="orange">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                          d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                          d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z" />
+                      </svg>`,
+                title: "Heatmaps",
+                benefits: [
+                    "Click & scroll Scroll depth analysis",
+                    "User behavior insights",
+                    "Mobile, tablet, desktop insights",
+                    "You can disable heatmap if not needed"
+                ]
+            },
+            {
+                image: "images/metric.png",
+                icon: ` <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-full h-full text-purple-500">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+      <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+    </svg>`,
+                title: "Web & Server Metrics",
+                benefits: [
+                    "Web metrics like: LCP, FID, CLS, etc.",
+                    "CPU & memory usage",
+                    "Server information like CPU, memory, etc."
+                ]
+            },
+
+            {
+                image: "images/integration.png",
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-full h-full text-green-500">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 16.875h3.375m0 0h3.375m-3.375 0V13.5m0 3.375v3.375M6 10.5h2.25a2.25 2.25 0 002.25-2.25V6a2.25 2.25 0 00-2.25-2.25H6A2.25 2.25 0 003.75 6v2.25A2.25 2.25 0 006 10.5zm0 9.75h2.25A2.25 2.25 0 0010.5 18v-2.25a2.25 2.25 0 00-2.25-2.25H6a2.25 2.25 0 00-2.25 2.25V18A2.25 2.25 0 006 20.25zm9.75-9.75H18a2.25 2.25 0 002.25-2.25V6A2.25 2.25 0 0018 3.75h-2.25A2.25 2.25 0 0013.5 6v2.25a2.25 2.25 0 002.25 2.25z" />
+      </svg>`,
+                title: "Integrations",
+                benefits: [
+                    "Integrate with all your favorite tools",
+                    "Get notifications",
+                    "Customizable"
+                ]
+            },
+
+            {
+                image: "images/form.png",
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-full h-full text-blue-500" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+      </svg>`,
+                title: "Forms & Surveys",
+                benefits: [
+                    "Create forms & surveys",
+                    "Collect data from users in encrypted way",
+                    "Export data to CSV",
+                    "You can disable forms if not needed"
+                ]
+            },
+
+            {
+                image: "images/health.png",
+                icon: `
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-full h-full text-red-500" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+      </svg>
+      `,
+                title: "Health Checks",
+                benefits: [
+                    "Check API uptime & responses (60s)",
+                    "Run unit tests against responses",
+                    "Get notified when it is down via (SMS, Email, Slack, etc.)"
+                ]
+            }
+        ];
+
+        const tabContent = document.getElementById('tab-content');
+        const tabButtons = document.querySelectorAll('.tab-button');
+        let currentTab = 0;
+
+        function renderTab(index) {
+            const feature = features[index];
+
+            tabContent.innerHTML = `
+      <div class="flex flex-col lg:flex-row gap-8 w-full opacity-0 transition-opacity duration-500">
+       
+        <div class="w-full lg:w-1/2 p-8">
+          <div class="flex items-center mb-6">
+            <div class="w-16 h-16 rounded-lg mr-4 transform hover:scale-110 transition-transform duration-300">
+              ${feature.icon}
+            </div>
+            <h2 class="text-4xl font-bold">${feature.title}</h2>
+          </div>
+          <ul class="space-y-4 text-xl text-gray-700">
+            ${feature.benefits.map(benefit => `
+              <li class="flex items-center hover:translate-x-2 transform transition-transform">
+                <span class="w-[48px] h-[48px] mr-[5px]">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-[48px] h-[48px] text-green-500" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75" />
+                  </svg>
+                </span>
+                <span>${benefit}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+         <div class="w-full lg:w-1/2">
+          <img src="${feature.image}" class="w-full h-full object-cover rounded-2xl shadow-lg border border-gray-100" style="box-shadow: rgba(0, 0, 0, 0.09) 0px 2px 1px, rgba(0, 0, 0, 0.09) 0px 4px 2px, rgba(0, 0, 0, 0.09) 0px 8px 4px, rgba(0, 0, 0, 0.09) 0px 16px 8px, rgba(0, 0, 0, 0.09) 0px 32px 16px;">
+        </div>
+      </div>
+    `;
+
+            // Trigger fade in animation
+            setTimeout(() => {
+                tabContent.firstElementChild.classList.remove('opacity-0');
+                tabContent.firstElementChild.classList.add('opacity-100');
+            }, 50);
+
+            // Update active tab button
+            tabButtons.forEach((btn, i) => {
+                if (i === index) {
+                    btn.classList.add('border-blue-500', 'text-blue-600');
+                    btn.classList.remove('border-transparent');
+                } else {
+                    btn.classList.remove('border-blue-500', 'text-blue-600');
+                    btn.classList.add('border-transparent');
+                }
+            });
+        }
+
+        // Add click event listeners to tab buttons
+        tabButtons.forEach((button, index) => {
+            button.addEventListener('click', () => {
+                currentTab = index;
+                renderTab(currentTab);
+            });
+        });
+
+        // Initialize with first tab
+        renderTab(0);
+    </script>
+
+
+
     <!-- Comparison Section -->
     <section class="py-20 px-4 bg-gradient-to-br from-slate-50 via-orange-50 to-amber-50">
         <div class="container mx-auto max-w-5xl">
