@@ -99,6 +99,7 @@ export default function SelectedDomain({ size = 'medium' }: { size?: 'medium' | 
                         ${size === 'small' ? 'w-3 h-3 sm:w-3 sm:h-3' : size === 'large' ? 'w-5 h-5 sm:w-6 sm:h-6' : 'w-4 h-4 sm:w-5 sm:h-5'}
                         text-gray-500 dark:text-gray-400
                         transition-transform duration-300 ease-in-out
+                        ml-2
                         ${isOpen ? 'rotate-180' : ''}
                         flex-shrink-0
                     `}

@@ -13,6 +13,7 @@ import { Template } from '../SelectTemplateStep';
 
 import gjsTailwind from 'grapesjs-tailwind';
 import { uploadFiles } from '../../../fetchServer';
+import { form1, form10, form11, form12, form13, form14, form15, form16, form17, form18, form19, form2, form20, form3, form4, form5, form6, form7, form8, form9 } from './FormsComponent';
 
 
 export default function EditorTab({ templateData, onBodyChange }: { templateData: Template | null, onBodyChange: (bodyPart: string) => void }) {
@@ -254,6 +255,76 @@ export default function EditorTab({ templateData, onBodyChange }: { templateData
             });
 
 
+            editorRef.current.on('load', () => {
+                const cats = editorRef.current?.BlockManager.getCategories() as any;
+
+                let i = 10;
+                cats.each(cat => {
+                    if (!cat.get('order')) cat.set('order', i++);
+                });
+
+                // your AA should always be top
+                const aaCat = cats.where({ id: 'Forms' })[0];
+                if (aaCat) aaCat.set('order', 1);
+
+                editorRef.current?.BlockManager?.render();
+            });
+
+
+            editorRef.current.DomComponents.addType('full-row', {
+                model: {
+                    defaults: {
+                        tagName: 'div',
+                        attributes: { class: 'full-row-item' },
+                        styles: `
+                      .full-row-item {
+                        display: block;
+                        width: 100%;
+                      }
+                    `,
+                    },
+                },
+            });
+
+
+            editorRef.current.BlockManager.add('signup-form-2', form1);
+
+            editorRef.current.BlockManager.add('signup-form-2', form2);
+
+            editorRef.current.BlockManager.add('signup-form-3', form3);
+
+            editorRef.current.BlockManager.add('signup-form-4', form4);
+
+            editorRef.current.BlockManager.add('signup-form-5', form5);
+            editorRef.current.BlockManager.add('signup-form-6', form6);
+
+            editorRef.current.BlockManager.add('signup-form-7', form7);
+
+            editorRef.current.BlockManager.add('signup-form-8', form8);
+
+            editorRef.current.BlockManager.add('signup-form-9', form9);
+
+            editorRef.current.BlockManager.add('signup-form-10', form10);
+
+            editorRef.current.BlockManager.add('signup-form-11', form11);
+
+            editorRef.current.BlockManager.add('signup-form-12', form12);
+
+            editorRef.current.BlockManager.add('signup-form-13', form13);
+
+            editorRef.current.BlockManager.add('signup-form-14', form14);
+
+            editorRef.current.BlockManager.add('signup-form-15', form15);
+
+            editorRef.current.BlockManager.add('signup-form-16', form16);
+
+            editorRef.current.BlockManager.add('signup-form-17', form17);
+
+            editorRef.current.BlockManager.add('signup-form-18', form18);
+
+            editorRef.current.BlockManager.add('signup-form-19', form19);
+
+            editorRef.current.BlockManager.add('signup-form-20', form20);
 
             // Add custom commands
             editorRef.current.Commands.add('set-device-desktop', {

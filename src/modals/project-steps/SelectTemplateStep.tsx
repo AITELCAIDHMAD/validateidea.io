@@ -10,9 +10,6 @@ import GenericModal from '../../ui-components/GenericModal';
 import PreviewTemplateModal from '../PreviwTemplateModal';
 import { STATIC_TEMPLATES } from './staticTemplate';
 
-
-
-
 export interface Template {
     _id?: string;
     id: string;

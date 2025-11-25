@@ -53,7 +53,7 @@ export default function PreviewTemplateModal({ onClose, template }: PreviewTempl
                     ))}
                 </div>
                 <div className="bg-gray-100 dark:bg-gray-900 rounded-lg p-2 min-h-[70vh] flex items-center justify-center">
-                    {template?.html ? (
+                    {template?.html && template.html.length > 0 ? (
                         <div key={selectedDevice} className="w-full h-full flex items-center justify-center">
                             <IframeViewer
                                 html={template.html}
